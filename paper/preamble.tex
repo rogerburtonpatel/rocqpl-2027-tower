@@ -1,0 +1,145 @@
+%% ---------------------------------------------------------------- packages
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage{cleveref}
+
+%% CPP is double-blind; the artifact link must not identify the authors.
+\acmConference[CPP '27]{Certified Programs and Proofs}{January 2027}{}
+\acmYear{2027}
+\copyrightyear{2027}
+
+%% ------------------------------------------------------------------ drafts
+%% \draftfalse turns off margin notes for a submission build.
+\newif\ifdraft
+\drafttrue
+\ifdraft
+  \usepackage[textsize=tiny,textwidth=1.7cm]{todonotes}
+\else
+  \usepackage[disable]{todonotes}
+\fi
+
+%% ------------------------------------------------------- outline scaffolding
+%% This document is a typeset OUTLINE, not a draft. Two markers appear in it.
+%%
+%%   \note{...}  an editorial note from the typesetting pass: something to add,
+%%               a claim the data contradicts, a decision to make. Delete each
+%%               one as it is resolved. None of it is paper prose.
+%%   \gap{...}   a placeholder in the outline itself, where the author left a
+%%               blank or wrote "<fill in>".
+%%
+%% Set \draftfalse in this file to hide every marker and see the page count.
+\usepackage[most]{tcolorbox}
+\definecolor{noteback}{HTML}{FFF6E5}
+\definecolor{noterule}{HTML}{E0A040}
+\definecolor{gapback}{HTML}{EAF2FB}
+\definecolor{gaprule}{HTML}{4A78B8}
+
+\newcommand{\note}[1]{\ifdraft
+  \begin{tcolorbox}[breakable, enhanced, boxrule=0pt, left=5pt, right=5pt,
+    top=3pt, bottom=3pt, arc=1pt, colback=noteback, borderline west={2pt}{0pt}{noterule}]
+  {\footnotesize\textsf{\textbf{note.}} \footnotesize #1}\end{tcolorbox}\fi}
+
+%% Environment form, for a note that has to contain a listing: a verbatim
+%% environment cannot appear inside a macro argument.
+\newenvironment{notebox}{\ifdraft
+  \begin{tcolorbox}[breakable, enhanced, boxrule=0pt, left=5pt, right=5pt,
+    top=3pt, bottom=3pt, arc=1pt, colback=noteback, borderline west={2pt}{0pt}{noterule}]
+  \footnotesize\noindent\textsf{\textbf{note.}} }{\end{tcolorbox}\fi}
+
+\newenvironment{gapbox}{\ifdraft
+  \begin{tcolorbox}[breakable, enhanced, boxrule=0pt, left=5pt, right=5pt,
+    top=3pt, bottom=3pt, arc=1pt, colback=gapback, borderline west={2pt}{0pt}{gaprule}]
+  \footnotesize\noindent\textsf{\textbf{gap.}} }{\end{tcolorbox}\fi}
+
+%% Inline placeholder, for a blank that sits inside a sentence rather than
+%% between paragraphs.
+\newcommand{\igap}[1]{\ifdraft\colorbox{gapback}{\footnotesize\textsf{gap:}\ #1}\else#1\fi}
+
+\newcommand{\gap}[1]{\ifdraft
+  \begin{tcolorbox}[breakable, enhanced, boxrule=0pt, left=5pt, right=5pt,
+    top=3pt, bottom=3pt, arc=1pt, colback=gapback, borderline west={2pt}{0pt}{gaprule}]
+  {\footnotesize\textsf{\textbf{gap.}} \footnotesize #1}\end{tcolorbox}\fi}
+
+%% ------------------------------------------------------------------ macros
+\newcommand{\gfp}{\ensuremath{\mathsf{gfp}}}
+\newcommand{\bfun}{\ensuremath{b}}
+\newcommand{\itrees}{\textsc{InteractionTrees}}
+\newcommand{\ctrees}{\textsc{CTrees}}
+\newcommand{\paco}{\textsc{paco}}
+\newcommand{\gpaco}{\textsc{gpaco}}
+\newcommand{\rocq}{\textsc{Rocq}}
+%% \code must survive inside macro arguments (notes, captions, headings), so
+%% it cannot be \lstinline, which is verbatim. \detokenize makes _ and friends
+%% literal without needing escapes at the call site.
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+%% Checkpoint names, used in prose and in table headers.
+\newcommand{\cpaco}{\textsf{paco}}
+\newcommand{\cold}{\textsf{old\,port}}
+\newcommand{\cnew}{\textsf{new\,port}}
+
+%% ---------------------------------------------------------- the numbers
+%% Every figure quoted in prose is defined once here and used by name, so a
+%% number cannot drift between two sentences. Sources:
+%%   metrics.csv    -- rows (checkpoint, scope); regenerate with paper-data/measure.py
+%%   library.csv    -- the coinduction library itself
+%%   timings.csv    -- the interleaved build-time measurement
+%% The tables and the chart read the CSVs directly and are not affected by
+%% anything in this block.
+
+%% metrics.csv, scope = main
+\newcommand{\pacoTacMain}{16}
+\newcommand{\oldTacMain}{21}
+\newcommand{\newTacMain}{11}
+\newcommand{\pacoTacLinesMain}{118}
+\newcommand{\oldTacLinesMain}{240}
+\newcommand{\newTacLinesMain}{66}
+\newcommand{\pacoTacCharsMain}{4\,181}
+\newcommand{\oldTacCharsMain}{8\,537}
+\newcommand{\newTacCharsMain}{2\,283}
+
+%% metrics.csv, scope = main+extra
+\newcommand{\pacoTacBoth}{20}
+\newcommand{\oldTacBoth}{23}
+\newcommand{\newTacBoth}{12}
+
+%% derived percentages, paco -> new port
+\newcommand{\tacCountDropMain}{31.2\%}
+\newcommand{\tacLinesDropMain}{44.1\%}
+\newcommand{\tacCharsDropMain}{45.4\%}
+\newcommand{\tacCharsDropBoth}{44.5\%}
+\newcommand{\proofCharsDropMain}{8.3\%}
+\newcommand{\proofCharsDropBoth}{11.7\%}
+\newcommand{\proofLinesDropBoth}{4.1\%}
+
+%% derived percentages, paco -> old port: the regression that motivated the rewrite
+\newcommand{\tacCharsRiseMain}{104\%}
+
+%% Placeholder: the tactic-implementation reduction, pending a convention.
+%% Candidates: -47% lines, -50% chars (like for like); -62% (whole tactics.v
+%% against the plugin by raw wc -l); -65% (the talk).
+\newcommand{\tacImplClaim}{reduced it by \emph{[pick a convention]}}
+
+%% library.csv
+\newcommand{\oldTacImpl}{536}
+\newcommand{\newTacImpl}{188}
+\newcommand{\tacImplDrop}{65\%}
+\newcommand{\pluginLines}{307}
+\newcommand{\oldLibCore}{1\,395}
+\newcommand{\newLibCore}{1\,485}
+\newcommand{\oldTests}{84}
+\newcommand{\newTests}{328}
+
+%% -------------------------------------------------------------- listings
+\input{coqlisting}
+
+%% timing figures, generated by gen-timing.py
+\input{data/timing-macros}
