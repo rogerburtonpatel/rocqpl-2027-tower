@@ -1,0 +1,49 @@
+% !TEX root = ../main.tex
+\section{Reimplementing the rocq-coinduction tactic layer}
+\label{sec:reimplementation}
+
+Remove OCaml to use \rocq{}. How? Use \code{pattern}.
+
+\begin{gapbox}
+The old and new \code{coinduction} tactic, side by side. This is the single most
+persuasive artifact in the talk (slide 81) and it belongs here.
+
+Old:
+\begin{lstlisting}
+Tactic Notation "coinduction" ident(R) simple_intropattern(H) :=
+  apply gfp_prop; intro R; apply_ptower R O; intros H.
+\end{lstlisting}
+\code{apply_ptower R O} is \OLDIMPLOCAML{} of OCaml plus \OLDIMPLROCQ{} of
+\rocq{}.
+
+New:
+\begin{lstlisting}
+Tactic Notation "coinduction" ident(R) simple_intropattern(H) :=
+  gfp_intro' R; pattern (elem R); revert R;
+  apply tower; [ icauto | intro R; cbn beta; intros H ].
+\end{lstlisting}
+\NEWIMPLLINES{} in total.
+\end{gapbox}
+
+Fixed the bugs. \BUGSFIXED{}.
+
+Size went way down, by \TACTICIMPLDROP{}. We took the number of tests from
+\TESTSBEFORE{} to \TESTSAFTER{}, a \TESTGROWTH{} increase, to validate that the
+approach had the desired behaviors.
+
+\note{\textbf{Two numbers in the outline disagree with each other} and both are
+now placeholders. The contributions list says the testing was
+\emph{quadrupled}; this section says the number of tests \emph{tripled}. Pick
+one when \code{TEST-SUITE-GROWTH} is filled and the other use will follow, since
+both read the same macro.}
+
+\begin{notebox}
+\textbf{Fourth place a slide adds something, and it is a limitation rather than
+a result.} Slide 82 discloses the tradeoff the outline does not mention:
+replacing the plugin means inf-closedness is now discharged by proof search,
+\code{icauto}, which is nondeterministic. It is adjustable by users through
+\code{auto} depth, and it reports the predicate it got stuck on rather than
+failing opaquely. An experience report that describes a rewrite and omits what
+the rewrite cost will read as advocacy; this is the one place the paper can be
+straightforwardly honest about a downside.
+\end{notebox}

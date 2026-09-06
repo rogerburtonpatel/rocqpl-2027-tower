@@ -1,0 +1,32 @@
+% !TEX root = ../main.tex
+\section{Experiment 1: Porting ITrees}
+\label{sec:experiment}
+
+\subsection{Setup}
+
+\itrees{} is \ITREESLOC{} across \ITREESFILES{} files, with
+\ITREESCOINDPROOFS{} proofs by coinduction and \ITREESDEFS{} definitions.
+
+We ported it manually to \rc{}, so that the port would be thoughtful and not
+mechanical.
+
+\subsection{The measurement design}
+
+\input{figures/fig-design}
+
+We measure five checkpoints. \Cref{fig:design} names them and the moves between
+them.
+
+\note{\textbf{The control arm is the strongest thing in this design and the
+paper should say so explicitly.} Without \emph{old-optimized}, a reviewer can
+object that the second port is better only because it was the second port ---
+we knew the development, we knew what to look for. The $\alpha B$ path answers
+that: it is the best reachable without the rewritten library, by the same people
+who had already done the port once. $A'$ is then the rewrite's contribution
+with practice held constant. Very few tool papers have this arm; it is worth a
+paragraph in its own right, not a passing mention.}
+
+\note{Worth one sentence on why manual matters: a mechanical port would measure
+the translation, not the library. It is also what makes the tactic-surface
+number meaningful, since a mechanical port would have preserved \paco{}'s
+wrappers rather than replacing them.}

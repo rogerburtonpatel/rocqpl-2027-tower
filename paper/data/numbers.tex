@@ -1,0 +1,129 @@
+% !TEX root = ../main.tex
+%% =====================================================================
+%% EVERY NUMBER THE PAPER STATES. This file is the whole data handoff.
+%%
+%% OWNED BY THE DATA PASS. The typesetting pass does not edit this file;
+%% the data pass edits nothing else. One number, one line, one place.
+%%
+%% Unfilled numbers render as a highlighted ALL-CAPS placeholder naming the
+%% quantity. To fill one, replace the \PH{...} body with the measured value:
+%%
+%%     \newcommand{\PROOFTEXTALPHA}{\PH{PROOFTEXT-ALPHA}}   <- unfilled
+%%     \newcommand{\PROOFTEXTALPHA}{12\%}                   <- filled
+%%
+%% ./check-placeholders.py lists what is still owed, what uses it, and what
+%% is defined but unused.
+%% =====================================================================
+%%
+%% THE MEASUREMENT DIAGRAM
+%%
+%%                        paco
+%%                          |
+%%                          | alpha          the first attempt: all the
+%%                          v                original improvements
+%%      old-verbose  --A-->  new-verbose
+%%           |                    |
+%%          B|                    |B'
+%%           v                    v
+%%      old-optimized --A'-> new-optimized
+%%
+%%   alpha            paco -> old-verbose
+%%   A                port the verbose development onto the new library
+%%   B                optimize without the new library
+%%   A', B'           the same two moves on the other arm
+%%
+%%   alpha x B        the theoretical best over paco reachable WITHOUT the
+%%                    new library. The control arm.
+%%   alpha x A        how much better we did than the first attempt, via the
+%%                    new library alone.
+%%   alpha x A x B'   how much we improved over paco overall.
+%%   = alpha x B x A' the diagram commutes; both paths reach new-optimized.
+%%
+%% NAMING. Every slot is \<MEASURE><SLOT>.
+%%
+%%   MEASURE  PROOFTEXT  TACTICTEXT  TACTICCOUNT  BUILDTIME
+%%   SLOT     node:      PACO OLDV NEWV OLDO NEWO      absolute value
+%%            edge:      ALPHA EDGEA EDGEB EDGEAP EDGEBP   change along it
+%%            path:      BESTOLD    = alpha x B
+%%                       NEWLIBGAIN = alpha x A
+%%                       OVERALL    = alpha x A x B'
+%% =====================================================================
+
+
+%% ---- the development under study ------------------------------------
+\newcommand{\ITREESLOC}{\PH{ITREES-LOC}}
+\newcommand{\ITREESFILES}{\PH{ITREES-FILES}}
+\newcommand{\ITREESCOINDPROOFS}{\PH{ITREES-COINDUCTIVE-PROOFS}}
+\newcommand{\ITREESDEFS}{\PH{ITREES-DEFINITIONS}}
+
+
+%% ---- PROOF TEXT ------------------------------------------------------
+\newcommand{\PROOFTEXTPACO}{\PH{PROOFTEXT-AT-PACO}}
+\newcommand{\PROOFTEXTOLDV}{\PH{PROOFTEXT-AT-OLD-VERBOSE}}
+\newcommand{\PROOFTEXTNEWV}{\PH{PROOFTEXT-AT-NEW-VERBOSE}}
+\newcommand{\PROOFTEXTOLDO}{\PH{PROOFTEXT-AT-OLD-OPTIMIZED}}
+\newcommand{\PROOFTEXTNEWO}{\PH{PROOFTEXT-AT-NEW-OPTIMIZED}}
+\newcommand{\PROOFTEXTALPHA}{\PH{PROOFTEXT-ALPHA}}
+\newcommand{\PROOFTEXTEDGEA}{\PH{PROOFTEXT-EDGE-A}}
+\newcommand{\PROOFTEXTEDGEB}{\PH{PROOFTEXT-EDGE-B}}
+\newcommand{\PROOFTEXTEDGEAP}{\PH{PROOFTEXT-EDGE-A-PRIME}}
+\newcommand{\PROOFTEXTEDGEBP}{\PH{PROOFTEXT-EDGE-B-PRIME}}
+\newcommand{\PROOFTEXTBESTOLD}{\PH{PROOFTEXT-BEST-WITHOUT-NEW-LIB}}
+\newcommand{\PROOFTEXTNEWLIBGAIN}{\PH{PROOFTEXT-NEW-LIB-GAIN}}
+\newcommand{\PROOFTEXTOVERALL}{\PH{PROOFTEXT-OVERALL}}
+
+
+%% ---- TACTIC TEXT -----------------------------------------------------
+\newcommand{\TACTICTEXTPACO}{\PH{TACTICTEXT-AT-PACO}}
+\newcommand{\TACTICTEXTOLDV}{\PH{TACTICTEXT-AT-OLD-VERBOSE}}
+\newcommand{\TACTICTEXTNEWV}{\PH{TACTICTEXT-AT-NEW-VERBOSE}}
+\newcommand{\TACTICTEXTOLDO}{\PH{TACTICTEXT-AT-OLD-OPTIMIZED}}
+\newcommand{\TACTICTEXTNEWO}{\PH{TACTICTEXT-AT-NEW-OPTIMIZED}}
+\newcommand{\TACTICTEXTALPHA}{\PH{TACTICTEXT-ALPHA}}
+\newcommand{\TACTICTEXTEDGEA}{\PH{TACTICTEXT-EDGE-A}}
+\newcommand{\TACTICTEXTEDGEB}{\PH{TACTICTEXT-EDGE-B}}
+\newcommand{\TACTICTEXTEDGEAP}{\PH{TACTICTEXT-EDGE-A-PRIME}}
+\newcommand{\TACTICTEXTEDGEBP}{\PH{TACTICTEXT-EDGE-B-PRIME}}
+\newcommand{\TACTICTEXTBESTOLD}{\PH{TACTICTEXT-BEST-WITHOUT-NEW-LIB}}
+\newcommand{\TACTICTEXTNEWLIBGAIN}{\PH{TACTICTEXT-NEW-LIB-GAIN}}
+\newcommand{\TACTICTEXTOVERALL}{\PH{TACTICTEXT-OVERALL}}
+
+
+%% ---- TACTIC COUNT (distinct custom tactics) --------------------------
+\newcommand{\TACTICCOUNTPACO}{\PH{TACTICCOUNT-AT-PACO}}
+\newcommand{\TACTICCOUNTOLDV}{\PH{TACTICCOUNT-AT-OLD-VERBOSE}}
+\newcommand{\TACTICCOUNTNEWV}{\PH{TACTICCOUNT-AT-NEW-VERBOSE}}
+\newcommand{\TACTICCOUNTOLDO}{\PH{TACTICCOUNT-AT-OLD-OPTIMIZED}}
+\newcommand{\TACTICCOUNTNEWO}{\PH{TACTICCOUNT-AT-NEW-OPTIMIZED}}
+\newcommand{\TACTICCOUNTOVERALL}{\PH{TACTICCOUNT-OVERALL}}
+
+
+%% ---- BUILD TIME ------------------------------------------------------
+\newcommand{\BUILDTIMEPACO}{\PH{BUILDTIME-AT-PACO}}
+\newcommand{\BUILDTIMEOLDV}{\PH{BUILDTIME-AT-OLD-VERBOSE}}
+\newcommand{\BUILDTIMENEWO}{\PH{BUILDTIME-AT-NEW-OPTIMIZED}}
+\newcommand{\BUILDTIMEOVERALL}{\PH{BUILDTIME-OVERALL}}
+
+
+%% ---- the library itself, off the diagram -----------------------------
+%% These measure rocq-coinduction, not ITrees, so they have no arm.
+\newcommand{\OLDIMPLOCAML}{\PH{OLD-IMPL-OCAML-LINES}}
+\newcommand{\OLDIMPLROCQ}{\PH{OLD-IMPL-ROCQ-LINES}}
+\newcommand{\NEWIMPLLINES}{\PH{NEW-IMPL-LINES}}
+\newcommand{\TACTICIMPLDROP}{\PH{TACTIC-IMPL-DROP}}
+\newcommand{\TESTSBEFORE}{\PH{TESTS-BEFORE}}
+\newcommand{\TESTSAFTER}{\PH{TESTS-AFTER}}
+\newcommand{\TESTGROWTH}{\PH{TEST-SUITE-GROWTH}}
+\newcommand{\BUGSFIXED}{\PH{BUGS-FIXED}}
+
+
+%% ---- what the second port removed from ITrees ------------------------
+\newcommand{\WRAPPERSREMOVED}{\PH{WRAPPERS-REMOVED}}
+\newcommand{\CHANGELINESREMOVED}{\PH{CHANGE-LINES-REMOVED}}
+
+
+%% ---- automation now exposed to clients -------------------------------
+\newcommand{\MONAUTODISCHARGED}{\PH{MONAUTO-DISCHARGED}}
+\newcommand{\MONAUTOTOTAL}{\PH{MONAUTO-TOTAL}}
+\newcommand{\TOWERINDUCTIONSITES}{\PH{TOWER-INDUCTION-SITES}}
+\newcommand{\ICAUTOCALLSITES}{\PH{ICAUTO-CALL-SITES}}

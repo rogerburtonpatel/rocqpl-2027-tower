@@ -1,0 +1,51 @@
+% !TEX root = ../main.tex
+\section{Results 1: proofs down, tactics way up}
+\label{sec:results-one}
+
+Proof text decreased by \PROOFTEXTALPHA{}. Tactic text went up by
+\TACTICTEXTALPHA{}, from \TACTICCOUNTPACO{} custom tactics under \paco{} to
+\TACTICCOUNTOLDV{}.
+
+\gap{Figure: the three-checkpoint tactic-surface chart. It exists as
+\code{slides/out/tactic.pdf} and is the clearest single statement of the
+result.}
+
+Why? Two reasons.
+
+\begin{enumerate}
+  \item \rc{} tactics are a bit brittle.
+  \item Bugs.
+\end{enumerate}
+
+Also, slow to develop because of OCaml with invariants.
+
+\begin{gapbox}
+Show example. Two candidates, both reproducible and released.
+
+\emph{The bug.} On a goal whose premise mentions the same \gfp{} as its
+conclusion --- routine in \itrees{}, where a lemma commonly assumes one
+bisimilarity to conclude another ---
+\begin{lstlisting}
+forall (t1 : itree E R1) (t2 : itree E R2),
+  gfp (eqit_mon b1 b2) R1 R2 RR  t1 t2 ->
+  gfp (eqit_mon b1 b2) R1 R2 RR' t1 t2
+\end{lstlisting}
+\code{coinduction R CIH} reports
+\code{No such section variable or assumption: R.} The message names \code{R},
+the candidate the user just wrote, so it reads as though the user's script is
+at fault rather than the goal shape being unsupported.
+
+\emph{The invariants.} Slide 79 quotes the plugin's own comments:
+``the key invariant is that [e] should be convertible to [pT a c r x]'' and
+``the OCaml type of [g] is a bit complicated:
+[bool -> int -> (int -> constr) -> constr]''.
+\end{gapbox}
+
+\begin{notebox}
+\textbf{Third place the slides add something.} Both examples above are from the
+talk (slides 75--76 and 79) and neither is in the outline, which says only
+``Bugs'' and ``show example''. They are the strongest evidence in the paper that
+the first port's cost was implementation rather than theory, and the error
+message in particular is the kind of concrete artifact a reviewer of an
+experience report wants.
+\end{notebox}

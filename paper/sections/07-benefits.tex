@@ -1,0 +1,26 @@
+% !TEX root = ../main.tex
+\section{Discovered benefits}
+\label{sec:benefits}
+
+Proofs of soundness of up-to techniques required manual inf-closed proofs.
+
+Now that the machinery for proving inf-closedness isn't in OCaml, it can be
+client-facing. So the ad-hoc machinery in \itrees{} for dispatching these common
+subgoals is upstreamed, and anyone can use it.
+
+Same with \code{monauto}: a benefit of \paco{} over \rc{} was automatic
+monotonicity for simple proofs. We now expose this. It discharges
+\MONAUTODISCHARGED{} of the \MONAUTOTOTAL{} monotonicity statements in
+\itrees{}.
+
+\itrees{} uses tower induction at \TOWERINDUCTIONSITES{} sites and contains
+\ICAUTOCALLSITES{} explicit calls to \code{icauto}, because the obligation is
+discharged without the user seeing it.
+
+\note{\textbf{This section is the paper's best argument and the outline
+under-sells it.} ``Put tactics in the library that should have been there'' is
+contribution (d), and this is where it is cashed out: two pieces of automation
+that \itrees{} had built ad hoc, or that only \paco{} had, are now part of the
+library and available to every client. That is a claim about library design,
+not about one port, and it is the part most likely to outlive the specific
+numbers.}

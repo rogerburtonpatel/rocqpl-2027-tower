@@ -2,5 +2,6 @@
     "ocaml.sandbox": {
         "kind": "opam",
         "switch": "default"
-    }
+    },
+    "latex-workshop.latex.autoBuild.run": "never"
 }

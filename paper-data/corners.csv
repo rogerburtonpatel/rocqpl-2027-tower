@@ -1,0 +1,6 @@
+corner,revision,proof chars (main),proof chars (main+extra),def chars (main),def chars (main+extra),tactic chars (main),tactic chars (main+extra),tactic defs (main),tactic defs (main+extra),code lines,files
+paco,bd356ec,176031,399700,213716,354025,4181,4586,78,111,20871,96
+old-verbose,827ef12,161937,354088,213368,355475,8537,12754,142,223,20478,93
+new-verbose,7f34694,161911,353211,211397,353489,6702,10904,121,202,20415,93
+old-optimized,1e126a7,161749,353935,208799,347568,4376,4637,113,168,20253,93
+new-optimized,488a839,161374,352794,206132,344902,2283,2545,88,143,20156,93
