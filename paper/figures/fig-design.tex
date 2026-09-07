@@ -1,6 +1,9 @@
 % !TEX root = ../main.tex
-%% The measurement diagram. Five checkpoints; the square commutes. The two
-%% vertical edges are the same move, so both are B.
+%% AI: this file was written by the assistant, comments included.
+%% AI: Refactor and Refactor' are one move, as are Optimize and Optimize';
+%% AI: the figure labels both pairs without the prime. collect-data.py still
+%% AI: measures all four.
+%% The measurement diagram. Five checkpoints, three named moves.
 \begin{figure}[t]
 \centering
 \small
@@ -11,16 +14,16 @@
   \node (nv) [right=of ov] {new-verbose};
   \node (oo) [below=of ov] {old-optimized};
   \node (no) [right=of oo] {new-optimized};
-  \draw[->] (paco) -- node[right] {$\alpha$} (ov);
-  \draw[->] (ov) -- node[above] {$A$} (nv);
-  \draw[->] (ov) -- node[left] {$B$} (oo);
-  \draw[->] (nv) -- node[right] {$B$} (no);
-  \draw[->] (oo) -- node[below] {$A'$} (no);
+  \draw[->] (paco) -- node[right] {\Port{}} (ov);
+  \draw[->] (ov) -- node[above] {\Refactor{}} (nv);
+  \draw[->] (ov) -- node[left] {\Optimize{}} (oo);
+  \draw[->] (nv) -- node[right] {\Optimize{}} (no);
+  \draw[->] (oo) -- node[below] {\Refactor{}} (no);
 \end{tikzpicture}
-\caption{The measurement design. $\alpha$ is the first attempt, carrying all the
-original improvements. $A$ ports a development onto the rewritten library and
-$A'$ does the same to the optimized one; $B$ optimizes a development, and is
-the same move on both arms. The square commutes, so $\alpha A B$ and
-$\alpha B A'$ both reach \emph{new-optimized}.}
+\caption{The measurement design for the second experiment. \Port{} is the first
+port, carrying all the original improvements. \Refactor{} ports a development onto the
+rewritten library. \Optimize{} are all optimizations orthogonal to the \rc{} refactor. 
+\AI{Each is measured on both arms and comes out the same either
+way, so the diagram has two moves rather than four.}}
 \label{fig:design}
 \end{figure}

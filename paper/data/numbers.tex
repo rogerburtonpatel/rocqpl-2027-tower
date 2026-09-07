@@ -8,8 +8,8 @@
 %% Unfilled numbers render as a highlighted ALL-CAPS placeholder naming the
 %% quantity. To fill one, replace the \PH{...} body with the measured value:
 %%
-%%     \newcommand{\PROOFTEXTALPHA}{-11.4\%}   <- unfilled
-%%     \newcommand{\PROOFTEXTALPHA}{12\%}                   <- filled
+%%     \newcommand{\PROOFTEXTPORT}{-11.4\%}   <- unfilled
+%%     \newcommand{\PROOFTEXTPORT}{12\%}                   <- filled
 %%
 %% ./check-placeholders.py lists what is still owed, what uses it, and what
 %% is defined but unused.
@@ -19,31 +19,34 @@
 %%
 %%                        paco
 %%                          |
-%%                          | alpha          the first attempt: all the
+%%                          | Port           the first attempt: all the
 %%                          v                original improvements
-%%      old-verbose  --A-->  new-verbose
-%%           |                    |
-%%          B|                    |B      the same move on both arms
-%%           v                    v
-%%      old-optimized --A'-> new-optimized
+%%      old-verbose --Refactor--> new-verbose
+%%           |                         |
+%%   Optimize|                         |Optimize    same move on both arms
+%%           v                         v
+%%    old-optimized --Refactor--> new-optimized
 %%
-%%   alpha            paco -> old-verbose
-%%   A                port the verbose development onto the new library
-%%   B                optimize a development; the same move on either arm
-%%   A'               port the optimized development onto the new library
+%%   Port             paco -> old-verbose
+%%   Refactor         put a development on the rewritten library
+%%   Optimize         delete a development's dead tactics
+%%   Refactor and Refactor' are one move, as are Optimize and Optimize'; the
+%%   paper prints both pairs without the prime. The REFACTORPRIME and OPTIMIZEPRIME macros
+%%   stay so the equality can still be checked.
 %%
-%%   alpha x A        how much better we did than the first attempt, via the
+%%   Port x Refactor  how much better we did than the first attempt, via the
 %%                    new library alone.
-%%   alpha x A x B    how much we improved over paco overall.
-%%   = alpha x B x A' the diagram commutes; both paths reach new-optimized.
+%%   Port x Refactor x Optimize   how much we improved over paco overall.
+%%   Both orders reach new-optimized.
 %%
 %% NAMING. Every slot is \<MEASURE><SLOT>.
 %%
 %%   MEASURE  PROOFTEXT  TACTICTEXT  TACTICCOUNT  BUILDTIME
 %%   SLOT     node:      PACO OLDV NEWV OLDO NEWO      absolute value
-%%            edge:      ALPHA EDGEA EDGEB EDGEAP EDGEBP   change along it
-%%            path:      NEWLIBGAIN = alpha x A
-%%                       OVERALL    = alpha x A x B
+%%            edge:      PORT=Port REFACTOR=Refactor OPTIMIZE=Optimize,
+%%                       REFACTORPRIME OPTIMIZEPRIME = the primed second arm
+%%            path:      NEWLIBGAIN = Port x Refactor
+%%                       OVERALL    = Port x Refactor x Optimize
 %% =====================================================================
 
 
@@ -56,15 +59,15 @@
 
 %% ---- PROOF TEXT ------------------------------------------------------
 \newcommand{\PROOFTEXTPACO}{399,700}
-\newcommand{\PROOFTEXTOLDV}{354,088}
-\newcommand{\PROOFTEXTNEWV}{352,584}
-\newcommand{\PROOFTEXTOLDO}{354,088}
-\newcommand{\PROOFTEXTNEWO}{352,584}
-\newcommand{\PROOFTEXTALPHA}{-11.4\%}
-\newcommand{\PROOFTEXTEDGEA}{-0.4\%}
-\newcommand{\PROOFTEXTEDGEB}{+0.0\%}
-\newcommand{\PROOFTEXTEDGEAP}{-0.4\%}
-\newcommand{\PROOFTEXTEDGEBP}{+0.0\%}
+\newcommand{\PROOFTEXTOLDV}{354,014}
+\newcommand{\PROOFTEXTNEWV}{352,509}
+\newcommand{\PROOFTEXTOLDO}{354,014}
+\newcommand{\PROOFTEXTNEWO}{352,509}
+\newcommand{\PROOFTEXTPORT}{-11.4\%}
+\newcommand{\PROOFTEXTREFACTOR}{-0.4\%}
+\newcommand{\PROOFTEXTOPTIMIZE}{+0.0\%}
+\newcommand{\PROOFTEXTREFACTORPRIME}{-0.4\%}
+\newcommand{\PROOFTEXTOPTIMIZEPRIME}{+0.0\%}
 \newcommand{\PROOFTEXTBESTOLD}{-11.4\%}
 \newcommand{\PROOFTEXTNEWLIBGAIN}{-11.8\%}
 \newcommand{\PROOFTEXTOVERALL}{-11.8\%}
@@ -76,11 +79,11 @@
 \newcommand{\TACTICTEXTNEWV}{2,271}
 \newcommand{\TACTICTEXTOLDO}{12,405}
 \newcommand{\TACTICTEXTNEWO}{1,922}
-\newcommand{\TACTICTEXTALPHA}{+178.1\%}
-\newcommand{\TACTICTEXTEDGEA}{-82.2\%}
-\newcommand{\TACTICTEXTEDGEB}{-2.7\%}
-\newcommand{\TACTICTEXTEDGEAP}{-84.5\%}
-\newcommand{\TACTICTEXTEDGEBP}{-15.4\%}
+\newcommand{\TACTICTEXTPORT}{+178.1\%}
+\newcommand{\TACTICTEXTREFACTOR}{-82.2\%}
+\newcommand{\TACTICTEXTOPTIMIZE}{-2.7\%}
+\newcommand{\TACTICTEXTREFACTORPRIME}{-84.5\%}
+\newcommand{\TACTICTEXTOPTIMIZEPRIME}{-15.4\%}
 \newcommand{\TACTICTEXTBESTOLD}{+170.5\%}
 \newcommand{\TACTICTEXTNEWLIBGAIN}{-50.5\%}
 \newcommand{\TACTICTEXTOVERALL}{-58.1\%}
@@ -93,6 +96,7 @@
 \newcommand{\TACTICCOUNTOLDO}{98}
 \newcommand{\TACTICCOUNTNEWO}{19}
 \newcommand{\TACTICCOUNTOVERALL}{-26.9\%}
+\newcommand{\TACTICCOUNTPORT}{+284.6\%}
 
 
 %% ---- BUILD TIME ------------------------------------------------------
@@ -118,6 +122,65 @@
 \newcommand{\CHANGELINESREMOVED}{24}
 
 
+%% AI: block below written by the assistant.
+%% ---- DEFINITION TEXT -------------------------------------------------
+%% Characters outside proofs and outside tactic definitions. collect-data.py
+%% reports "def chars" with tactic chars included; these subtract them, so
+%% def text, proof text and tactic text partition the development.
+\newcommand{\DEFTEXTPACO}{349,439}
+\newcommand{\DEFTEXTOLDV}{342,447}
+\newcommand{\DEFTEXTPORT}{-2.0\%}
+
+
+%% ---- PROOFS: characters and count -----------------------------------------
+\newcommand{\PROOFCOUNTPACO}{1,356}
+\newcommand{\PROOFCOUNTOLDV}{1,312}
+\newcommand{\PROOFCOUNTNEWV}{1,316}
+\newcommand{\PROOFCOUNTOLDO}{1,312}
+\newcommand{\PROOFCOUNTNEWO}{1,316}
+\newcommand{\PROOFCOUNTPORT}{-3.2\%}
+\newcommand{\PROOFCOUNTREFACTOR}{+0.3\%}
+\newcommand{\PROOFCOUNTOPTIMIZE}{+0.0\%}
+\newcommand{\PROOFCOUNTREFACTORPRIME}{+0.3\%}
+\newcommand{\PROOFCOUNTOPTIMIZEPRIME}{+0.0\%}
+\newcommand{\PROOFCOUNTBESTOLD}{-3.2\%}
+\newcommand{\PROOFCOUNTNEWLIBGAIN}{-2.9\%}
+\newcommand{\PROOFCOUNTOVERALL}{-2.9\%}
+
+%% ---- DEFINITIONS: characters and count ------------------------------------
+\newcommand{\DEFTEXTNEWV}{343,350}
+\newcommand{\DEFTEXTOLDO}{339,275}
+\newcommand{\DEFTEXTNEWO}{340,178}
+\newcommand{\DEFTEXTREFACTOR}{+0.3\%}
+\newcommand{\DEFTEXTOPTIMIZE}{-0.9\%}
+\newcommand{\DEFTEXTREFACTORPRIME}{+0.3\%}
+\newcommand{\DEFTEXTOPTIMIZEPRIME}{-0.9\%}
+\newcommand{\DEFTEXTBESTOLD}{-2.9\%}
+\newcommand{\DEFTEXTNEWLIBGAIN}{-1.7\%}
+\newcommand{\DEFTEXTOVERALL}{-2.7\%}
+\newcommand{\DEFCOUNTPACO}{798}
+\newcommand{\DEFCOUNTOLDV}{813}
+\newcommand{\DEFCOUNTNEWV}{813}
+\newcommand{\DEFCOUNTOLDO}{813}
+\newcommand{\DEFCOUNTNEWO}{813}
+\newcommand{\DEFCOUNTPORT}{+1.9\%}
+\newcommand{\DEFCOUNTREFACTOR}{+0.0\%}
+\newcommand{\DEFCOUNTOPTIMIZE}{+0.0\%}
+\newcommand{\DEFCOUNTREFACTORPRIME}{+0.0\%}
+\newcommand{\DEFCOUNTOPTIMIZEPRIME}{+0.0\%}
+\newcommand{\DEFCOUNTBESTOLD}{+1.9\%}
+\newcommand{\DEFCOUNTNEWLIBGAIN}{+1.9\%}
+\newcommand{\DEFCOUNTOVERALL}{+1.9\%}
+
+%% ---- WRAPPER TACTICS: characters and count --------------------------------
+\newcommand{\TACTICCOUNTREFACTOR}{-79.0\%}
+\newcommand{\TACTICCOUNTOPTIMIZE}{-2.0\%}
+\newcommand{\TACTICCOUNTREFACTORPRIME}{-80.6\%}
+\newcommand{\TACTICCOUNTOPTIMIZEPRIME}{-9.5\%}
+\newcommand{\TACTICCOUNTBESTOLD}{+276.9\%}
+\newcommand{\TACTICCOUNTNEWLIBGAIN}{-19.2\%}
+
+
 %% ---- automation now exposed to clients -------------------------------
 \newcommand{\MONAUTODISCHARGED}{17}
 \newcommand{\MONAUTOTOTAL}{18}
@@ -125,6 +188,6 @@
 \newcommand{\ICAUTOCALLSITES}{0}
 
 %% ---- unsigned twins, for prose that says "above"/"below"/"decreased" ----
-\newcommand{\PROOFTEXTALPHAMAG}{11.4\%}
-\newcommand{\TACTICTEXTALPHAMAG}{178.1\%}
+\newcommand{\PROOFTEXTPORTMAG}{11.4\%}
+\newcommand{\TACTICTEXTPORTMAG}{178.1\%}
 \newcommand{\TACTICTEXTOVERALLMAG}{58.1\%}

@@ -1,9 +1,9 @@
-arrow or path,from,to,proof chars (main),proof chars (main+extra),def chars (main),def chars (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra)
-alpha,paco,old-verbose,-14094,-45612,-348,1450,4356,8168,48,74
-A,old-verbose,new-verbose,-629,-1504,-5929,-9580,-6266,-10483,-48,-79
-B,old-verbose,old-optimized,0,0,-2623,-3521,-349,-349,-2,-2
-A',old-optimized,new-optimized,-629,-1504,-5929,-9580,-6266,-10483,-48,-79
-B',new-verbose,new-optimized,0,0,-2623,-3521,-349,-349,-2,-2
-⍺ x B,paco,old-optimized,-14094,-45612,-2971,-2071,4007,7819,46,72
-⍺ x A,paco,new-verbose,-14723,-47116,-6277,-8130,-1910,-2315,0,-5
-⍺ x A x B',paco,new-optimized,-14723,-47116,-8900,-11651,-2259,-2664,-2,-7
+arrow or path,from,to,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra)
+Port,paco,old-verbose,-14168,-45686,-35,-44,-4978,-6992,2,15,4356,8168,48,74
+Refactor,old-verbose,new-verbose,-630,-1505,1,4,337,903,0,0,-6266,-10483,-48,-79
+Optimize,old-verbose,old-optimized,0,0,0,0,-2274,-3172,0,0,-349,-349,-2,-2
+Refactor',old-optimized,new-optimized,-630,-1505,1,4,337,903,0,0,-6266,-10483,-48,-79
+Optimize',new-verbose,new-optimized,0,0,0,0,-2274,-3172,0,0,-349,-349,-2,-2
+Port + Optimize,paco,old-optimized,-14168,-45686,-35,-44,-7252,-10164,2,15,4007,7819,46,72
+Port + Refactor,paco,new-verbose,-14798,-47191,-34,-40,-4641,-6089,2,15,-1910,-2315,0,-5
+Port + Refactor + Optimize,paco,new-optimized,-14798,-47191,-34,-40,-6915,-9261,2,15,-2259,-2664,-2,-7

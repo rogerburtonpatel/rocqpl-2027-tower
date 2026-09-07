@@ -1,0 +1,36 @@
+% !TEX root = ../main.tex
+%% The coinduction tactic at both library versions. Quoted verbatim from
+%% pous-coinduction ac51c83 and companion-and-tower HEAD, theories/tactics.v.
+\begin{figure*}[t]
+\scriptsize
+\lstset{basicstyle=\ttfamily\scriptsize}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Released \rc{}, with the OCaml plugin}}
+\begin{lstlisting}
+Tactic Notation "coinduction" ident(R)
+                simple_intropattern(H) :=
+  apply gfp_prop; intro R; apply_ptower R O; intros H.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Rewritten, \rocq{}-native}}
+\begin{lstlisting}
+Tactic Notation "coinduction" ident(R)
+                simple_intropattern(H) :=
+  let c := fresh "coind_candidate" in
+  gfp_intro_ c; rename c into R;
+  pattern (elem R); revert R;
+  apply tower; [ icauto | intro R; cbn beta; intros H ].
+\end{lstlisting}
+\end{minipage}
+\caption{\AI{The \code{coinduction} tactic, before and after the rewrite. The
+released version is one line of \Ltac{}, but \code{apply_ptower R O} is a call
+into the plugin: \OLDIMPLOCAML{} of OCaml and \OLDIMPLROCQ{} of \rocq{}
+supporting it. The rewritten version is \NEWIMPLLINES{} of \rocq{} and no OCaml,
+a \TACTICIMPLDROP{} reduction. The step that replaces the plugin is
+\code{pattern (elem R)}, which abstracts the goal over the chain element and so
+produces the predicate \code{tower} must be applied to. That is precisely the
+job the plugin did by reification, inspecting the goal in OCaml and rebuilding
+its type; \code{pattern} is a \rocq{} primitive that already does it.}}
+\label{fig:coinduction}
+\end{figure*}

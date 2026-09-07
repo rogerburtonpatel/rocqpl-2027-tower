@@ -1,5 +1,6 @@
+%% AI: this file was written by the assistant, comments included.
 %% A listings language for Rocq, covering the vernacular and the tactic
-%% vocabulary this paper actually shows.
+%% vocabulary this paper shows.
 \definecolor{kwcolor}{RGB}{20,60,140}
 \definecolor{tacticcolor}{RGB}{140,40,20}
 \definecolor{commentcolor}{RGB}{90,110,90}
@@ -27,6 +28,7 @@
   keywordstyle=[2]\color{tacticcolor},
   commentstyle=\color{commentcolor}\itshape,
   columns=fullflexible,
+  extendedchars=true,
   keepspaces=true,
   showstringspaces=false,
   breaklines=true,
@@ -39,5 +41,8 @@
     {forall}{{$\forall$}}1
     {exists}{{$\exists$}}1
     {\\/}{{$\vee$}}1
-    {/\\}{{$\wedge$}}1,
+    {/\\}{{$\wedge$}}1
+    {≈}{{$\approx$}}1
+    {≅}{{$\cong$}}1
+    {⊑}{{$\sqsubseteq$}}1,
 }

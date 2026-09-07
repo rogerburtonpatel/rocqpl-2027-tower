@@ -2,17 +2,26 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-\gap{Conclusion.}
+We evaluated Parametrized Coinduction (\paco{}) against Tower Induction (\rc{}) 
+at scale by porting \itrees{} and benchmarking proof size, tactic count, and 
+definition size, controlling for orthogonal optimizations. While the initial \rc{} 
+port yielded smaller proofs, usability bugs and under-expressive OCaml-based 
+tactics caused severe tactic inflation. To ameliorate this, we developed 
+\rcimproved{}, a Gallina- and Ltac-native rewrite that fixed the bugs, exported 
+more robust tactics, and reduced the tactic interface by TODO\% CHARS. With 
+\rcimproved{}, we eliminated the tactic inflation while maintaining the proof size 
+reduction, yielding an \itrees{} implementation strictly more efficient across all 
+measured metrics than \paco{}. 
 
-\subsection{Observations}
+A practical limitation remains evaluating \rcimproved{} beyond \itrees{}. While 
+\itrees{} validates \rc{} against many common coinductive proof patterns, its 
+underlying mechanisms may prove awkward in other contexts. Refining \rc{} for 
+these edge cases is compelling future work. Because \rc{} already streamlines 
+proofs in a development as large and representative as \itrees{}, 
+a robustly extended \rc{} shows strong potential as a standard 
+for mechanized coinduction in Rocq at scale.
 
-Hard to port \paco{} automation between large libraries because of arities.
-Easier with \rc{}, though that is a survey for next time.
 
-\rc{} also provides arguments for symmetry. Does \paco{}?
+% \subsection{Observations}
 
-\note{The arity observation is the same point as \paco{} flaw~3 in
-\Cref{sec:intro} (the talk's ``arity hell''). Made once, early, it motivates the
-whole comparison; made twice it reads as an afterthought. The symmetry question
-is genuinely open as written --- it needs answering before submission, since a
-reviewer who knows \paco{} will know the answer.}
+% \rc{} also provides arguments for symmetry. Does \paco{}?

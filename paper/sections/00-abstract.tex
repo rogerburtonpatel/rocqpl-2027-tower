@@ -11,7 +11,7 @@ employ.
 We assessed that promise at scale by porting the \mbox{coinductive}
 infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
 library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
-\PROOFTEXTALPHAMAG{}, but tactic text nearly tripled.%
+\PROOFTEXTPORTMAG{}, but tactic text nearly tripled.%
 \rc{} required significant client-side plumbing around its exposed tactics and
 contained several usability bugs that required verbose workarounds. Development
 also stalled because \rc{}'s tactics were written in OCaml over complex \rocq{}
@@ -23,7 +23,7 @@ replacing the OCaml plugin with Gallina and Ltac, and is \TACTICIMPLDROP{}
 smaller than the code it supersedes while exporting more expressive tactics and
 removing the limitations above. Rerunning the \itrees{} port against the
 reimplemented library keeps the proof reduction and takes tactic text from
-\TACTICTEXTALPHAMAG{} above the \paco{} baseline to \TACTICTEXTOVERALLMAG{} below it.
+\TACTICTEXTPORTMAG{} above the \paco{} baseline to \TACTICTEXTOVERALLMAG{} below it.
 These results suggest that the re-engineered tower-based coinduction library is
 not only a theoretical simplification but a practical improvement over \paco{}
 for large coinductive developments.

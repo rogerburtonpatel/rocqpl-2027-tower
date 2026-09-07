@@ -1,26 +1,151 @@
 #!/usr/bin/env python3
+r"""Measure the ITrees ports and write the numbers into the paper.
+
+This is the only data-collection script for the CPP paper. Nothing else
+measures anything, and nothing else writes into paper/data/. If a number
+appears in the paper, it came from here.
+
+
+THE PIPELINE, END TO END
+
+  SOURCE                    THIS SCRIPT              WORKING DATA
+  five git revisions                                 cpp/paper-data/
+
+  itrees-old/...@bd356ec -+
+      = paco              |                          corners.csv    one row
+                          |                                         per checkpoint
+  InteractionTrees        +--> collect-data.py ----> deltas.csv     one row per
+    bench/oldlib-verbose  |                                         arrow and path
+    bench/newlib-verbose  |    each revision read    buildtime.csv  --buildtime
+    bench/oldlib-optimized|    with `git archive`    libraries.csv  --library
+    bench/newlib-optimized+    into a temp dir;
+                               your checkouts are
+                               never touched
+                                     |
+                                     |  --emit
+                                     v
+                               THE HANDOFF              THE PAPER
+                               cpp/paper/data/          cpp/paper/
+
+                               numbers.tex ----------> preamble.tex does
+                                 45 macros written       \input{data/numbers},
+                                 by --emit               so every macro in the
+                                 15 hand-entered         prose resolves
+
+                               tactic-surface-        figures/fig-tactic-
+                               initial.csv ---------> surface.tex plots it
+
+numbers.tex is the only route from data into the prose. The one chart needs
+numeric columns, which a macro cannot supply, so it gets the one CSV.
+
+  collect-data.py --emit           measure, validate, write the paper
+  paper/check-placeholders.py      what is still unfilled; fails on chart drift
+
+Never hand-edit a macro --emit owns; the next run overwrites it. Fix the
+measurement instead. --emit prints the 15 macros that are yours to type.
+
+
+THE DIAGRAM
+
+                          paco
+                            | Port
+                            v
+    old-verbose --Refactor--> new-verbose
+         |                            |
+  Optimize|                            |Optimize
+         v                            v
+  old-optimized --Refactor--> new-optimized
+
+  Port       the first port: paco to rocq-coinduction, verbatim style
+  Refactor   put a development on the rewritten library
+  Optimize   delete a development's dead tactics
+
+  Refactor and Refactor' are measured to be one move, as are Optimize and
+  Optimize'; the primed names are the second arm and exist only so that the
+  equality can still be checked.
+
+  Port + Refactor              what the rewritten library bought over the port
+  Port + Refactor + Optimize   the whole improvement over paco
+
+
+WHAT IS MEASURED
+
+  proof chars      characters inside proofs, comments stripped, blanks dropped
+  def chars        characters outside proofs. NOTE this includes tactic
+                   definitions; the paper subtracts them so that its three
+                   text measures partition the development (see --emit)
+  wrapper chars    characters of tactic definitions written to drive the
+                   coinduction library, per the table at the top of this file
+  wrapper defs     how many such tactics there are
+
+Each is reported for two scopes: "main" is theories/ alone, "main+extra" adds
+extra/. The paper reports main+extra throughout, because that is the whole
+development.
+
+Revisions are read with `git archive` into a temporary directory. Your working
+trees are never checked out, modified, or stashed, so this is safe to run while
+someone else is editing the same repositories.
+
+
+USAGE
+
+  collect-data.py                     every corner and arrow, then validate
+  collect-data.py --emit              full run, then write the paper
+  collect-data.py --emit-only         write the paper from the last run,
+                                      without measuring again
+  collect-data.py A B'                those arrows and the corners they need
+  collect-data.py PACO NEWO           those corners only
+  collect-data.py --buildtime         time the builds, best of 3 rounds
+  collect-data.py --library           compare the two coinduction libraries
+
+Corner names are PACO, OLDV, NEWV, OLDO, NEWO. Arrow names are Port,
+Refactor, Optimize, and the primed Refactor' and Optimize'. A partial run prints its results but will not write the paper: mixing
+two measurements in numbers.tex is how wrong numbers get in.
+
+
+WHAT IT WRITES, AND WHERE
+
+  paper-data/corners.csv       one row per corner, every measure, both scopes
+  paper-data/deltas.csv        one row per arrow and path
+  paper-data/buildtime.csv     --buildtime only
+  paper-data/libraries.csv     --library only
+
+  paper/data/numbers.tex             --emit. Rewrites, in place and by name,
+                                     the 45 macros this script owns. Every
+                                     other macro in that file is left exactly
+                                     as it was; --emit prints which ones those
+                                     are, so you can see what is still hand-
+                                     entered and therefore unchecked.
+  paper/data/tactic-surface-initial.csv
+                                     --emit. The paco and old-verbose tactic
+                                     surface, which figures/fig-tactic-surface
+                                     plots.
+
+The paper reads numbers.tex and nothing else, so --emit is the whole handoff.
+paper/check-placeholders.py then reports anything still unfilled and fails if
+a chart CSV has drifted from the macros.
+
+
+VALIDATION
+
+A full run checks these and exits non-zero if a hard check fails:
+
+  Refactor = Refactor'           a real check: it can fail
+  Optimize = Optimize'           a real check, and the same statement as the
+                                 one above, since the two differences are
+                                 algebraically the same quantity
+
+Two further lines are printed but are NOT checks. Deltas are computed as
+corners[to] minus corners[from], so "the square commutes" and
+"Port + Refactor + Optimize is new-optimized minus paco" both telescope to an
+identity over
+any four numbers and can never fail. They are printed because they are what the
+diagram means, not because they test anything.
+
+--emit refuses to run if validation failed.
 """
-paco
-  ↓ ⍺
-old-verbose 		A->		new-verbose
-↓B							↓B’
 
-old-optimized 	     A’->		new-optimized
-
-⍺ is the first attempt. it is all the original improvements.
-⍺ x B is the theoretical best over paco we could have done without the new coinduction lib.
-⍺ x A is how much better we did from the first attempt via the new lib
-a x A x B' = ⍺ x B x A' is how much we improved originally from paco
-
-usage
-  collect-data.py                 every corner and arrow, validate, write csv
-  collect-data.py A B'            those arrows and the corners they need
-  collect-data.py PACO NEWO       those corners
-  collect-data.py --buildtime     time the builds instead, best of 3 rounds
-  collect-data.py --library       compare the coinduction libraries, off the diagram
-"""
-
-import csv, os, re, shutil, subprocess, sys, tempfile, time
+import csv, math, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
 ROOT   = os.path.dirname(os.path.dirname(HERE))
@@ -36,15 +161,34 @@ NODES = [("PACO", "paco",          PACO,   "bd356ec"),
          ("NEWV", "new-verbose",   ITREES, "bench/newlib-verbose"),
          ("OLDO", "old-optimized", ITREES, "bench/oldlib-optimized"),
          ("NEWO", "new-optimized", ITREES, "bench/newlib-optimized")]
-ARROWS = [("alpha", "PACO", "OLDV"), ("A",  "OLDV", "NEWV"),
-          ("B",     "OLDV", "OLDO"), ("A'", "OLDO", "NEWO"),
-          ("B'",    "NEWV", "NEWO")]
-PATHS  = [("⍺ x B",      ["alpha", "B"],       "the best reachable without the new library"),
-          ("⍺ x A",      ["alpha", "A"],       "the new library alone"),
-          ("⍺ x A x B'", ["alpha", "A", "B'"], "paco to new-optimized")]
+ARROWS = [("Port",      "PACO", "OLDV"), ("Refactor",  "OLDV", "NEWV"),
+          ("Optimize",  "OLDV", "OLDO"), ("Refactor'", "OLDO", "NEWO"),
+          ("Optimize'", "NEWV", "NEWO")]
+PATHS  = [("Port + Optimize", ["Port", "Optimize"],
+           "the best reachable without the new library"),
+          ("Port + Refactor", ["Port", "Refactor"],
+           "the new library alone"),
+          ("Port + Refactor + Optimize", ["Port", "Refactor", "Optimize'"],
+           "paco to new-optimized")]
 
 SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
-MEASURES = ["proof chars", "def chars", "wrapper chars", "wrapper defs"]
+# Three disjoint kinds of text, each with its characters and its count, plus
+# the wrapper subset the paper's tactic-surface argument turns on.
+#
+#   proof     the text between a statement and its Qed
+#   wrapper   a tactic definition that exists to drive the coinduction
+#             library, per the table at the top of this file
+#   def       everything else, including any Ltac that is not a wrapper
+#
+# proof chars + def chars + wrapper chars is every non-blank comment-free
+# character in the file.
+#
+# The counts answer a different question from the characters. "defs" counts
+# commands that introduce a definition and "proofs" counts commands that open
+# a proof, so the three counts do not add up to the number of commands: a
+# Require or a Hint is a command and is neither.
+MEASURES = ["proof chars", "proofs", "def chars", "defs",
+            "wrapper chars", "wrapper defs"]
 COLUMNS  = [(m, s) for m in MEASURES for s, _ in SCOPES]
 REPO = {slot: (repo, rev) for slot, _, repo, rev in NODES}
 NAME = {slot: label for slot, label, _, _ in NODES}
@@ -214,35 +358,70 @@ def opens_proof(cmd):
 CLOSER = re.compile(r'\b(Qed|Defined|Save|Abort|Admitted)\b[^.]*\.')
 
 
+# True if the command introduces a definition, counted for "defs". A statement
+# proved by tactics is a proof, not a definition, and is counted by
+# opens_proof instead; a tactic is neither.
+# Section plumbing is deliberately absent. Context, Variable, Parameter and
+# Hypothesis declare things, they do not define them, and counting them makes
+# the def column track how a development is sectioned rather than what it
+# contains: between paco and the first port, Parameter alone moved by 25.
+DEFINERS = (r'(Definition|Let|Fixpoint|CoFixpoint|Instance|Inductive'
+            r'|CoInductive|Variant|Record|Structure|Class|Canonical'
+            r'|Notation|Axiom|Conjecture'
+            r'|Existing\s+Instance)\b')
+
+
+def defines(cmd):
+    return bool(re.match(DEFINERS, head(cmd)))
+
+
 # Counts one file. Returns the four measures plus code lines, and the names of
 # every tactic it defines. A line holding both a statement and its proof has
 # its characters split between def and proof.
 def count_file(path, wanted):
     clean = strip_comments(open(path, encoding="utf-8", errors="replace").read())
+    # Two masks over the file, so a character belongs to exactly one kind.
     proof = bytearray(len(clean))
-    names, tchars, tdefs = [], 0, 0
+    wrapper = bytearray(len(clean))
+    names, wchars, wdefs, nproofs, ndefs = [], 0, 0, 0, 0
     for start, end in commands(clean):
         cmd = clean[start:end]
         name = tactic_name(cmd)
         if name:
             names.append(name)
+            # Only a wrapper is taken out of def text. A tactic the
+            # development defines for its own reasons is ordinary def text.
             if name in wanted:
-                tdefs += 1
-                tchars += size(cmd)[1]
+                wdefs += 1
+                wchars += size(cmd)[1]
+                for j in range(start, end):
+                    wrapper[j] = 1
         elif opens_proof(cmd):
+            # The statement is def text; the proof that follows is proof text.
+            nproofs += 1
             m = CLOSER.search(clean, end)
             for j in range(end, m.end() if m else len(clean)):
                 proof[j] = 1
+        elif defines(cmd):
+            ndefs += 1
 
-    dc = pc = cl = pos = 0
+    dc = pc = wc = cl = pos = 0
     for line in clean.split("\n"):
         a, b = len(line) - len(line.lstrip()), len(line.rstrip())
         if b > a:
-            d = sum(1 for k in range(a, b) if not proof[pos + k])
-            dc, pc, cl = dc + d, pc + (b - a) - d, cl + 1
+            for k in range(a, b):
+                if wrapper[pos + k]:
+                    wc += 1
+                elif proof[pos + k]:
+                    pc += 1
+                else:
+                    dc += 1
+            cl += 1
         pos += len(line) + 1
-    return {"proof chars": pc, "def chars": dc, "wrapper chars": tchars,
-            "wrapper defs": tdefs, "code lines": cl, "files": 1}, names
+    return {"proof chars": pc, "proofs": nproofs,
+            "def chars": dc, "defs": ndefs,
+            "wrapper chars": wc, "wrapper defs": wdefs,
+            "code lines": cl, "files": 1}, names
 
 
 # Copies one revision of a repository into work, without touching the source.
@@ -262,9 +441,8 @@ def measure_corner(slot, work):
     base = materialise(work, slot, repo, rev, ["theories", "extra"])
     per, names = {}, []
     for tree in ("theories", "extra"):
-        per[tree] = dict.fromkeys(
-            ["proof chars", "def chars", "wrapper chars", "wrapper defs",
-             "code lines", "files"], 0)
+        # Driven off MEASURES so adding a measure needs no edit here.
+        per[tree] = dict.fromkeys(MEASURES + ["code lines", "files"], 0)
         for d, _, fs in os.walk(os.path.join(base, tree)):
             for f in sorted(fs):
                 if f.endswith(".v"):
@@ -296,7 +474,8 @@ def show(title, rows):
 
 def report(corners, arrows, paths):
     show("CORNERS, characters with comments stripped and blank lines dropped. "
-         "def chars\ncounts everything outside proofs, so tactic chars is part of it.",
+         "proof, def and\nwrapper chars partition the text; a tactic that is "
+         "not a wrapper is def text.",
          [(NAME[s], [f"{corners[s]['cell'][c]:,}" for c in COLUMNS])
           for s in corners])
 
@@ -330,24 +509,27 @@ def validate(corners, delta, full):
     print("\nVALIDATION")
     hard, flag = [], []
 
-    if {"A", "B", "A'", "B'"} <= set(delta):
-        bad = [c for c in COLUMNS if delta["A"][c] + delta["B'"][c]
-               != delta["B"][c] + delta["A'"][c]]
+    if {"Refactor", "Optimize", "Refactor'", "Optimize'"} <= set(delta):
+        bad = [c for c in COLUMNS if delta["Refactor"][c] + delta["Optimize'"][c]
+               != delta["Optimize"][c] + delta["Refactor'"][c]]
         if bad:
             hard.append("the square does not commute, A + B' is not B + A'")
         else:
-            print("  ok    the square commutes, A + B' = B + A', on every column")
+            print("  ok    the square commutes, Refactor + Optimize' equals "
+                  "Optimize + Refactor', on every column")
 
-    if {"alpha", "A", "B'"} <= set(delta) and {"PACO", "NEWO"} <= set(corners):
+    if ({"Port", "Refactor", "Optimize'"} <= set(delta)
+            and {"PACO", "NEWO"} <= set(corners)):
         bad = [c for c in COLUMNS
-               if delta["alpha"][c] + delta["A"][c] + delta["B'"][c]
+               if delta["Port"][c] + delta["Refactor"][c] + delta["Optimize'"][c]
                != corners["NEWO"]["cell"][c] - corners["PACO"]["cell"][c]]
         if bad:
             hard.append("a path is not the difference between its two ends")
         else:
-            print("  ok    ⍺ + A + B' is new-optimized minus paco, on every column")
+            print("  ok    Port + Refactor + Optimize is new-optimized "
+                  "minus paco, on every column")
 
-    for one, two in (("B", "B'"), ("A", "A'")):
+    for one, two in (("Optimize", "Optimize'"), ("Refactor", "Refactor'")):
         if one in delta and two in delta:
             bad = [c for c in COLUMNS if delta[one][c] != delta[two][c]]
             if not bad:
@@ -369,12 +551,40 @@ def validate(corners, delta, full):
     anc = lambda a, b: subprocess.run(
         ["git", "-C", ITREES, "merge-base", "--is-ancestor", a, b],
         capture_output=True).returncode == 0
-    off = [NAME[s] for s in corners if s not in ("PACO", "OLDV")
-           and not anc("bench/oldlib-verbose", REPO[s][1])]
+    BASE = "bench/oldlib-verbose"
+    git = lambda *a: subprocess.run(["git", "-C", ITREES, *a],
+                                    capture_output=True, text=True).stdout.strip()
+    off = [s for s in corners if s not in ("PACO", "OLDV")
+           and not anc(BASE, REPO[s][1])]
     if off:
-        hard.append("not descended from old-verbose: " + ", ".join(off))
-    elif not anc(PORT_ROOT, "bench/oldlib-verbose"):
-        hard.append(f"old-verbose is not descended from {PORT_ROOT}")
+        # Naming the branches is not enough to act on. What the reader needs
+        # is where they forked and which commits old-verbose has that they do
+        # not, because that is the thing to move.
+        tip = git("rev-parse", "--short", BASE)
+        forks = {}
+        for s in off:
+            mb = git("merge-base", BASE, REPO[s][1])
+            forks.setdefault(mb, []).append(NAME[s])
+        lines = [f"{', '.join(sorted(n for v in forks.values() for n in v))} "
+                 f"do not descend from old-verbose ({BASE}, {tip})."]
+        for mb, who in forks.items():
+            short = git("rev-parse", "--short", mb)
+            subj = git("log", "-1", "--format=%s", mb)
+            ahead = git("log", "--oneline", f"{mb}..{BASE}")
+            lines.append(f"  {', '.join(who)} forked at {short} \"{subj}\", "
+                         f"so old-verbose has "
+                         f"{len(ahead.splitlines())} commit(s) they lack:")
+            lines += [f"      {l}" for l in ahead.splitlines()]
+        lines.append("  Every arrow is old-verbose plus one move, so a commit "
+                     "that lands on")
+        lines.append("  old-verbose alone makes the deltas measure two "
+                     "different things. Rebase")
+        lines.append("  the branches onto old-verbose, or move that commit "
+                     "off it.")
+        hard.append("\n".join(lines))
+    elif not anc(PORT_ROOT, BASE):
+        hard.append(f"old-verbose ({BASE}) is not descended from "
+                    f"{PORT_ROOT}, the commit the port starts from")
     else:
         print(f"  ok    every corner descends from old-verbose, and old-verbose "
               f"from {PORT_ROOT}")
@@ -527,6 +737,146 @@ def run_library(work):
     print(f"\nwrote libraries.csv in {HERE}")
 
 
+
+
+# ===========================================================================
+# Emit: push the last measurement into the paper
+#
+# This is the step that used to be done by hand, and it is where wrong numbers
+# used to enter. It reads the CSVs this script wrote and rewrites the bodies of
+# the macros it owns in paper/data/numbers.tex, in place, by name. Macros it
+# does not own are left byte-identical.
+# ===========================================================================
+
+PAPER    = os.path.join(ROOT, "cpp/paper/data")
+NUMBERS  = os.path.join(PAPER, "numbers.tex")
+CHARTCSV = os.path.join(PAPER, "tactic-surface-initial.csv")
+
+# The paper reports the whole development, so every macro reads main+extra.
+SCOPE = "main+extra"
+
+# macro stem -> how to get that measure out of a corner row
+STEM = {
+    "PROOFTEXT":   lambda r: r["proof chars"],
+    "PROOFCOUNT":  lambda r: r["proofs"],
+    # def chars now excludes tactic definitions, so proof, def and tactic text
+    # partition the development and nothing has to be subtracted here.
+    "DEFTEXT":     lambda r: r["def chars"],
+    "DEFCOUNT":    lambda r: r["defs"],
+    # The paper's tactic measures are the wrapper subset throughout.
+    "TACTICTEXT":  lambda r: r["wrapper chars"],
+    "TACTICCOUNT": lambda r: r["wrapper defs"],
+}
+SLOT = {"paco": "PACO", "old-verbose": "OLDV", "new-verbose": "NEWV",
+        "old-optimized": "OLDO", "new-optimized": "NEWO"}
+# Arrow and path labels exactly as they appear in deltas.csv, so the path keys
+# are taken from PATHS rather than retyped.
+EDGE = {"Port": "PORT", "Refactor": "REFACTOR", "Optimize": "OPTIMIZE",
+        "Refactor'": "REFACTORPRIME", "Optimize'": "OPTIMIZEPRIME"}
+EDGE.update(dict(zip([e for e, _, _ in PATHS],
+                     ["BESTOLD", "NEWLIBGAIN", "OVERALL"])))
+MAG = ["PROOFTEXTPORT", "TACTICTEXTPORT", "TACTICTEXTOVERALL"]
+
+
+def read_csv(name):
+    p = os.path.join(HERE, name)
+    if not os.path.exists(p):
+        sys.exit(f"{name} not found; run a full collection before --emit")
+    rows = list(csv.DictReader(open(p)))
+    # The set of measures has changed before and will again. A CSV written by
+    # an older version is missing columns; reading it would crash with a
+    # KeyError or, worse, quietly emit a subset.
+    if rows and name in ("corners.csv", "deltas.csv"):
+        missing = sorted({f"{m} ({SCOPE})" for m in MEASURES} - set(rows[0]))
+        if missing:
+            sys.exit(f"{name} predates the current measures, missing "
+                     f"{', '.join(missing)}.\nRe-run a full collection.")
+    return rows
+
+
+def emit_numbers():
+    corners = {SLOT[r["corner"]]: r for r in read_csv("corners.csv")
+               if r["corner"] in SLOT}
+    rows = {r["arrow or path"]: r for r in read_csv("deltas.csv")}
+
+    def cell(row, measure):
+        return int(row[f"{measure} ({SCOPE})"])
+
+    vals = {}
+    for slot, row in corners.items():
+        for stem, pick in STEM.items():
+            vals[stem + slot] = f"{pick({m: cell(row, m) for m in MEASURES}):,}"
+
+    # Every edge and path is a percentage of where it started.
+    for key, name in EDGE.items():
+        row = rows.get(key)
+        if not row:
+            continue
+        start = corners.get(SLOT.get(row["from"], ""))
+        if not start:
+            continue
+        for stem, pick in STEM.items():
+            base = pick({m: cell(start, m) for m in MEASURES})
+            move = pick({m: cell(row, m) for m in MEASURES})
+            if base:
+                vals[stem + name] = f"{move / base * 100:+.1f}\\%"
+    for m in MAG:
+        if m in vals:
+            vals[m + "MAG"] = vals[m].lstrip("+-")
+
+    paco = corners.get("PACO")
+    if paco:
+        vals["ITREESLOC"] = f"{int(paco['code lines']):,}"
+        vals["ITREESFILES"] = paco["files"]
+
+    bt = {r["corner"]: float(r["seconds"])
+          for r in read_csv("buildtime.csv")} if os.path.exists(
+              os.path.join(HERE, "buildtime.csv")) else {}
+    for label, slot in (("paco", "PACO"), ("old-verbose", "OLDV"),
+                        ("new-optimized", "NEWO")):
+        if label in bt:
+            vals["BUILDTIME" + slot] = f"{bt[label]:.1f}\\,s"
+    if "paco" in bt and "new-optimized" in bt:
+        # The paper claims "within N seconds of paco", so round the gap up.
+        vals["BUILDTIMEOVERALL"] = \
+            f"{math.ceil(bt['new-optimized'] - bt['paco'])}\\,s"
+
+    src = open(NUMBERS).read()
+    wrote, missing = [], []
+    for name, body in sorted(vals.items()):
+        pat = re.compile(r"(\\newcommand\{\\" + name + r"\}\{)(.*?)(\}\s*$)", re.M)
+        if not pat.search(src):
+            missing.append(name)
+            continue
+        if pat.search(src).group(2) != body:
+            wrote.append(name)
+        src = pat.sub(lambda m: m.group(1) + body + m.group(3), src, count=1)
+    open(NUMBERS, "w").write(src)
+
+    with open(CHARTCSV, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["idx", "label", "tactic_chars"])
+        for i, (label, slot) in enumerate((("paco", "PACO"),
+                                           ("old-verbose", "OLDV"))):
+            if slot in corners:
+                w.writerow([i, label,
+                            cell(corners[slot], "wrapper chars")])
+
+    print(f"\nEMIT -> {os.path.relpath(NUMBERS, ROOT)}")
+    print(f"  {len(vals) - len(missing):3d} macros owned by this script")
+    print(f"  {len(wrote):3d} changed" + (": " + ", ".join(wrote) if wrote else ""))
+    if missing:
+        print(f"  {len(missing):3d} derived but absent from numbers.tex: "
+              + ", ".join(missing))
+    print(f"  wrote {os.path.relpath(CHARTCSV, ROOT)}")
+    print("\n  Macros this script does NOT own, and which stay hand-entered:")
+    owned = set(vals)
+    hand = sorted(m for m in re.findall(r"\\newcommand\{\\([A-Z]+)\}", src)
+                  if m not in owned)
+    print("    " + ", ".join(hand))
+    return 0
+
+
 # ===========================================================================
 
 def main():
@@ -539,6 +889,10 @@ def main():
         if "--library" in args:
             run_library(work)
             return 0
+
+        # --emit-only pushes the last run into the paper without remeasuring.
+        if "--emit-only" in args:
+            return emit_numbers()
 
         want = [a for a in args if not a.startswith("-")]
         slots = [w.upper() for w in want if w.upper() in NAME]
@@ -569,7 +923,17 @@ def main():
             print(f"  {NAME[s]:15s} {revision(*REPO[s])}  {REPO[s][1]}")
         corners = {s: measure_corner(s, work) for s in slots}
         delta = report(corners, arrows, paths)
-        return validate(corners, delta, full)
+        bad = validate(corners, delta, full)
+        # Only a clean full run may rewrite the paper: a partial run would
+        # leave numbers.tex describing two different measurements at once.
+        if "--emit" in args:
+            if not full:
+                print("\n--emit needs a full run; measure every corner")
+            elif bad:
+                print("\n--emit skipped: validation failed")
+            else:
+                emit_numbers()
+        return bad
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

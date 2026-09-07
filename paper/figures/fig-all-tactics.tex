@@ -1,0 +1,53 @@
+% !TEX root = ../main.tex
+%% AI: this file was written by the assistant, comments included.
+%% AI: NOT part of the paper. Kept separate: the argument is about wrapper
+%% AI: tactics, and this chart is the wider all-tactics context. \input it
+%% AI: only if that context is wanted.
+%%
+%% Wrappers are a subset of all tactic definitions, so the encoding is
+%% part-of-whole: bar height is every Ltac and Tactic Notation, the dark
+%% portion is the wrapper subset the paper argues about. One hue in two
+%% ordinal steps, not two categorical hues, because both portions measure the
+%% same quantity. Zero-based; the light step clears 2:1 against the page.
+%% Data: data/all-tactics.csv.
+\definecolor{tacWrap}{HTML}{2A78D6}
+\definecolor{tacRest}{HTML}{86B6EF}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth, height=5.6cm,
+    ybar stacked, bar width=20pt,
+    xmin=-0.7, xmax=4.7, ymin=0,
+    xtick={0,1,2,3,4},
+    xticklabels={\texttt{paco}, old-verb., old-opt., new-verb., new-opt.},
+    xticklabel style={font=\scriptsize, color=axisink, anchor=north},
+    yticklabel style={font=\scriptsize, color=axisink,
+      /pgf/number format/1000 sep={\,}},
+    ylabel={characters of tactic definition},
+    ylabel style={font=\scriptsize, color=axisink},
+    scaled y ticks=false,
+    ymajorgrids, grid style={gridink, line width=0.4pt},
+    axis line style={axisink, line width=0.4pt},
+    tick style={axisink, major tick length=2pt},
+    axis x line*=bottom, axis y line*=left,
+    legend style={font=\scriptsize, draw=none, fill=none,
+      at={(0.5,1.04)}, anchor=south, legend columns=2, column sep=1em},
+    legend cell align=left,
+    enlarge y limits={upper, value=0.16},
+  ]
+  \addplot[draw=none, fill=tacWrap] table [col sep=comma, x=idx, y=wrappers]
+      {data/all-tactics.csv};
+  \addlegendentry{wrapper tactics}
+  \addplot[draw=none, fill=tacRest] table [col sep=comma, x=idx, y=nonwrappers]
+      {data/all-tactics.csv};
+  \addlegendentry{every other tactic}
+\end{axis}
+\end{tikzpicture}
+\caption{\AI{Every tactic definition in \itrees{}, in characters. The dark
+portion is the wrapper subset the paper measures; the light portion is every
+other \Ltac{} and \code{Tactic Notation} in the development. The wrapper
+portion swings by a factor of six across the five checkpoints while the rest
+barely moves.}}
+\label{fig:all-tactics}
+\end{figure}

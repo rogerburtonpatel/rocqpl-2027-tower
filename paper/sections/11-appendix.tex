@@ -1,0 +1,158 @@
+% !TEX root = ../main.tex
+\section{Further proof comparisons}
+\label{sec:appendix}
+We show further proof pairs in \itrees{} in which the change from \paco{} to
+\rc{} was most evident.
+Each pair below is quoted verbatim from the two library
+instances. The third proof involves a small refactoring, so we state what
+changed in the caption. 
+
+\begin{figure*}[t]
+\scriptsize
+\lstset{basicstyle=\ttfamily\scriptsize}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Under \paco{}}}
+\begin{lstlisting}
+Instance eqit_Proper_R {E : Type -> Type} {R1 R2:Type}
+  : Proper ((@eq_rel R1 R2) ==> eq ==> eq ==> eq ==> eq ==> iff)
+           (@eqit E R1 R2).
+Proof with auto with itree.
+  repeat red.
+  intros. subst.
+  split.
+  - revert_until y1. pcofix CIH. intros.
+    pstep. punfold H0. red in H0. red.
+    hinduction H0 before CIH; intros...
+    + apply EqRet. apply H. assumption.
+    + apply EqTau. right. apply CIH.
+      pclearbot. pinversion REL...
+    + apply EqVis. intros. red. right. apply CIH.
+      specialize (REL v).
+      red in REL. pclearbot. pinversion REL...
+  - (* the same nine lines again, other direction *)
+Qed.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Under \rc{}}}
+\begin{lstlisting}
+Instance eqit_Proper_R {E : Type -> Type} {R1 R2:Type}
+  : Proper ((@eq_rel R1 R2) ==> eq ==> eq ==> eq ==> eq ==> iff)
+           (@eqit E R1 R2).
+Proof with auto with itree.
+  intros RR RR' H b1 b1' Hb1 b2 b2' Hb2 t1 t1' Ht1 t2 t2' Ht2.
+  subst b1' b2' t1' t2'.
+  split.
+  - revert t1 t2. icoinduction R CIH. intros t1 t2 H0.
+    step in H0.
+    hinduction H0 before CIH...
+    econstructor; now apply H.
+  - (* the same four lines again *)
+Qed.
+\end{lstlisting}
+\end{minipage}
+\caption{\AI{\code{eqit_Proper_R}, $678$ to $351$ characters. Both directions keep
+the same shape, an \code{hinduction} on the derivation under a coinduction
+hypothesis. What disappears is the case analysis: under \paco{} each of the
+three constructors needs its own \code{pclearbot} and \code{pinversion} to turn
+the guarded coinduction hypothesis into a usable one, and the three cases
+collapse into a single \code{econstructor} once that distinction is gone. The
+second direction is identical to the first in both versions and is elided.}}
+\label{fig:app-properr}
+\end{figure*}
+
+\begin{figure*}[t]
+\scriptsize
+\lstset{basicstyle=\ttfamily\scriptsize}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Under \paco{}}}
+\begin{lstlisting}
+Lemma eventless_div : forall (R : Type) (t : itree E R),
+    eventless t -> all_infinite t -> t ≈ ITree.spin.
+Proof.
+  intros R. pcofix CIH. intros.
+  pinversion H0.
+  - specialize (itree_eta t) as Ht. rewrite <- H2 in Ht.
+    rewrite Ht in H1. pinversion H1.
+  - pfold. red. cbn. rewrite <- H.
+    red in H0. rewrite <- H in H0.
+    constructor.
+    right. apply CIH; auto.
+    specialize (itree_eta t) as Ht. rewrite <- H in Ht.
+    rewrite Ht in H1. punfold H1. red in H1. cbn in H1.
+    inversion H1. subst. pclearbot. auto.
+Qed.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{\AI{Under \rc{}}}
+\begin{lstlisting}
+Lemma eventless_div : forall (R : Type) (t : itree E R),
+    eventless t -> all_infinite t -> t ≈ ITree.spin.
+Proof.
+  intros R. coinduction c CIH. intros.
+  sinv H.
+  - specialize (itree_eta t) as Ht. simpobs.
+    rewrite Ht in H0. sinv H0.
+  - down. simpobs.
+    red in H0. step in H0; simpobs; inv H0.
+    cbn. etau.
+Qed.
+\end{lstlisting}
+\end{minipage}
+\caption{\AI{\code{eventless_div}, $375$ to $186$ characters. The skeleton is
+unchanged, two cases on the same inversion, and the correspondence is
+one-for-one: \code{pcofix CIH} becomes \code{coinduction c CIH},
+\code{pinversion} becomes \code{sinv}, \code{pfold. red.} becomes \code{down},
+and \code{constructor. right. apply CIH; auto.} becomes \code{etau}. The last
+line is the clearest case: six \paco{} tactics to unfold a hypothesis, invert
+it and clear the guardedness marker become three.}}
+\label{fig:app-eventless}
+\end{figure*}
+
+\begin{figure*}[t]
+\scriptsize
+\lstset{basicstyle=\ttfamily\scriptsize}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{Under \paco{}}
+\begin{lstlisting}
+Lemma rutt_inv_Tau_l t1 t2 :
+  rutt REv RAns RR (Tau t1) t2 -> rutt REv RAns RR t1 t2.
+Proof.
+  intros. punfold H. red in H. simpl in *.
+  remember (TauF t1) as tt1. genobs t2 ot2.
+  hinduction H before t1; intros; try discriminate.
+  - inv Heqtt1. pclearbot. pstep. red. simpobs.
+    econstructor; eauto. pstep_reverse.
+  - inv Heqtt1. punfold_reverse H.
+  - red in IHruttF. pstep. red; simpobs.
+    econstructor; eauto. pstep_reverse.
+Qed.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{Under \rc{}}
+\begin{lstlisting}
+Lemma rutt_inv_Tau_l t1 t2 :
+  rutt REv RAns RR (Tau t1) t2 -> rutt REv RAns RR t1 t2.
+Proof.
+  intros H. step in H. cbn in H. step.
+  remember (TauF t1) as tt1.
+  induction H; try discriminate.
+  - inv Heqtt1. constructor. step in H. exact H.
+  - inv Heqtt1. assumption.
+  - constructor. auto.
+Qed.
+\end{lstlisting}
+\end{minipage}
+\caption{\AI{\code{rutt_inv_Tau_l}, $410$ to $276$ characters. The statement is
+identical and both are a single lemma, so this is a like-for-like comparison.
+The skeleton is the same, an induction on the derivation under a coinduction
+hypothesis. What disappears is the movement between \paco{}'s guarded and
+unguarded forms: every branch of the \paco{} proof re-enters the guarded form
+with \code{pstep} and leaves it again with \code{pstep_reverse}, and the
+hypothesis needs \code{punfold}, \code{red} and \code{pclearbot} before it can
+be used. Under \rc{} the two directions are \code{step} and \code{step in},
+and the branches close with \code{constructor} and \code{assumption}.}}
+\label{fig:app-rutt}
+\end{figure*}

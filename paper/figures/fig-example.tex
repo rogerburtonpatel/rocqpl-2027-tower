@@ -1,4 +1,5 @@
 % !TEX root = ../main.tex
+%% AI: this file was written by the assistant, comments included.
 %% A like-for-like comparison. The lemma statement is character-for-character
 %% identical at the two checkpoints, so only the proof differs.
 \begin{figure}[t]
@@ -36,7 +37,7 @@ Proof.
   now apply eqitF_inv_Tau.
 Qed.
 \end{lstlisting}
-\caption{The same lemma at the \cpaco{} and \cnew{} checkpoints. The statement is
+\caption{\AI{The same lemma at the \cpaco{} and \cnew{} checkpoints. The statement is
 identical; only the proof differs. The \paco{} proof interleaves coinductive
 plumbing with an induction on the derivation, and six of its tactic calls
 (\code{punfold}, \code{pclearbot}, \code{pstep}, \code{pstep_reverse}) exist only
@@ -45,6 +46,7 @@ two. Taking one step in the hypothesis and one in the goal is \code{step in H;
 step}, and the induction becomes \code{eqitF_inv_Tau}, an ordinary $19$-line
 lemma about the one-step functor that contains no coinduction at all and is
 reused elsewhere. The total is not much smaller. What changes is that the
-coinductive reasoning is three lines and is separable from everything else.}
+coinductive reasoning is three lines and is separable from everything else.}}
+
 \label{fig:example}
 \end{figure}

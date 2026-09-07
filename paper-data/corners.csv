@@ -1,6 +1,6 @@
-corner,revision,proof chars (main),proof chars (main+extra),def chars (main),def chars (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),code lines,files
-paco,bd356ec,176031,399700,213716,354025,4181,4586,21,26,20871,96
-old-verbose,827ef12,161937,354088,213368,355475,8537,12754,69,100,20478,93
-new-verbose,d1460dd,161308,352584,207439,345895,2271,2271,21,21,20187,93
-old-optimized,4b02429,161937,354088,210745,351954,8188,12405,67,98,20381,93
-new-optimized,d9eef67,161308,352584,204816,342374,1922,1922,19,19,20090,93
+corner,revision,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),code lines,files
+paco,bd356ec,176031,399700,970,1356,209535,349439,512,798,4181,4586,21,26,20871,96
+old-verbose,5e37374,161863,354014,935,1312,204557,342447,514,813,8537,12754,69,100,20466,93
+new-verbose,9065bd9,161233,352509,936,1316,204894,343350,514,813,2271,2271,21,21,20175,93
+old-optimized,5f6966d,161863,354014,935,1312,202283,339275,514,813,8188,12405,67,98,20369,93
+new-optimized,d36f499,161233,352509,936,1316,202620,340178,514,813,1922,1922,19,19,20078,93

@@ -29,7 +29,7 @@ Ltac apply_paco_acc CIH unpack_goal unpack_hyp :=
   intros gL' INCL CIHL gH' INCH CIHH;
   unpack_goal tt; unpack_hyp CIHL; unpack_hyp CIHH.
 \end{lstlisting}
-\caption{A \paco{} wrapper tactic, quoted from \itrees{} at the \paco{}
+\caption{\AI{A \paco{} wrapper tactic, quoted from \itrees{} at the \paco{}
 checkpoint. Each of the ten \code{euttG} wrappers does the same three things:
 \code{repeat red} to expose the goal, \code{under_forall} to reach under the
 binders, and \code{eapply} the corresponding rule with a \code{paco} hint
@@ -39,6 +39,6 @@ introduces, of which the user is meant to see only \code{CIH}. Under
 \rc{}, \itrees{} defines none of these: \code{coinduction c CIH} and
 \code{step} come from the library. The \code{pcofix} family alone accounts for
 $2{,}164$ of the \TACTICTEXTPACO{} characters of wrapper text at this
-checkpoint.}
+checkpoint.}}
 \label{fig:wrapper}
 \end{figure}

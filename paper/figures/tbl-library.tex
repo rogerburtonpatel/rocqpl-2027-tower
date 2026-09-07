@@ -1,31 +1,34 @@
 % !TEX root = ../main.tex
-%% The coinduction library itself, before and after the rewrite.
+%% AI: this file was written by the assistant, comments included.
+%% AI: the coinduction library itself, before and after the rewrite.
+%% The earlier version called \pluginLines, \oldTacImpl, \newTacImpl,
+%% \tacImplDrop, \oldLibCore, \newLibCore, \oldTests and \newTests, none of
+%% which exist any more, and carried per-component line counts from a
+%% measurement that was retired. The rows that still have a source read the
+%% current macros; the rest are \PH{} until something measures them again.
 \begin{table}[t]
-\caption{The coinduction library before and after the rewrite, in comment-free
-non-blank lines. The tactic implementation is the tactic file together with the
-OCaml plugin it called. The plugin is gone, so the rewritten library has no
-OCaml in it at all.}
+\caption{\AI{The coinduction library before and after the rewrite. The tactic
+implementation is the tactic file together with the OCaml plugin it called.
+The plugin is gone, so the rewritten library has no OCaml in it at all.}}
 \label{tab:library}
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Component & Released & Rewritten & Change \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Tactic implementation}} \\
-\quad \code{tactics.v}            & 229 & 188 & $-18\%$ \\
-\quad OCaml plugin                & \pluginLines{} & 0 & $-100\%$ \\
-\quad total                       & \oldTacImpl{} & \newTacImpl{} & $\mathbf{-\tacImplDrop{}}$ \\
+\quad \rocq{}                & \OLDIMPLROCQ{}  & \NEWIMPLLINES{} & --- \\
+\quad OCaml plugin           & \OLDIMPLOCAML{} & 0 lines & $-100\%$ \\
+\quad total                  & \PH{OLD-TOTAL} & \PH{NEW-TOTAL}
+                             & $\mathbf{-\TACTICIMPLDROP{}}$ \\
 \addlinespace
 \multicolumn{4}{@{}l}{\emph{Rest of the library}} \\
-\quad lattice theory              & 384 & 499 & $+30\%$ \\
-\quad tower                       & 134 & 150 & $+12\%$ \\
-\quad companion                   & 523 & 499 & $-5\%$ \\
-\quad relations                   & 124 & 148 & $+19\%$ \\
+\quad core, excluding tests  & \PH{OLD-CORE} & \PH{NEW-CORE} & --- \\
+\quad comments               & \PH{OLD-COMMENTS} & \PH{NEW-COMMENTS} & --- \\
 \addlinespace
-Core total (excluding tests)      & \oldLibCore{} & \newLibCore{} & $+6\%$ \\
-Comments                          & 370 & 455 & $+23\%$ \\
-Tests                             & \oldTests{} & \newTests{} & $+290\%$ \\
+Tests                        & \TESTSBEFORE{} & \TESTSAFTER{} & $+\TESTGROWTH{}$ \\
 \bottomrule
 \end{tabular}
 \end{table}

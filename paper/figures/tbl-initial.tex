@@ -1,0 +1,31 @@
+% !TEX root = ../main.tex
+%% AI: this file was written by the assistant, comments included.
+%% The first port on every kind of text, balanced: each kind carries both how
+%% many there are and how big they are.
+%% Data: the paco and old-verbose nodes, plus the Port edge, of data/numbers.tex.
+\begin{table}[t]
+\caption{\AI{The first port. Each kind of text is reported both by count and
+by size, in characters.}}
+\label{tab:initial}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\code{paco}} & \multicolumn{2}{c}{old-verbose}
+& \multicolumn{2}{c}{change} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& count & chars & count & chars & count & chars \\
+\midrule
+proofs      & \PROOFCOUNTPACO{}  & \PROOFTEXTPACO{}
+            & \PROOFCOUNTOLDV{}  & \PROOFTEXTOLDV{}
+            & \PROOFCOUNTPORT{}  & \PROOFTEXTPORT{}  \\
+definitions & \DEFCOUNTPACO{}    & \DEFTEXTPACO{}
+            & \DEFCOUNTOLDV{}    & \DEFTEXTOLDV{}
+            & \DEFCOUNTPORT{}    & \DEFTEXTPORT{}    \\
+wrappers    & \TACTICCOUNTPACO{} & \TACTICTEXTPACO{}
+            & \TACTICCOUNTOLDV{} & \TACTICTEXTOLDV{}
+            & \TACTICCOUNTPORT{} & \TACTICTEXTPORT{} \\
+\bottomrule
+\end{tabular}
+\end{table}

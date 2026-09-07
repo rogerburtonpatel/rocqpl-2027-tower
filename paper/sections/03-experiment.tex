@@ -30,23 +30,46 @@ tactics'' that \itrees{} defined on top of \paco{}. These wrapper tactics
 originally served to abstract some of {\paco{}}'s complexity during the
 \itrees{} development---but given that \rc{} is theoretically simpler than
 \paco{}, it should require less infrastructure on top of it to write simple
-proofs.
+proofs. 
 
-\input{figures/fig-wrapper}
-
-\Cref{fig:wrapper} shows one such wrapper, and the
-\paco{} machinery it exists to hide.
+We measured specifically \textit{wrapper} tactics rather than tactics overall
+because we found counting the overall number of tactics to be noisy; the port
+eliminated many dead tactics that were unrelated to both \paco{} and \rc{}. 
 
 \input{figures/fig-port}
 
-\subsection{The measurement design}
-Once the port was completed, we measured deltas across four metrics:
-\begin{enumerate}
-    \item \textbf{proof text} (characters of proof),
-    \item \textbf{definition text} (characters of definition),
-    \item \textbf{tactic text} (characters of \Ltac), and
-    \item \textbf{tactic count} (number of wrapper tactics needed).
-\end{enumerate}
+\Cref{fig:wrapper} shows an example of several such wrappers commonly used in the 
+\paco{} version of \itrees. 
 
-(QUESTION: write more here or no?)
+\input{figures/fig-wrapper}
+
+\subsection{The measurement design}
+Once the port was completed, we measured deltas across six metrics,
+with two measurements across three categories:
+
+\[
+\begin{aligned}
+         &\{\,\text{proofs},\;\text{definitions},\;\text{wrapper tactics}\,\} \\
+  \times\;&\{\,\text{how many},\;\text{how many characters}\,\}
+\end{aligned}
+\]
+
+By wrapper tactics, we mean specifically those tactics which wrap functionality
+from the \paco{} or \rc{} library.
+
+As an example, the six metrics at the \paco{} checkpoint are below. We measure
+each other checkpoint in the paper the same way.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+                & how many           & characters        \\
+\midrule
+proofs          & \PROOFCOUNTPACO{}  & \PROOFTEXTPACO{}  \\
+definitions     & \DEFCOUNTPACO{}    & \DEFTEXTPACO{}    \\
+wrapper tactics & \TACTICCOUNTPACO{} & \TACTICTEXTPACO{} \\
+\bottomrule
+\end{tabular}
+\end{center}
 

@@ -1,60 +1,82 @@
 % !TEX root = ../main.tex
-\section{Initial Results}
+\section{Initial Results and Discussion}
 \label{sec:results-one}
 
-The results of our initial experiment- the port of \itrees{} from \paco{} to
-\rc{}- were mixed. We report those results in TODO TABLE. 
+While we found some large improvements in our initial port of \itrees{} from
+\paco{} to \rc{}, the overall results were mixed. We report those results in
+\Cref{tab:initial} and discuss each component of the table in the subsections
+below.
 
-As predicted, proof text decreased substantially. We saw an \PROOFTEXTALPHAMAG{}
-decrease in overall proof text, from \PROOFTEXTPACO{} in the \paco{} version to
-\PROOFTEXTOLDV{} in the \rc{} port. 
+\input{figures/tbl-initial}
 
-Indeed, many of the proofs did become simpler under \rc{}. 
+\subsection{Results and Primary Discussion}
+\subsubsection{Positive Results}
 
+As hypothesized, proof text decreased substantially. We saw an
+\PROOFTEXTPORTMAG{} decrease in overall proof text, from \PROOFTEXTPACO{} in the
+\paco{} version to \PROOFTEXTOLDV{} in the \rc{} port. 
+
+More importantly, these numbers reflected the fact that many individual proofs
+became shorter, with fewer tactics used. A prime example is
+\Cref{fig:translate}, in which the \rc{} tactic \code{step} subsumes \paco{}'s
+\code{punfold}, \code{gstep}, \code{pclearbot}, and in which the need for fewer
+tactics means \code{eauto with itree} is able to automatically discharge 4/5 of
+the obligations that previously required manual \paco{} plumbing. 
+
+Further examples appear in \Cref{sec:appendix}.
+
+\input{figures/fig-translate}
+
+
+- They also became more uniform with up-to proofs. 
+
+\subsubsection{Negative Results}
 But this simplicity came at a cost: to write elegant proofs, \rc{} required many
-more wrapper tactics than \paco{}. We say a \TACTICTEXTALPHAMAG{} increase in
+more wrapper tactics than \paco{}. We say a \TACTICTEXTPORTMAG{} increase in
 tactic text, from \TACTICCOUNTPACO{} custom tactics under \paco{} to
 \TACTICCOUNTOLDV{}. 
 
-Definition text TODO 
+\subsubsection{Neutral Results}
+
+Definition text and proof text largely the same. 
+some increase due to how \rc{} handles monotonicity. Describe. 
 
 (\Cref{fig:tactic-surface}).
 
 \input{figures/fig-tactic-surface}
 
+We identified two main reasons for this blowup. 
 
-We identified two main reasons for this blowup. s
+\subsection{Discoveries and Secondary Discussion}
 
-\subsection{Bugs}
+\subsubsection{Bugs}
 \label{sec:bugs}
 
-Two candidates, both reproducible and released.
-
-On a goal whose premise mentions the same \gfp{} as its conclusion --- routine
-in \itrees{}, where a lemma commonly assumes one bisimilarity to conclude
-another ---
+\AI{On a goal whose premise mentions the same \gfp{} as its conclusion ---
+routine in \itrees{}, where a lemma commonly assumes one bisimilarity to
+conclude another ---}
 \begin{lstlisting}
 forall (t1 : itree E R1) (t2 : itree E R2),
   gfp (eqit_mon b1 b2) R1 R2 RR  t1 t2 ->
   gfp (eqit_mon b1 b2) R1 R2 RR' t1 t2
 \end{lstlisting}
-\code{coinduction R CIH} reports
+\AI{\code{coinduction R CIH} reports}
 \begin{lstlisting}
 Error: No such section variable or assumption: R.
 \end{lstlisting}
-The message names \code{R}, the candidate the user just wrote, so it reads as
-though the user's script is at fault rather than the goal shape being
-unsupported.
+\AI{The message names \code{R}, the candidate the user just wrote, so it reads
+as though the user's script is at fault rather than the goal shape being
+unsupported.}
 
-TODO explain
+\AI{TODO explain}
 
-\subsection{Brittle tactics and the OCaml implementation}
+\subsubsection{\AI{Brittle tactics and the OCaml implementation}}
 \label{sec:brittle}
 
 \rc{} tactics are a bit brittle.
 
-Also, slow to develop because of OCaml with invariants. The plugin's own
-comments state the obligations any change has to preserve:
+Also, slow to develop because of OCaml with invariants. \AI{The plugin's own
+comments state the obligations any change has to preserve:}
 \begin{lstlisting}
 (* the key invariant is that [e] should be
    convertible to [pT a c r x] *)
@@ -63,17 +85,17 @@ comments state the obligations any change has to preserve:
    [bool -> int -> (int -> constr) -> constr] *)
 \end{lstlisting}
 
-TODO explain
+\AI{TODO explain}
 
-\subsection{Consequences}
+\subsubsection{Consequences}
 \label{sec:consequences}
 
-\itrees{} worked around both. Two examples, live in the first port at
-\code{theories/Eq/Eqit.v}.
+\AI{\itrees{} worked around both. Two examples, live in the first port at
+\code{theories/Eq/Eqit.v}.}
 
-\itrees{} redefines \code{coinduction} over the library's own and then wraps
-that again, so that every call site normalises the goal before the library ever
-sees it:
+\AI{\itrees{} redefines \code{coinduction} over the library's own and then
+wraps that again, so that every call site normalises the goal before the
+library ever sees it:}
 \begin{lstlisting}
 Tactic Notation "coinduction"
   simple_intropattern(c) simple_intropattern(CIH) :=
@@ -84,12 +106,12 @@ Tactic Notation "icoinduction"
   coinduction R H; icbn.
 \end{lstlisting}
 
-TODO explain
+\AI{TODO explain}
 
-Where the goal shape is one the plugin does not accept, the arguments are
-reverted and immediately reintroduced, as in \code{eqit_Proper_R}:
+\AI{Where the goal shape is one the plugin does not accept, the arguments are
+reverted and immediately reintroduced, as in \code{eqit_Proper_R}:}
 \begin{lstlisting}
 revert t1 t2. icoinduction R CIH. intros t1 t2 H0.
 \end{lstlisting}
 
-TODO explain
+\AI{TODO explain}

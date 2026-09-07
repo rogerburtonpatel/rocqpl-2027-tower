@@ -1,0 +1,50 @@
+% !TEX root = ../main.tex
+%% [eutt_translate] instances at the [paco] and first-port checkpoints. 
+\begin{figure}[t]
+\small
+\textbf{Under \paco{}}
+\begin{lstlisting}
+Instance eutt_translate {E F}
+  : @Proper (IFun E F -> (itree E ~> itree F))
+            (eq2 ==> respectful_eutt) translate.
+Proof.
+  repeat red.
+  intros until T.
+  ginit. pcofix CIH. intros.
+  rewrite !unfold_translate. punfold H1. red in H1.
+  induction H1; intros; subst; simpl.
+  - gstep. econstructor. eauto.
+  - gstep. econstructor. pclearbot. eauto with paco.
+  - gstep. rewrite H. econstructor. pclearbot. red.
+    eauto 7 with paco itree.
+  - rewrite tau_euttge, unfold_translate. eauto.
+  - rewrite tau_euttge, unfold_translate. eauto.
+Qed.
+\end{lstlisting}
+
+\vspace{0.4em}
+\textbf{Under \rc{}}
+\begin{lstlisting}
+Instance eutt_translate {E F}
+  : @Proper (IFun E F -> (itree E ~> itree F))
+            (eq2 ==> respectful_eutt) translate.
+Proof.
+  repeat red.
+  intros until T.
+  coinduction c CIH. intros.
+  rewrite !unfold_translate. step in H0.
+  induction H0; subst; simpl; eauto with itree.
+  - rewrite H. econstructor. eauto with itree.
+Qed.
+\end{lstlisting}
+\caption{\AI{\code{eutt_translate}, at \paco{} and after the first port. The
+statement is character-for-character identical, and the port introduces no
+helper lemma, so the two proofs are directly comparable. The proof body falls
+from $391$ to $189$ characters. Four of the five cases disappear: under
+\paco{} each one must re-enter the guarded form with \code{gstep} and discharge
+the coinduction hypothesis with \code{pclearbot}, and those steps differ enough
+per case that they cannot be shared. With the guarded and unguarded forms
+identified, the cases become interchangeable and \code{eauto with itree}
+discharges them together. Only the case that rewrites by \code{H} survives.}}
+\label{fig:translate}
+\end{figure}
