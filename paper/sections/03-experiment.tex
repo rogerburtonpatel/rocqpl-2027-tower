@@ -4,29 +4,49 @@
 
 \subsection{Setup}
 
-\itrees{} is \ITREESLOC{} across \ITREESFILES{} files, with
-\ITREESCOINDPROOFS{} proofs by coinduction and \ITREESDEFS{} definitions.
+% (TODO see if latex can autoderive line breaks here using a command,
+% defaults looked bad.)
+Based on the observation that tower induction provided \mbox{theoretical} simplicity
+over \paco{}, we hypothesized that\\ \rc{} (which implements tower induction)
+\\would enable proofs by coinduction that:
+\begin{enumerate}
+    \item are shorter
+    \item use fewer tactics, and
+    \item are more uniform with up-to proofs
+\end{enumerate}
+than with \paco{}.
 
-We ported it manually to \rc{}, so that the port would be thoughtful and not
-mechanical.
+
+To test our hypothesis, we ported \itrees{} from \paco{} to \rc{}
+(\Cref{fig:port}). \itrees{} is
+\ITREESLOC{} across \ITREESFILES{} files, with \ITREESCOINDPROOFS{} proofs by
+coinduction and \ITREESDEFS{} definitions.
+
+\textbf{We performed this port manually with little to no use of generative AI}
+to ensure that the port would be written thoughtfully, non-mechanically, and
+fully in the style of \rc{} rather than awkwardly forced into a \paco{}-shaped
+framework. In particular, we hoped to eliminate some of the numerous ``wrapper
+tactics'' that \itrees{} defined on top of \paco{}. These wrapper tactics
+originally served to abstract some of {\paco{}}'s complexity during the
+\itrees{} development---but given that \rc{} is theoretically simpler than
+\paco{}, it should require less infrastructure on top of it to write simple
+proofs.
+
+\input{figures/fig-wrapper}
+
+\Cref{fig:wrapper} shows one such wrapper, and the
+\paco{} machinery it exists to hide.
+
+\input{figures/fig-port}
 
 \subsection{The measurement design}
+Once the port was completed, we measured deltas across four metrics:
+\begin{enumerate}
+    \item \textbf{proof text} (characters of proof),
+    \item \textbf{definition text} (characters of definition),
+    \item \textbf{tactic text} (characters of \Ltac), and
+    \item \textbf{tactic count} (number of wrapper tactics needed).
+\end{enumerate}
 
-\input{figures/fig-design}
+(QUESTION: write more here or no?)
 
-We measure five checkpoints. \Cref{fig:design} names them and the moves between
-them.
-
-\note{\textbf{The control arm is the strongest thing in this design and the
-paper should say so explicitly.} Without \emph{old-optimized}, a reviewer can
-object that the second port is better only because it was the second port ---
-we knew the development, we knew what to look for. The $\alpha B$ path answers
-that: it is the best reachable without the rewritten library, by the same people
-who had already done the port once. $A'$ is then the rewrite's contribution
-with practice held constant. Very few tool papers have this arm; it is worth a
-paragraph in its own right, not a passing mention.}
-
-\note{Worth one sentence on why manual matters: a mechanical port would measure
-the translation, not the library. It is also what makes the tactic-surface
-number meaningful, since a mechanical port would have preserved \paco{}'s
-wrappers rather than replacing them.}

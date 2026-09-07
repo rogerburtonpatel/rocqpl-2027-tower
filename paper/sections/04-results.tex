@@ -1,51 +1,95 @@
 % !TEX root = ../main.tex
-\section{Results 1: proofs down, tactics way up}
+\section{Initial Results}
 \label{sec:results-one}
 
-Proof text decreased by \PROOFTEXTALPHA{}. Tactic text went up by
-\TACTICTEXTALPHA{}, from \TACTICCOUNTPACO{} custom tactics under \paco{} to
-\TACTICCOUNTOLDV{}.
+The results of our initial experiment- the port of \itrees{} from \paco{} to
+\rc{}- were mixed. We report those results in TODO TABLE. 
 
-\gap{Figure: the three-checkpoint tactic-surface chart. It exists as
-\code{slides/out/tactic.pdf} and is the clearest single statement of the
-result.}
+As predicted, proof text decreased substantially. We saw an \PROOFTEXTALPHAMAG{}
+decrease in overall proof text, from \PROOFTEXTPACO{} in the \paco{} version to
+\PROOFTEXTOLDV{} in the \rc{} port. 
 
-Why? Two reasons.
+Indeed, many of the proofs did become simpler under \rc{}. 
 
-\begin{enumerate}
-  \item \rc{} tactics are a bit brittle.
-  \item Bugs.
-\end{enumerate}
+But this simplicity came at a cost: to write elegant proofs, \rc{} required many
+more wrapper tactics than \paco{}. We say a \TACTICTEXTALPHAMAG{} increase in
+tactic text, from \TACTICCOUNTPACO{} custom tactics under \paco{} to
+\TACTICCOUNTOLDV{}. 
 
-Also, slow to develop because of OCaml with invariants.
+Definition text TODO 
 
-\begin{gapbox}
-Show example. Two candidates, both reproducible and released.
+(\Cref{fig:tactic-surface}).
 
-\emph{The bug.} On a goal whose premise mentions the same \gfp{} as its
-conclusion --- routine in \itrees{}, where a lemma commonly assumes one
-bisimilarity to conclude another ---
+\input{figures/fig-tactic-surface}
+
+
+We identified two main reasons for this blowup. s
+
+\subsection{Bugs}
+\label{sec:bugs}
+
+Two candidates, both reproducible and released.
+
+On a goal whose premise mentions the same \gfp{} as its conclusion --- routine
+in \itrees{}, where a lemma commonly assumes one bisimilarity to conclude
+another ---
 \begin{lstlisting}
 forall (t1 : itree E R1) (t2 : itree E R2),
   gfp (eqit_mon b1 b2) R1 R2 RR  t1 t2 ->
   gfp (eqit_mon b1 b2) R1 R2 RR' t1 t2
 \end{lstlisting}
 \code{coinduction R CIH} reports
-\code{No such section variable or assumption: R.} The message names \code{R},
-the candidate the user just wrote, so it reads as though the user's script is
-at fault rather than the goal shape being unsupported.
+\begin{lstlisting}
+Error: No such section variable or assumption: R.
+\end{lstlisting}
+The message names \code{R}, the candidate the user just wrote, so it reads as
+though the user's script is at fault rather than the goal shape being
+unsupported.
 
-\emph{The invariants.} Slide 79 quotes the plugin's own comments:
-``the key invariant is that [e] should be convertible to [pT a c r x]'' and
-``the OCaml type of [g] is a bit complicated:
-[bool -> int -> (int -> constr) -> constr]''.
-\end{gapbox}
+TODO explain
 
-\begin{notebox}
-\textbf{Third place the slides add something.} Both examples above are from the
-talk (slides 75--76 and 79) and neither is in the outline, which says only
-``Bugs'' and ``show example''. They are the strongest evidence in the paper that
-the first port's cost was implementation rather than theory, and the error
-message in particular is the kind of concrete artifact a reviewer of an
-experience report wants.
-\end{notebox}
+\subsection{Brittle tactics and the OCaml implementation}
+\label{sec:brittle}
+
+\rc{} tactics are a bit brittle.
+
+Also, slow to develop because of OCaml with invariants. The plugin's own
+comments state the obligations any change has to preserve:
+\begin{lstlisting}
+(* the key invariant is that [e] should be
+   convertible to [pT a c r x] *)
+
+(* the OCaml type of [g] is a bit complicated:
+   [bool -> int -> (int -> constr) -> constr] *)
+\end{lstlisting}
+
+TODO explain
+
+\subsection{Consequences}
+\label{sec:consequences}
+
+\itrees{} worked around both. Two examples, live in the first port at
+\code{theories/Eq/Eqit.v}.
+
+\itrees{} redefines \code{coinduction} over the library's own and then wraps
+that again, so that every call site normalises the goal before the library ever
+sees it:
+\begin{lstlisting}
+Tactic Notation "coinduction"
+  simple_intropattern(c) simple_intropattern(CIH) :=
+  repeat red; coinduction c CIH.
+
+Tactic Notation "icoinduction"
+  simple_intropattern(R) simple_intropattern(H) :=
+  coinduction R H; icbn.
+\end{lstlisting}
+
+TODO explain
+
+Where the goal shape is one the plugin does not accept, the arguments are
+reverted and immediately reintroduced, as in \code{eqit_Proper_R}:
+\begin{lstlisting}
+revert t1 t2. icoinduction R CIH. intros t1 t2 H0.
+\end{lstlisting}
+
+TODO explain

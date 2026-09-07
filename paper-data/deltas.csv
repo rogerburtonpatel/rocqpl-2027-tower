@@ -1,9 +1,9 @@
-arrow or path,from,to,proof chars (main),proof chars (main+extra),def chars (main),def chars (main+extra),tactic chars (main),tactic chars (main+extra),tactic defs (main),tactic defs (main+extra)
-alpha,paco,old-verbose,-14094,-45612,-348,1450,4356,8168,64,112
-A,old-verbose,new-verbose,-26,-877,-1971,-1986,-1835,-1850,-21,-21
-B,old-verbose,old-optimized,-188,-153,-4569,-7907,-4161,-8117,-29,-55
-A',old-optimized,new-optimized,-375,-1141,-2667,-2666,-2093,-2092,-25,-25
-B',new-verbose,new-optimized,-537,-417,-5265,-8587,-4419,-8359,-33,-59
-⍺ x B,paco,old-optimized,-14282,-45765,-4917,-6457,195,51,35,57
-⍺ x A,paco,new-verbose,-14120,-46489,-2319,-536,2521,6318,43,91
-⍺ x A x B',paco,new-optimized,-14657,-46906,-7584,-9123,-1898,-2041,10,32
+arrow or path,from,to,proof chars (main),proof chars (main+extra),def chars (main),def chars (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra)
+alpha,paco,old-verbose,-14094,-45612,-348,1450,4356,8168,48,74
+A,old-verbose,new-verbose,-629,-1504,-5929,-9580,-6266,-10483,-48,-79
+B,old-verbose,old-optimized,0,0,-2623,-3521,-349,-349,-2,-2
+A',old-optimized,new-optimized,-629,-1504,-5929,-9580,-6266,-10483,-48,-79
+B',new-verbose,new-optimized,0,0,-2623,-3521,-349,-349,-2,-2
+⍺ x B,paco,old-optimized,-14094,-45612,-2971,-2071,4007,7819,46,72
+⍺ x A,paco,new-verbose,-14723,-47116,-6277,-8130,-1910,-2315,0,-5
+⍺ x A x B',paco,new-optimized,-14723,-47116,-8900,-11651,-2259,-2664,-2,-7

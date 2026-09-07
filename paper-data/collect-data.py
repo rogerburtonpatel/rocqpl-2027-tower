@@ -44,7 +44,7 @@ PATHS  = [("⍺ x B",      ["alpha", "B"],       "the best reachable without the
           ("⍺ x A x B'", ["alpha", "A", "B'"], "paco to new-optimized")]
 
 SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
-MEASURES = ["proof chars", "def chars", "tactic chars", "tactic defs"]
+MEASURES = ["proof chars", "def chars", "wrapper chars", "wrapper defs"]
 COLUMNS  = [(m, s) for m in MEASURES for s, _ in SCOPES]
 REPO = {slot: (repo, rev) for slot, _, repo, rev in NODES}
 NAME = {slot: label for slot, label, _, _ in NODES}
@@ -59,8 +59,9 @@ ENDS = {a: (f, t) for a, f, t in ARROWS}
 # and ebind are euttG combinators there and unrelated constructor shortcuts in
 # every port. The four ITrees corners share one table, the union of the old
 # and new lists, because new-verbose still defines iunfold, to_rmon, runstep
-# and step_ and a new-only list would skip them. A listed name absent from a
-# corner counts zero and is reported.
+# and step_ and a new-only list would skip them. Renamed tactics keep both
+# spellings in one family, icbn became down and under_forall' became
+# under_forall. A listed name absent from a corner counts zero and is reported.
 #
 # Not counted anywhere, because a development would need them whatever it was
 # built on: sinv, simpobs_subst, apply_foralls, solve_eqitF, taul, taur, taus,
@@ -103,7 +104,8 @@ ITREES_TACTICS = {
     "runfold":         ["runfold", "runfold_in"],
     "fold_rutt":       ["fold_rutt", "fold_rutt_in"],
     "refold":          ["refold", "refold in", "refold_in"],
-    "icbn":            ["icbn", "icbn in", "icbn in *", "icbn_in"],
+    "down":            ["down", "down in", "down in *", "down_in",
+                        "icbn", "icbn in", "icbn in *", "icbn_in"],
     "rcbn":            ["rcbn", "rcbn in", "rcbn in *", "rcbn_in"],
     "bcbn":            ["bcbn"],
     "euttsimpl":       ["euttsimpl"],
@@ -224,8 +226,8 @@ def count_file(path, wanted):
         name = tactic_name(cmd)
         if name:
             names.append(name)
-            tdefs += 1
             if name in wanted:
+                tdefs += 1
                 tchars += size(cmd)[1]
         elif opens_proof(cmd):
             m = CLOSER.search(clean, end)
@@ -239,8 +241,8 @@ def count_file(path, wanted):
             d = sum(1 for k in range(a, b) if not proof[pos + k])
             dc, pc, cl = dc + d, pc + (b - a) - d, cl + 1
         pos += len(line) + 1
-    return {"proof chars": pc, "def chars": dc, "tactic chars": tchars,
-            "tactic defs": tdefs, "code lines": cl, "files": 1}, names
+    return {"proof chars": pc, "def chars": dc, "wrapper chars": tchars,
+            "wrapper defs": tdefs, "code lines": cl, "files": 1}, names
 
 
 # Copies one revision of a repository into work, without touching the source.
@@ -261,7 +263,7 @@ def measure_corner(slot, work):
     per, names = {}, []
     for tree in ("theories", "extra"):
         per[tree] = dict.fromkeys(
-            ["proof chars", "def chars", "tactic chars", "tactic defs",
+            ["proof chars", "def chars", "wrapper chars", "wrapper defs",
              "code lines", "files"], 0)
         for d, _, fs in os.walk(os.path.join(base, tree)):
             for f in sorted(fs):

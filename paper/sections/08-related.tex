@@ -2,18 +2,43 @@
 \section{Related and Future Work}
 \label{sec:related}
 
-\paco{}~\cite{paco}, \gpaco{}~\cite{gpaco}, Pous~\cite{pous-companion}.
+Even with its complexity, \paco{} is a massive improvement over Rocq's native
+\cofix{} tactic and machinery, and indeed enabled the ITrees effort in the first
+place. In this study, we seek to now repave the road for which \paco{} broke the
+ground in the first place.
 
-Future: active-only up-to.
+\gpaco{} enables soundness proofs for up-to techniques in \paco{}. TODO MORE.
 
-\gap{The active-only up-to item wants two or three sentences, since it is the
-theoretical successor to this work. The shape from the talk (slide 90): we can
-rewrite by strong bisimilarity but not by weak bisimilarity in general; there
-are special cases where we can, and only if the coinduction hypothesis is used
-under $\beta$ rather than under $\tau$. \gpaco{} allows this and so does the
-diacritical companion~\cite{diacritical}. Can we recover this power in the land
-of the tower?}
+Up-to techniques are a long-studied technique in coinduction and bisimilation
+theory. They enable proofs by coinduction that must show the candidate $R$ is a
+post-fixpoint of $b (f R)$ rather than $b R$ for a certain sound $f$. Given the
+right $f$ (for example, the reflexive, transitive, or up-to closure of $R$),
+this can massively simplify a proof by coinduction. See~\cite{pous-sangiorgi}
+for a comprehensive historical overview of up-to techniques.
 
-\note{One more open problem from the slides, if you want it (slide 58): prove
-that the tower construction coincides with Parrow and Weber's ordinal
-construction. It is stated as open in the talk and nowhere in the outline.}
+While traditional up-to techniques enable proving soundness for a single
+function, they still require a manual proof of $R \leq b (f R) \Rightarrow R
+\leq \nu b$. Pous showed that by using the \textit{companion} of $b$, or $b$'s
+greatest compatible function according to $\leq$ (with compatibility being a
+sufficient criterion for soundness of an up-to function), proofs by coinduction
+can avoid this manual proof entirely and simply prove that a candidate up-to
+function $f$ is below $b$'s companion according $\leq$~\cite{pous-companion}.
+Pous also defined the greatest fix point of $b$ as the companion applied to bottom
+($\bot$.) With these definitions, Pous showed a simplified framework for proof by
+coinduction that subsumed Parameterized Coinduction and functioned at any arity.
+However, this framework still required disperate techniques for proving the
+validity of certain up-to functions that were sound but not below the companion,
+and (TODO rewrite was pretty complicated as a way to define the gfp of b that
+didn't feel like how you would do a paper proof by coinduction).
+
+Then shafer-smolka, which Pous integrated.
+However, no write-up exists of this. This document aims secondarily to serve as a
+small tutorial to the library.
+
+Future: active-only up-to. \gap{The active-only up-to item wants two or three
+sentences, since it is the theoretical successor to this work. The shape from
+the talk (slide 90): we can rewrite by strong bisimilarity but not by weak
+bisimilarity in general; there are special cases where we can, and only if the
+coinduction hypothesis is used under $\beta$ rather than under $\tau$. \gpaco{}
+allows this and so does the diacritical companion~\cite{diacritical}. Can we
+recover this power in the land of the tower?}

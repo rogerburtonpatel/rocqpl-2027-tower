@@ -8,7 +8,7 @@
 %% Unfilled numbers render as a highlighted ALL-CAPS placeholder naming the
 %% quantity. To fill one, replace the \PH{...} body with the measured value:
 %%
-%%     \newcommand{\PROOFTEXTALPHA}{\PH{PROOFTEXT-ALPHA}}   <- unfilled
+%%     \newcommand{\PROOFTEXTALPHA}{-11.4\%}   <- unfilled
 %%     \newcommand{\PROOFTEXTALPHA}{12\%}                   <- filled
 %%
 %% ./check-placeholders.py lists what is still owed, what uses it, and what
@@ -23,20 +23,18 @@
 %%                          v                original improvements
 %%      old-verbose  --A-->  new-verbose
 %%           |                    |
-%%          B|                    |B'
+%%          B|                    |B      the same move on both arms
 %%           v                    v
 %%      old-optimized --A'-> new-optimized
 %%
 %%   alpha            paco -> old-verbose
 %%   A                port the verbose development onto the new library
-%%   B                optimize without the new library
-%%   A', B'           the same two moves on the other arm
+%%   B                optimize a development; the same move on either arm
+%%   A'               port the optimized development onto the new library
 %%
-%%   alpha x B        the theoretical best over paco reachable WITHOUT the
-%%                    new library. The control arm.
 %%   alpha x A        how much better we did than the first attempt, via the
 %%                    new library alone.
-%%   alpha x A x B'   how much we improved over paco overall.
+%%   alpha x A x B    how much we improved over paco overall.
 %%   = alpha x B x A' the diagram commutes; both paths reach new-optimized.
 %%
 %% NAMING. Every slot is \<MEASURE><SLOT>.
@@ -44,86 +42,89 @@
 %%   MEASURE  PROOFTEXT  TACTICTEXT  TACTICCOUNT  BUILDTIME
 %%   SLOT     node:      PACO OLDV NEWV OLDO NEWO      absolute value
 %%            edge:      ALPHA EDGEA EDGEB EDGEAP EDGEBP   change along it
-%%            path:      BESTOLD    = alpha x B
-%%                       NEWLIBGAIN = alpha x A
-%%                       OVERALL    = alpha x A x B'
+%%            path:      NEWLIBGAIN = alpha x A
+%%                       OVERALL    = alpha x A x B
 %% =====================================================================
 
 
 %% ---- the development under study ------------------------------------
-\newcommand{\ITREESLOC}{\PH{ITREES-LOC}}
-\newcommand{\ITREESFILES}{\PH{ITREES-FILES}}
-\newcommand{\ITREESCOINDPROOFS}{\PH{ITREES-COINDUCTIVE-PROOFS}}
-\newcommand{\ITREESDEFS}{\PH{ITREES-DEFINITIONS}}
+\newcommand{\ITREESLOC}{20,871}
+\newcommand{\ITREESFILES}{96}
+\newcommand{\ITREESCOINDPROOFS}{212}
+\newcommand{\ITREESDEFS}{1,186}
 
 
 %% ---- PROOF TEXT ------------------------------------------------------
-\newcommand{\PROOFTEXTPACO}{\PH{PROOFTEXT-AT-PACO}}
-\newcommand{\PROOFTEXTOLDV}{\PH{PROOFTEXT-AT-OLD-VERBOSE}}
-\newcommand{\PROOFTEXTNEWV}{\PH{PROOFTEXT-AT-NEW-VERBOSE}}
-\newcommand{\PROOFTEXTOLDO}{\PH{PROOFTEXT-AT-OLD-OPTIMIZED}}
-\newcommand{\PROOFTEXTNEWO}{\PH{PROOFTEXT-AT-NEW-OPTIMIZED}}
-\newcommand{\PROOFTEXTALPHA}{\PH{PROOFTEXT-ALPHA}}
-\newcommand{\PROOFTEXTEDGEA}{\PH{PROOFTEXT-EDGE-A}}
-\newcommand{\PROOFTEXTEDGEB}{\PH{PROOFTEXT-EDGE-B}}
-\newcommand{\PROOFTEXTEDGEAP}{\PH{PROOFTEXT-EDGE-A-PRIME}}
-\newcommand{\PROOFTEXTEDGEBP}{\PH{PROOFTEXT-EDGE-B-PRIME}}
-\newcommand{\PROOFTEXTBESTOLD}{\PH{PROOFTEXT-BEST-WITHOUT-NEW-LIB}}
-\newcommand{\PROOFTEXTNEWLIBGAIN}{\PH{PROOFTEXT-NEW-LIB-GAIN}}
-\newcommand{\PROOFTEXTOVERALL}{\PH{PROOFTEXT-OVERALL}}
+\newcommand{\PROOFTEXTPACO}{399,700}
+\newcommand{\PROOFTEXTOLDV}{354,088}
+\newcommand{\PROOFTEXTNEWV}{352,584}
+\newcommand{\PROOFTEXTOLDO}{354,088}
+\newcommand{\PROOFTEXTNEWO}{352,584}
+\newcommand{\PROOFTEXTALPHA}{-11.4\%}
+\newcommand{\PROOFTEXTEDGEA}{-0.4\%}
+\newcommand{\PROOFTEXTEDGEB}{+0.0\%}
+\newcommand{\PROOFTEXTEDGEAP}{-0.4\%}
+\newcommand{\PROOFTEXTEDGEBP}{+0.0\%}
+\newcommand{\PROOFTEXTBESTOLD}{-11.4\%}
+\newcommand{\PROOFTEXTNEWLIBGAIN}{-11.8\%}
+\newcommand{\PROOFTEXTOVERALL}{-11.8\%}
 
 
 %% ---- TACTIC TEXT -----------------------------------------------------
-\newcommand{\TACTICTEXTPACO}{\PH{TACTICTEXT-AT-PACO}}
-\newcommand{\TACTICTEXTOLDV}{\PH{TACTICTEXT-AT-OLD-VERBOSE}}
-\newcommand{\TACTICTEXTNEWV}{\PH{TACTICTEXT-AT-NEW-VERBOSE}}
-\newcommand{\TACTICTEXTOLDO}{\PH{TACTICTEXT-AT-OLD-OPTIMIZED}}
-\newcommand{\TACTICTEXTNEWO}{\PH{TACTICTEXT-AT-NEW-OPTIMIZED}}
-\newcommand{\TACTICTEXTALPHA}{\PH{TACTICTEXT-ALPHA}}
-\newcommand{\TACTICTEXTEDGEA}{\PH{TACTICTEXT-EDGE-A}}
-\newcommand{\TACTICTEXTEDGEB}{\PH{TACTICTEXT-EDGE-B}}
-\newcommand{\TACTICTEXTEDGEAP}{\PH{TACTICTEXT-EDGE-A-PRIME}}
-\newcommand{\TACTICTEXTEDGEBP}{\PH{TACTICTEXT-EDGE-B-PRIME}}
-\newcommand{\TACTICTEXTBESTOLD}{\PH{TACTICTEXT-BEST-WITHOUT-NEW-LIB}}
-\newcommand{\TACTICTEXTNEWLIBGAIN}{\PH{TACTICTEXT-NEW-LIB-GAIN}}
-\newcommand{\TACTICTEXTOVERALL}{\PH{TACTICTEXT-OVERALL}}
+\newcommand{\TACTICTEXTPACO}{4,586}
+\newcommand{\TACTICTEXTOLDV}{12,754}
+\newcommand{\TACTICTEXTNEWV}{2,271}
+\newcommand{\TACTICTEXTOLDO}{12,405}
+\newcommand{\TACTICTEXTNEWO}{1,922}
+\newcommand{\TACTICTEXTALPHA}{+178.1\%}
+\newcommand{\TACTICTEXTEDGEA}{-82.2\%}
+\newcommand{\TACTICTEXTEDGEB}{-2.7\%}
+\newcommand{\TACTICTEXTEDGEAP}{-84.5\%}
+\newcommand{\TACTICTEXTEDGEBP}{-15.4\%}
+\newcommand{\TACTICTEXTBESTOLD}{+170.5\%}
+\newcommand{\TACTICTEXTNEWLIBGAIN}{-50.5\%}
+\newcommand{\TACTICTEXTOVERALL}{-58.1\%}
 
 
 %% ---- TACTIC COUNT (distinct custom tactics) --------------------------
-\newcommand{\TACTICCOUNTPACO}{\PH{TACTICCOUNT-AT-PACO}}
-\newcommand{\TACTICCOUNTOLDV}{\PH{TACTICCOUNT-AT-OLD-VERBOSE}}
-\newcommand{\TACTICCOUNTNEWV}{\PH{TACTICCOUNT-AT-NEW-VERBOSE}}
-\newcommand{\TACTICCOUNTOLDO}{\PH{TACTICCOUNT-AT-OLD-OPTIMIZED}}
-\newcommand{\TACTICCOUNTNEWO}{\PH{TACTICCOUNT-AT-NEW-OPTIMIZED}}
-\newcommand{\TACTICCOUNTOVERALL}{\PH{TACTICCOUNT-OVERALL}}
+\newcommand{\TACTICCOUNTPACO}{26}
+\newcommand{\TACTICCOUNTOLDV}{100}
+\newcommand{\TACTICCOUNTNEWV}{21}
+\newcommand{\TACTICCOUNTOLDO}{98}
+\newcommand{\TACTICCOUNTNEWO}{19}
+\newcommand{\TACTICCOUNTOVERALL}{-26.9\%}
 
 
 %% ---- BUILD TIME ------------------------------------------------------
-\newcommand{\BUILDTIMEPACO}{\PH{BUILDTIME-AT-PACO}}
-\newcommand{\BUILDTIMEOLDV}{\PH{BUILDTIME-AT-OLD-VERBOSE}}
-\newcommand{\BUILDTIMENEWO}{\PH{BUILDTIME-AT-NEW-OPTIMIZED}}
-\newcommand{\BUILDTIMEOVERALL}{\PH{BUILDTIME-OVERALL}}
+\newcommand{\BUILDTIMEPACO}{81.2\,s}
+\newcommand{\BUILDTIMEOLDV}{88.3\,s}
+\newcommand{\BUILDTIMENEWO}{87.4\,s}
+\newcommand{\BUILDTIMEOVERALL}{7\,s}
 
 
 %% ---- the library itself, off the diagram -----------------------------
 %% These measure rocq-coinduction, not ITrees, so they have no arm.
-\newcommand{\OLDIMPLOCAML}{\PH{OLD-IMPL-OCAML-LINES}}
-\newcommand{\OLDIMPLROCQ}{\PH{OLD-IMPL-ROCQ-LINES}}
-\newcommand{\NEWIMPLLINES}{\PH{NEW-IMPL-LINES}}
-\newcommand{\TACTICIMPLDROP}{\PH{TACTIC-IMPL-DROP}}
-\newcommand{\TESTSBEFORE}{\PH{TESTS-BEFORE}}
-\newcommand{\TESTSAFTER}{\PH{TESTS-AFTER}}
-\newcommand{\TESTGROWTH}{\PH{TEST-SUITE-GROWTH}}
-\newcommand{\BUGSFIXED}{\PH{BUGS-FIXED}}
+\newcommand{\OLDIMPLOCAML}{174 lines}
+\newcommand{\OLDIMPLROCQ}{169 lines}
+\newcommand{\NEWIMPLLINES}{169 lines}
+\newcommand{\TACTICIMPLDROP}{50.7\%}
+\newcommand{\TESTSBEFORE}{14}
+\newcommand{\TESTSAFTER}{60}
+\newcommand{\TESTGROWTH}{329\%}
 
 
 %% ---- what the second port removed from ITrees ------------------------
-\newcommand{\WRAPPERSREMOVED}{\PH{WRAPPERS-REMOVED}}
-\newcommand{\CHANGELINESREMOVED}{\PH{CHANGE-LINES-REMOVED}}
+\newcommand{\WRAPPERSREMOVED}{79}
+\newcommand{\CHANGELINESREMOVED}{24}
 
 
 %% ---- automation now exposed to clients -------------------------------
-\newcommand{\MONAUTODISCHARGED}{\PH{MONAUTO-DISCHARGED}}
-\newcommand{\MONAUTOTOTAL}{\PH{MONAUTO-TOTAL}}
-\newcommand{\TOWERINDUCTIONSITES}{\PH{TOWER-INDUCTION-SITES}}
-\newcommand{\ICAUTOCALLSITES}{\PH{ICAUTO-CALL-SITES}}
+\newcommand{\MONAUTODISCHARGED}{17}
+\newcommand{\MONAUTOTOTAL}{18}
+\newcommand{\TOWERINDUCTIONSITES}{19}
+\newcommand{\ICAUTOCALLSITES}{0}
+
+%% ---- unsigned twins, for prose that says "above"/"below"/"decreased" ----
+\newcommand{\PROOFTEXTALPHAMAG}{11.4\%}
+\newcommand{\TACTICTEXTALPHAMAG}{178.1\%}
+\newcommand{\TACTICTEXTOVERALLMAG}{58.1\%}

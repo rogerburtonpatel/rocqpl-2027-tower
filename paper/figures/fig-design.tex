@@ -1,5 +1,6 @@
 % !TEX root = ../main.tex
-%% The measurement diagram. Five checkpoints, five moves; the square commutes.
+%% The measurement diagram. Five checkpoints; the square commutes. The two
+%% vertical edges are the same move, so both are B.
 \begin{figure}[t]
 \centering
 \small
@@ -13,16 +14,13 @@
   \draw[->] (paco) -- node[right] {$\alpha$} (ov);
   \draw[->] (ov) -- node[above] {$A$} (nv);
   \draw[->] (ov) -- node[left] {$B$} (oo);
-  \draw[->] (nv) -- node[right] {$B'$} (no);
+  \draw[->] (nv) -- node[right] {$B$} (no);
   \draw[->] (oo) -- node[below] {$A'$} (no);
 \end{tikzpicture}
 \caption{The measurement design. $\alpha$ is the first attempt, carrying all the
-original improvements. $A$ ports a development onto the rewritten library; $B$
-optimizes it without the rewritten library. The square commutes, so
-$\alpha A B'$ and $\alpha B A'$ both measure the overall improvement over
-\code{paco}. \emph{old-optimized} is the control arm: $\alpha B$ is the best we
-could have reached without the rewrite, so $A'$ isolates what the rewrite
-contributed from what a second, more practised pass would have contributed
-anyway.}
+original improvements. $A$ ports a development onto the rewritten library and
+$A'$ does the same to the optimized one; $B$ optimizes a development, and is
+the same move on both arms. The square commutes, so $\alpha A B$ and
+$\alpha B A'$ both reach \emph{new-optimized}.}
 \label{fig:design}
 \end{figure}

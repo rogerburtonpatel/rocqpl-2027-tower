@@ -1,8 +1,7 @@
 % !TEX root = ../main.tex
 %% The five checkpoints of Figure 1, on every measure.
 \begin{table}[t]
-\caption{The five checkpoints of \Cref{fig:design}. \emph{old-optimized} is the
-control arm: the best reachable without the rewritten library.}
+\caption{The five checkpoints of \Cref{fig:design}.}
 \label{tab:grid}
 \centering
 \small
@@ -19,11 +18,9 @@ new-optimized  & \PROOFTEXTNEWO{} & \TACTICTEXTNEWO{} & \TACTICCOUNTNEWO{} \\
 \end{tabular}
 \end{table}
 
-%% The three paths the design is built to compare.
+%% The paths the design is built to compare.
 \begin{table}[t]
-\caption{The three comparisons \Cref{fig:design} is built to support. $\alpha B$
-is what we could have reached without the rewrite; $\alpha A B'$ is what we did
-reach.}
+\caption{The comparisons \Cref{fig:design} is built to support.}
 \label{tab:paths}
 \centering
 \small
@@ -33,11 +30,9 @@ Path & what it measures & proof text & tactic text \\
 \midrule
 $\alpha$      & the first attempt
               & \PROOFTEXTALPHA{}      & \TACTICTEXTALPHA{} \\
-$\alpha B$    & best without the rewrite
-              & \PROOFTEXTBESTOLD{}    & \TACTICTEXTBESTOLD{} \\
 $\alpha A$    & the rewrite, from the first attempt
               & \PROOFTEXTNEWLIBGAIN{} & \TACTICTEXTNEWLIBGAIN{} \\
-$\alpha A B'$ & overall, against \code{paco}
+$\alpha A B$  & overall, against \code{paco}
               & \PROOFTEXTOVERALL{}    & \TACTICTEXTOVERALL{} \\
 \bottomrule
 \end{tabular}

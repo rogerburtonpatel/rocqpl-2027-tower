@@ -25,25 +25,23 @@ Tactic Notation "coinduction" ident(R) simple_intropattern(H) :=
 \NEWIMPLLINES{} in total.
 \end{gapbox}
 
-Fixed the bugs. \BUGSFIXED{}.
+Fixed the bugs.
 
 Size went way down, by \TACTICIMPLDROP{}. We took the number of tests from
 \TESTSBEFORE{} to \TESTSAFTER{}, a \TESTGROWTH{} increase, to validate that the
 approach had the desired behaviors.
 
-\note{\textbf{Two numbers in the outline disagree with each other} and both are
-now placeholders. The contributions list says the testing was
-\emph{quadrupled}; this section says the number of tests \emph{tripled}. Pick
-one when \code{TEST-SUITE-GROWTH} is filled and the other use will follow, since
-both read the same macro.}
+Removing the plugin changed how inf-closedness gets discharged, and the
+replacement is not equivalent.
 
-\begin{notebox}
-\textbf{Fourth place a slide adds something, and it is a limitation rather than
-a result.} Slide 82 discloses the tradeoff the outline does not mention:
-replacing the plugin means inf-closedness is now discharged by proof search,
-\code{icauto}, which is nondeterministic. It is adjustable by users through
-\code{auto} depth, and it reports the predicate it got stuck on rather than
-failing opaquely. An experience report that describes a rewrite and omits what
-the rewrite cost will read as advocacy; this is the one place the paper can be
-straightforwardly honest about a downside.
-\end{notebox}
+TODO reword
+
+The plugin decided inf-closedness by reification: it inspected the goal, either
+recognized its shape and built the term, or failed. The outcome was a function
+of the goal alone. \code{icauto} decides it by proof search over a hint
+database, so the outcome is a function of the goal, the hints in scope, and the
+depth \code{auto} is allowed. That makes it nondeterministic in a way the plugin
+was not: the same goal can succeed in one development and fail in another that
+has different hints loaded. The compensations are that both inputs are under the
+user's control, and that a failure names the predicate the search could not
+close instead of reporting that the tactic did not apply.

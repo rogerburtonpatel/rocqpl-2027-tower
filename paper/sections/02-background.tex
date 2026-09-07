@@ -1,0 +1,136 @@
+% !TEX root = ../main.tex
+\section{Notation and Background: Coinduction, Paco, and Tower Induction}
+\label{sec:background}
+
+\subsection{Notation.} We will work in the context of complete lattices, written
+$\CL$. We write $x==y$ over two elements $x$ and $y$ of a complete lattice to
+mean $x \leq y$ and $y \leq x$. We write $b$ to refer to a function on elements
+of a given complete lattice that is monotone with respect to the preorder
+$\leq$. We write \mon{X} to mean a monotone function from type $X$ to type $X$.
+We write \gfp{} or $\nu$ to refer to the greatest fix point of a given monotone
+function.
+
+\subsection{Theoretical background}
+
+
+\textbf{Lattices of Relations.} We rely on the fact that Propositions (\P{})
+form a complete lattice, with $\top = \mathsf{True}$, $\bot = \mathsf{False}$,
+and $\leq~=~\Rightarrow$. Additionally, for any $L$, if $L$ is a complete
+lattice, then the functions with type $X \rightarrow L$ for any $X$ form a
+complete lattice. Therefore functions with type $X \to Y \to \P$ form a complete
+lattice for any $X$ and $Y$, with $\leq$ determined pointwise: $f \leq g :=
+\forall x y, f x y \Rightarrow g x y$.
+
+\textbf{Coinduction.} \textit{Coinduction} is used for writing an infinite proof
+about (potentially) infinite objects. In particular, coinduction is useful for
+proving properties about nonterminating programs. One common such property of
+two potentially-diverging programs is \textit{bisimilarity}: do two programs
+exhibit the same observable behaviors forever?
+
+To prove two objects \p{} and \q{} of type $\mathsf{X}$ and $\mathsf{Y}$ are
+\textit{bisimilar} by coinduction, we must demonstrate that they are related by
+the \textit{greatest fix point} (\gfp{} or $\nu$), of a monotone function $b$ of
+type \mon{X \to Y \to \P}.
+
+The intuition is that $b~R~p~q$ indicates $p$ and $q$ are observationally
+equivalent for a single step, after which their continuations are related by
+$R$. Since $\nu b == b (\nu b)$, as it is a fix point of $b$, if $\nu b~p~q$
+then $p$ and $q$ are observationally equivalent for any number of steps, i.e.,
+any number of unfoldings into $b$.
+
+To show $\nu b~\p{}~\q{}$, it suffices to show $R~\p{}~\q{}$ for any $R$ that
+is a post-fixpoint of $b$. This proof principle, commonly called
+\textit{Knaster-Tarski Coinduction}~\cite{knaster,tarski}, is perhaps the
+simplest mental model for intuiting proof by coinduction: by demonstrating a
+relation that contains the desired \p{} and \q{} and is preserved by any
+observation of $b$, the technique proves that \p{} and \q{} are
+observationally equivalent forever. Written formally:
+$$ \frac{R \leq b R}{R \leq \nu b} $$
+
+\textbf{Up-To Techniques.} \textit{Up-to techniques} enable shorter and more
+modular proofs by coinduction. For a function $f$ with certain properties, it
+suffices to show that the candidate relation $R$ is a post-fixpoint of $b (f R)$
+rather than $b R$:
+$$ \frac{R \leq b(f R)}{R \leq \nu b} $$ Given the right $f$ (for example, the
+reflexive, transitive, or up-to closure of $R$), this can massively simplify a
+proof. The onus is on the user to supply a proof that $f$ is a sound choice for
+an up-to function.
+
+There are many techniques for such soundness proofs (often called ``up-to
+proofs''), though some are far more complex than others and require larger
+amounts of theoretical knowledge. As with proofs by coinduction, up-to proofs
+should be simplified as much as possible by the theoretical framework of study.
+See~\cite{pous-sangiorgi} for a comprehensive historical overview of up-to
+techniques.
+
+
+\textbf{\cofix{}.} Though Knaster-Tarski provides a lattice-theoretic principle
+for proof by coinduction, Rocq's default method is instead a
+\textit{type-theoretic} one called \cofix{}. While \cofix{} suffices for simple
+proofs, it does not scale, is difficult to use, and has no tooling for proving
+the soundness of up-to techniques.
+
+\textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings
+was Parameterized Coinduction (\paco{})~\cite{paco}. At a theoretical level,
+\paco{} formalizes an extended form of Knaster-Tarski coinduction by
+parameterizing the greatest fixpoint with an accumulator variable. This allows
+users to safely accumulate previously visited relations during a proof (TODO:
+justify why this is important, or drop it). For more advanced up-to
+techniques, the library relies on Generalized Parameterized Coinduction
+(\gpaco{})~\cite{gpaco}. The theoretical machinery of \gpaco{} relies on
+closure operators (companions)~\cite{pous-companion} and is too complex to
+detail fully here, but it forms the backbone of advanced coinductive
+reasoning.
+
+However, \paco{} and \gpaco{} introduce significant friction in practice:
+\begin{itemize}
+    \item \textbf{Arity Bloat:} \paco{} requires distinct definitions and lemmas
+    for every arity of relation (e.g., \code{paco1} through \code{paco14}). This
+    ``arity hell'' clutters the namespace, complicates automation, and slows
+    compilation time.
+    \item \textbf{Theoretical Overhead:} Proving the soundness of an up-to
+    technique in \paco{} relies on a different theoretical framework than the
+    primary proof by coinduction, forcing the user to juggle two distinct
+    mathematical models.
+    \item \textbf{Tactic Surface:} Managing the accumulated context in \gpaco{}
+    requires a large, specific vocabulary of tactics.
+\end{itemize}
+
+\textbf{Tower Induction.} Tower induction offers a unified alternative by
+interpreting coinduction through transfinite induction of $b$. Following
+Schäfer and Smolka, we construct a chain $C$ that is closed under $b$ and under
+infima. We define this chain inductively in Rocq:
+\begin{lstlisting}
+Inductive C: X -> Prop :=
+| Cb:   forall x, C x -> C (b x)
+| Cinf: forall T, T <= C -> C (inf T).
+\end{lstlisting}
+Crucially, the \gfp{} is simply the infimum of this chain. Because of this, the
+proof structure for standard coinduction and the soundness of up-to techniques
+become completely identical: both are reduced to standard induction over the
+tower.
+
+To see this in practice, observe the goal state in Rocq immediately after
+applying the \code{coinduction} tactic. The tower-induction hypothesis
+(\code{CIH}) acts seamlessly as the coinduction hypothesis:
+\begin{lstlisting}
+c   : Chain b
+CIH : forall x, elem c x x
+--------------------------------
+forall x, b (elem c) x x
+\end{lstlisting}
+
+With tower induction offering a unified, theoretically simpler framework, we
+designed an experiment to port the \itrees{} library entirely away from \paco{},
+evaluating the practical impacts on tactic surface, proof size, and compilation
+time.
+
+\textbf{Interaction Trees (ITrees).} Interaction Trees~\cite{itrees} is a Rocq
+library providing a coinductive data structure for representing interactive
+and potentially non-terminating computations. Because ITrees are infinite
+structures, reasoning about program equivalence---such as comparing two
+programs while ignoring unobservable internal steps---requires extensive use
+of bisimulation and up-to techniques. Consequently, ITrees historically relied
+heavily on the \paco{} framework to manage these proofs, making it an ideal,
+large-scale candidate for our refactoring experiment.
+

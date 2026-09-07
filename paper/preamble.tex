@@ -20,6 +20,18 @@
 
 \usepackage[most]{tcolorbox}
 \usetikzlibrary{positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+%% ---------------------------------------------------------- chart palette
+%% One hue per checkpoint, held fixed across every figure. Validated for
+%% colour-vision deficiency; the green falls below 3:1 on white, so charts
+%% using it must label their marks directly.
+\definecolor{cpPaco}{HTML}{2A78D6}
+\definecolor{cpOld}{HTML}{EB6834}
+\definecolor{cpNew}{HTML}{1BAF7A}
+\definecolor{gridink}{HTML}{D8D8D4}
+\definecolor{axisink}{HTML}{52514E}
 \definecolor{noteback}{HTML}{FFF6E5}
 \definecolor{noterule}{HTML}{E0A040}
 \definecolor{gapback}{HTML}{EAF2FB}
@@ -63,7 +75,17 @@
 %% it cannot be \lstinline, which is verbatim.
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\gfp}{\ensuremath{\mathsf{gfp}}}
+%% single names
+\newcommand{\p}{\ensuremath{\mathsf{p}}}
+\newcommand{\q}{\ensuremath{\mathsf{q}}}
+\renewcommand{\b}{\ensuremath{\mathsf{b}}}
+\renewcommand{\P}{\ensuremath{\mathbb{P}}}
+\newcommand{\CL}{\ensuremath{\{X,~\leq~,\vee\}}}
+\newcommand{\mon}[1]{\ensuremath{\mathsf{mon}~{(#1)}}}
+
+\newcommand{\cofix}{\code{cofix}}
 \newcommand{\paco}{\code{paco}}
+\newcommand{\Ltac}{\code{Ltac}}
 \newcommand{\gpaco}{\code{gpaco}}
 \newcommand{\rc}{\code{rocq-coinduction}}
 \newcommand{\itrees}{ITrees}

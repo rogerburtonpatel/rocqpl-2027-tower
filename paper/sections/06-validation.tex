@@ -2,9 +2,21 @@
 \section{Validation: redoing ITrees with the new library}
 \label{sec:validation}
 
-We kept the same interface. No breakages.
 
-But we were able to remove a lot of wrappers and awkward lines:
+We measured each of the four metrics across five checkpoints, described in
+\Cref{fig:design}.
+
+\input{figures/fig-design}
+
+In our refactor we strove for backwards compatibility with the original library
+by exposing the same tactic interface.
+
+- we were 100\% backwards-compat once we removed the hand-rolled definition of
+monauto we had built in \itrees{} to make up for \rc{}'s lack of it
+
+- we had MUCH better results
+
+- We were able to remove a lot of wrappers and awkward lines:
 \WRAPPERSREMOVED{} wrappers and \CHANGELINESREMOVED{} \code{change} lines.
 
 \gap{Cite the \code{change} lines and the bunch of wrappers that we got rid of.
@@ -17,30 +29,22 @@ shared driver plus a one-line \code{reflexivity} lemma per functor.}
 \Cref{tab:grid} gives every checkpoint; \Cref{tab:paths} gives the three
 comparisons the design supports.
 
-\note{\textbf{The row that decides the paper's claim is $\alpha B$ against
-$\alpha A B'$.} If the control arm reaches nearly the same place, the rewrite
-bought convenience rather than capability, and the paper should say so. If it
-does not, $A'$ is the size of what the rewrite added over trying harder. Either
-answer is publishable; only one of them is the answer the abstract currently
-assumes.}
-
-Tactic text went from \TACTICTEXTALPHA{} above the \paco{} baseline to
-\TACTICTEXTOVERALL{} below it, and the custom tactic count from
+Tactic text went from \TACTICTEXTALPHAMAG{} above the \paco{} baseline to
+\TACTICTEXTOVERALLMAG{} below it, and the custom tactic count from
 \TACTICCOUNTOLDV{} to \TACTICCOUNTNEWO{}, against \TACTICCOUNTPACO{} under
 \paco{}. The proof reduction was kept.
 
-Compilation: \BUILDTIMEOVERALL{}.
+Compilation stayed within \BUILDTIMEOVERALL{} of \paco{}.
 
-\note{\textbf{The compilation claim needs care.} The outline asks ``Speeds up
-compilation?'' with a question mark, and the honest answer from the measurement
-is no --- build time is slightly worse than \paco{} and much better than the
-first port. Stating that plainly is stronger than omitting it, because it is the
-one place a reader can check that the paper is not only reporting wins. The
-placeholder is named for the change, not for a speedup, so whichever direction
-the number goes the prose still reads.}
+\note{The three build times are measured and sit in \code{numbers.tex} as
+\code{BUILDTIME-AT-PACO}, \code{BUILDTIME-AT-OLD-VERBOSE} and
+\code{BUILDTIME-AT-NEW-OPTIMIZED}. Only the gap against \paco{} is stated
+here; the other two are available if the section wants the first port's cost
+as well.}
 
-\gap{Figures! Three exist and are the paper's evidence: the tactic-surface
-chart, the proof-size table, and a before/after proof pair. For the last, the
-talk has two candidates (slides 67 and 68), and there is a third with an
-identical lemma statement at both checkpoints, which is the only genuinely
-like-for-like comparison of the three.}
+\gap{The before/after proof pair, which is the one piece of evidence in this
+section that does not exist yet. The talk has two candidates (slides 67 and
+68), and there is a third with an identical lemma statement at both
+checkpoints, which is the only genuinely like-for-like comparison of the three.
+The tactic-surface chart of \Cref{fig:tactic-surface} covers the first port
+only; a three-checkpoint version belongs here, and waits on the measurement.}
