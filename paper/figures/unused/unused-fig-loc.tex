@@ -38,7 +38,7 @@
 
 \newcommand{\locbar}[3]{%
   \addplot[draw=none, fill=#1] table [col sep=comma, x=idx, y=#3,
-      restrict expr to domain={\thisrow{idx}}{#2:#2}] {data/chart.csv};}
+      restrict expr to domain={\thisrow{idx}}{#2:#2}] {../../data/chart.csv};}
 
 \begin{figure*}[t]
 \centering
@@ -70,5 +70,5 @@ counts. Definitions and proofs barely move across the three checkpoints.
 Tactic code, the measure enhanced coinduction was expected to reduce, almost
 triples at the first port and returns below the \paco{} baseline only after the
 library was rewritten.}}
-\label{fig:loc}
+\label{unused-fig:loc}
 \end{figure*}

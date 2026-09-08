@@ -1,0 +1,23 @@
+DIGEST e61e6d5b8c203e88972af858155f7fd4
+Fgfp_in_premise
+R467:469 Coinduction.all <> <> lib
+R479:492 Coinduction.rel CoindNotations <> mod
+sec 504:510 <> Premise
+var 524:524 Premise b
+R528:530 Coinduction.lattice <> mon rec
+R536:539 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R533:535 Corelib.Init.Datatypes <> nat ind
+R543:546 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R540:542 Corelib.Init.Datatypes <> nat ind
+def 557:595 <> Unnamed_thm
+binder 569:569 <> x:3
+binder 571:571 <> y:4
+R583:586 Corelib.Init.Logic <> ::type_scope:x_'->'_x not
+R574:576 Coinduction.tower <> gfp def
+R580:580 gfp_in_premise <> x:3 var
+R582:582 gfp_in_premise <> y:4 var
+R578:578 gfp_in_premise <> Premise.b var
+R587:589 Coinduction.tower <> gfp def
+R593:593 gfp_in_premise <> x:3 var
+R595:595 gfp_in_premise <> y:4 var
+R591:591 gfp_in_premise <> Premise.b var

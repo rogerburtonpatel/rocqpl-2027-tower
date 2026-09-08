@@ -8,12 +8,6 @@
 \usepackage{amssymb}
 \usepackage{cleveref}
 \usepackage{enumitem}
-%% AI: [htt] gives typewriter text a hyphen character, without which TeX
-%% AI: will not break \code even at a hyphen the name already contains.
-%% AI: \nohyphens inside \code then switches pattern hyphenation off for
-%% AI: that text only, so rocq-coinduction breaks after rocq- but punfold
-%% AI: is never split into pun-fold. Prose hyphenates as before.
-\usepackage[htt]{hyphenat}
 
 %% CPP is double-blind.
 \acmConference[CPP '27]{Certified Programs and Proofs}{January 2027}{}
@@ -90,7 +84,7 @@
 %% ------------------------------------------------------------------ macros
 %% \code must survive inside macro arguments (notes, captions, headings), so
 %% it cannot be \lstinline, which is verbatim.
-\newcommand{\code}[1]{\texttt{\nohyphens{\detokenize{#1}}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\gfp}{\ensuremath{\mathsf{gfp}}}
 %% single names
 \newcommand{\p}{\ensuremath{\mathsf{p}}}
@@ -109,8 +103,9 @@
 \newcommand{\paco}{\code{paco}}
 \newcommand{\Ltac}{\code{Ltac}}
 \newcommand{\gpaco}{\code{gpaco}}
+\newcommand{\coinduction}{\code{coinduction}}
 \newcommand{\rc}{\code{rocq-coinduction}}
-\newcommand{\rcimproved}{improved \code{rocq-coinduction}}
+\newcommand{\newrc}{\code{new-rocq-coinduction}}
 \newcommand{\itrees}{ITrees}
 \newcommand{\rocq}{Rocq}
 

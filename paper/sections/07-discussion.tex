@@ -20,10 +20,42 @@ monotonicity for simple proofs. We now expose this. It discharges
 \ICAUTOCALLSITES{} explicit calls to \code{icauto}, because the obligation is
 discharged without the user seeing it.
 
-\note{\textbf{This section is the paper's best argument and the outline
-under-sells it.} ``Put tactics in the library that should have been there'' is
-contribution (d), and this is where it is cashed out: two pieces of automation
-that \itrees{} had built ad hoc, or that only \paco{} had, are now part of the
-library and available to every client. That is a claim about library design,
-not about one port, and it is the part most likely to outlive the specific
-numbers.}
+\AI{Facts available for this section, as bullets. Each is measured; none is
+written up yet.
+
+\begin{itemize}
+  \item \textbf{The thesis the section does not yet state.} Every benefit below
+  is the same thing: automation that was locked inside the OCaml plugin, or
+  that only \paco{} had, is now client-facing. \code{icauto}, \code{monauto}
+  and the \code{to_mon} driver are three instances of one pattern. This is a
+  claim about library design rather than about one port.
+
+  \item \textbf{\code{icauto} has \ICAUTOCALLSITES{} explicit call sites.}
+  \itrees{} uses tower induction at \TOWERINDUCTIONSITES{} sites and never
+  calls \code{icauto} by hand. The inf-closedness obligation, which the entire
+  OCaml plugin existed to discharge, is now invisible to the user.
+
+  \item \textbf{\code{monauto} discharges \MONAUTODISCHARGED{} of
+  \MONAUTOTOTAL{} monotonicity statements.} The remaining one is worth naming;
+  a reviewer will ask what the automation misses. We have not identified it.
+
+  \item \textbf{Backwards compatibility cost one deletion.} The port was fully
+  backwards-compatible once the hand-rolled \code{monauto} that \itrees{} had
+  built to cover \rc{}'s lack of it was removed. That is the same story as the
+  bullet above: \itrees{} had built the library's missing feature itself, and
+  the rewrite took it upstream.
+
+  \item \textbf{The port removed 44 tactic definitions and added 52}, a net of
+  eight. Of the 52, roughly 4,500 characters sit in one downstream development,
+  \code{extra/Secure/}, and \code{smart_constructor} alone is 2,271. On the
+  library proper the count is 78 under \paco{} against 77 after, one below.
+
+  \item \textbf{Tactics unrelated to coinduction did not move.} Non-wrapper
+  tactic text went from 15,524 characters to 15,884 across the whole
+  experiment. The port did not disturb tactics it had no business disturbing.
+
+  \item \textbf{The one disclosed cost was paid and closed.}
+  \Cref{sec:reimplementation} notes that inf-closedness is now proof search
+  rather than reification. Zero call sites, and no behavioural difference in
+  the tests or in \itrees{}, is where that tradeoff is settled.
+\end{itemize}}

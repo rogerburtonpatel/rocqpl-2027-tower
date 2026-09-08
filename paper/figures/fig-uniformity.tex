@@ -1,0 +1,92 @@
+% !TEX root = ../main.tex
+%% AI: this file was written by the assistant, comments included.
+%% AI: Proof openings quoted from the paco and new-optimized checkpoints, cut
+%% AI: at the point where each proof stops being characteristic. The left
+%% AI: column is the same lemma (eqit_flip) in both rows. The source of the
+%% AI: bottom-left proof says [icoinduction], ITrees' own wrapper for
+%% AI: [coinduction R H; icbn]; the figure shows [coinduction], which is what
+%% AI: a library user writes. The caption discloses this.
+\begin{figure*}[t]
+\small
+\lstset{basicstyle=\ttfamily\scriptsize}
+
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{An ordinary coinductive proof}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{The soundness of an up-to technique}
+\end{minipage}
+
+\medskip
+\noindent\textit{Under \paco{}}\par\smallskip\noindent
+\begin{minipage}[t]{0.47\linewidth}
+\begin{lstlisting}
+Lemma eqit_flip RR b1 b2 : forall u v,
+  eqit (flip RR) b2 b1 v u -> eqit RR b1 b2 u v.
+Proof.
+  pcofix self; pstep.
+  intros u v euv. punfold euv.
+  red in euv |- *.
+  induction euv; pclearbot;
+    eauto 7 with paco itree.
+Qed.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\begin{lstlisting}
+Lemma eqitC_wcompat b1 b2 vclo ... :
+  wcompatible2 (eqit_ RR b1 b2 vclo) (eqitC b1 b2).
+Proof.
+  econstructor; [ eauto with paco itree | ].
+  intros. destruct PR.
+  punfold EQVl. punfold EQVr. unfold_eqit.
+  hinduction REL before r; ...
+    ... econstructor. gclo. ...
+Qed.
+\end{lstlisting}
+\end{minipage}
+
+\medskip
+\noindent\textit{Under \rc{}}\par\smallskip\noindent
+\begin{minipage}[t]{0.47\linewidth}
+\begin{lstlisting}
+Lemma eqit_flip RR b1 b2 : forall u v,
+  eqit (flip RR) b2 b1 v u -> eqit RR b1 b2 u v.
+Proof.
+  coinduction c CIH.
+  intros u v euv.
+  step in euv.
+  induction euv;
+    eauto 4 with itree.
+Qed.
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\begin{lstlisting}
+Lemma eqit_bind_chain b1 b2
+  (c : Chain (eqit_mon b1 b2)) ... :
+  elem c UU t1 t2 -> ... ->
+  elem c RR (ITree.bind t1 k1) (ITree.bind t2 k2).
+Proof.
+  tower induction.
+  - intros. down in *.
+    genobs t1 ot1. genobs t2 ot2.
+    hinduction H0 before RR; ...
+Qed.
+\end{lstlisting}
+\end{minipage}
+
+\caption{\AI{Proof openings, cut where each stops being characteristic. The
+left column is the same lemma in both rows. Under \paco{} the two proofs share
+no tactic: the ordinary one opens with \code{pcofix} and moves between
+\paco{}'s guarded and unguarded forms with \code{pstep}, \code{punfold} and
+\code{pclearbot}, while the up-to proof mentions none of them and instead
+builds a \code{wcompatible2} record and reasons with \code{gclo}. Under \rc{}
+both proofs invoke the tower and then do an ordinary induction on the
+derivation, with \code{step} and \code{down} moving between levels in each.
+\coinduction{} is not a second principle: as \Cref{fig:coinduction} shows, its
+body is \code{apply tower}, so the ordinary case is the up-to case with sugar.
+The bottom-left proof reads \code{icoinduction} in the source, \itrees{}'s own
+wrapper for \coinduction{}; we show the tactic a library user writes.}}
+\label{fig:uniformity}
+\end{figure*}

@@ -22,7 +22,7 @@
     xticklabel style={font=\scriptsize, color=axisink, anchor=north},
     yticklabel style={font=\scriptsize, color=axisink,
       /pgf/number format/1000 sep={\,}},
-    ylabel={characters of Ltac},
+    ylabel={characters of \Ltac{}},
     ylabel style={font=\scriptsize, color=axisink},
     scaled y ticks=false,
     ymajorgrids, grid style={gridink, line width=0.4pt},
@@ -40,7 +40,7 @@
       restrict expr to domain={\thisrow{idx}}{1:1}] {data/tactic-surface-initial.csv};
 \end{axis}
 \end{tikzpicture}
-\caption{\AI{Tactic surface, in characters of \Ltac{}, before and after the
-first port. It rose by \TACTICTEXTPORTMAG{}.}}
+\caption{Tactic size, in characters of \Ltac{}, before and after the first port.
+It rose by \TACTICTEXTPORTMAG{}.}
 \label{fig:tactic-surface}
 \end{figure}

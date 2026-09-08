@@ -32,16 +32,19 @@ Further examples appear in \Cref{sec:appendix}.
 
 \subsubsection{Negative Results}
 But this simplicity came at a cost: to write elegant proofs, \rc{} required many
-more wrapper tactics than \paco{}. We say a \TACTICTEXTPORTMAG{} increase in
-tactic text, from \TACTICCOUNTPACO{} custom tactics under \paco{} to
-\TACTICCOUNTOLDV{}. 
+more wrapper tactics than \paco{}. We saw a \TACTICTEXTPORTMAG{} increase in
+wrapper tactic text, and the number of wrapper tactics rose from
+\TACTICCOUNTPACO{} under \paco{} to \TACTICCOUNTOLDV{}. 
 
 \subsubsection{Neutral Results}
 
-Definition text and proof text largely the same. 
-some increase due to how \rc{} handles monotonicity. Describe. 
+Definition text and proof text stayed largely the same. The small rise in
+definitions comes from how \rc{} handles monotonicity. Under \paco{} a
+monotonicity fact is proved as a lemma, while under \rc{} it is defined as a
+dependent pair of a function with its monotonicity proof. Because these proofs
+became definitions in the port, definitions rose from \DEFCOUNTPACO{} to
+\DEFCOUNTOLDV{} while proofs fell from \PROOFCOUNTPACO{} to \PROOFCOUNTOLDV{}.
 
-(\Cref{fig:tactic-surface}).
 
 \input{figures/fig-tactic-surface}
 
@@ -49,34 +52,86 @@ We identified two main reasons for this blowup.
 
 \subsection{Discoveries and Secondary Discussion}
 
-\subsubsection{Bugs}
+\subsubsection{Bugs and Misleading Error Messages}
 \label{sec:bugs}
 
-\AI{On a goal whose premise mentions the same \gfp{} as its conclusion ---
-routine in \itrees{}, where a lemma commonly assumes one bisimilarity to
-conclude another ---}
+The original \rc{} reification module disallowed using the \coinduction{} tactic
+on a goal with the \gfp{} of two distinct \b, \b\code{'}: 
+
 \begin{lstlisting}
-forall (t1 : itree E R1) (t2 : itree E R2),
-  gfp (eqit_mon b1 b2) R1 R2 RR  t1 t2 ->
-  gfp (eqit_mon b1 b2) R1 R2 RR' t1 t2
+Goal gfp b 5 6 /\ gfp c 7 8.
+  Fail coinduction R H.
+Abort.
 \end{lstlisting}
-\AI{\code{coinduction R CIH} reports}
+
+This behavior is generally helpful: it is ambiguous which \gfp{} should
+\coinduction{} should pick. But the module's check for this form of goal
+over-approximated, and users were also unable to write proofs of the form
+$\gfp~\b~\p~\q~\to~\gfp~b'~\p~\q$. This latter excluded behavior is a very
+common proof pattern in \itrees: it shows up \PATTERNSITES{} times in the \paco{}
+version. 
+
+Furthermore, in this case, the error reported to the user was not the expected
+“only one gfp” (\code{only one coinductive predicate is allowed}, which the plugin does
+emit for other goal shapes), but
+instead was “no such section variable or assumption R”, where R was the
+candidate named in the coinduction tactic. 
+
+\begin{lstlisting}
+Goal forall (t1 : itree E R1) (t2 : itree E R2),
+  gfp (eqit_mon b1 b2) R1 R2 RR  t1 t2 ->
+  gfp (eqit_mon b1 b2) R1 R2 RR' t1 t2.
+  Fail coinduction R CIH.
+\end{lstlisting}{which reports}
 \begin{lstlisting}
 Error: No such section variable or assumption: R.
 \end{lstlisting}
-\AI{The message names \code{R}, the candidate the user just wrote, so it reads
+{The message names \code{R}, the candidate the user just wrote, so it reads
 as though the user's script is at fault rather than the goal shape being
-unsupported.}
+unsupported- which it should be.}
 
-\AI{TODO explain}
+The same happens when \coinduction{} is used a second time inside the first.
+Once the chain variable is introduced the conclusion is no longer a \gfp{}, so
+there is nothing to start a second proof on. If this happens, the module reports
 
-\subsubsection{\AI{Brittle tactics and the OCaml implementation}}
+\begin{lstlisting}
+Section Nested.
+  Variable A : Type.
+  Variable b : mon (A -> Prop).
+  Goal forall x, gfp b x.
+    coinduction R H.
+    Fail coinduction R2 H2.
+\end{lstlisting}
+\begin{lstlisting}
+Error:
+In environment
+A : Type
+b : mon (A -> Prop)
+R : Chain b
+H : forall x : A, `R x
+Unable to unify "forall x : Chain ?M569, ?M570 `x"
+  with "A".
+\end{lstlisting}
+\phantomsection\label{example:unification}
+
+The error message does not name the simple reason for the error: that the
+\coinduction{} tactic only serves to prove a goal about the \gfp. Instead it
+dumps unification internals, including two metavariables and the library's own
+\code{Chain} type that the user did not write. 
+
+
+Making a workaround required a lot of bespoke unfolding in \Ltac{} that itself was
+brittle. 
+
+(TODO elaborate as needed. QUESTION: how deep do we need to go here?)
+
+\subsubsection{Brittle tactics and the OCaml implementation}
 \label{sec:brittle}
 
-\rc{} tactics are a bit brittle.
+The tactics exported by the original \rc{} also required a lot of wrapping. 
 
-Also, slow to develop because of OCaml with invariants. \AI{The plugin's own
-comments state the obligations any change has to preserve:}
+Also, slow to develop because of OCaml with invariants. Only the plugin's
+comments state the obligations any change has to preserve:
 \begin{lstlisting}
 (* the key invariant is that [e] should be
    convertible to [pT a c r x] *)
@@ -85,17 +140,17 @@ comments state the obligations any change has to preserve:}
    [bool -> int -> (int -> constr) -> constr] *)
 \end{lstlisting}
 
-\AI{TODO explain}
+(TODO elaborate as needed. QUESTION: how deep do we need to go here?)
 
 \subsubsection{Consequences}
 \label{sec:consequences}
 
-\AI{\itrees{} worked around both. Two examples, live in the first port at
-\code{theories/Eq/Eqit.v}.}
+The result of both of these is that \itrees{} had to work around both.
 
-\AI{\itrees{} redefines \code{coinduction} over the library's own and then
-wraps that again, so that every call site normalises the goal before the
-library ever sees it:}
+\itrees{} must redefine is own \code{coinduction} tactic that carefully does the
+unfolding and refolding necessary to work around the bug. The same was true for
+\code{step}.
+
 \begin{lstlisting}
 Tactic Notation "coinduction"
   simple_intropattern(c) simple_intropattern(CIH) :=
@@ -105,13 +160,11 @@ Tactic Notation "icoinduction"
   simple_intropattern(R) simple_intropattern(H) :=
   coinduction R H; icbn.
 \end{lstlisting}
+\AI{Both live in \code{theories/Eq/Eqit.v}. Every call site goes through them,
+so the goal is normalised before the library ever sees it.}
 
-\AI{TODO explain}
+The consequence of this is that tactic size nearly tripled compared to \paco{}
+(\Cref{fig:tactic-surface}).
 
-\AI{Where the goal shape is one the plugin does not accept, the arguments are
-reverted and immediately reintroduced, as in \code{eqit_Proper_R}:}
-\begin{lstlisting}
-revert t1 t2. icoinduction R CIH. intros t1 t2 H0.
-\end{lstlisting}
-
-\AI{TODO explain}
+(TODO Write more here?)
+(QUESTION: do we need examples here? My feeling is yes. We have several.)

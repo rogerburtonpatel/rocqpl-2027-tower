@@ -4,17 +4,21 @@
 
 \subsection{Setup}
 
-% (TODO see if latex can autoderive line breaks here using a command,
-% defaults looked bad.)
-Based on the observation that tower induction provided \mbox{theoretical} simplicity
-over \paco{}, we hypothesized that\\ \rc{} (which implements tower induction)
-\\would enable proofs by coinduction that:
+Based on the observation that tower induction provided theoretical
+simplicity over \paco{}, we hypothesized that \rc{} (which implements tower
+induction) would enable proofs by coinduction that:
 \begin{enumerate}
     \item are shorter
     \item use fewer tactics, and
     \item are more uniform with up-to proofs
 \end{enumerate}
 than with \paco{}.
+
+\AI{\Cref{fig:uniformity} shows what the third of these means. Under \paco{}
+an up-to proof and an ordinary coinductive proof are stated in different
+vocabularies; under \rc{} they are stated in the same one.}
+
+\input{figures/fig-uniformity}
 
 
 To test our hypothesis, we ported \itrees{} from \paco{} to \rc{}
@@ -73,3 +77,8 @@ wrapper tactics & \TACTICCOUNTPACO{} & \TACTICTEXTPACO{} \\
 \end{tabular}
 \end{center}
 
+We opted over number of characters over lines of code (LOC), as we found this
+metric misleading: many proofs were mixed in style, with some having single long
+lines and others having many single-tactic ones (correspondingly definitions and
+tactics). We feel that number of characters gives a more accurate representation
+of the reductions and inflations that took place. 

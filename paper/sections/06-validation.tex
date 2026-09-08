@@ -1,9 +1,9 @@
 % !TEX root = ../main.tex
-\section{Validation: redoing ITrees with the new library}
+\section{Validation: redoing ITrees with \newrc{}}
 \label{sec:validation}
 
 
-We measured each of the four metrics across five checkpoints, described in
+We measured each of the six metrics across five checkpoints, described in
 \Cref{fig:design}.
 
 \input{figures/fig-design}
@@ -19,10 +19,20 @@ monauto we had built in \itrees{} to make up for \rc{}'s lack of it
 - We were able to remove a lot of wrappers and awkward lines:
 \WRAPPERSREMOVED{} wrappers and \CHANGELINESREMOVED{} \code{change} lines.
 
-\gap{Cite the \code{change} lines and the bunch of wrappers that we got rid of.
-The largest single instance is the per-functor \code{to_mon} block, which every
-downstream file carried a near-copy of, and which the rewrite replaced with one
-shared driver plus a one-line \code{reflexivity} lemma per functor.}
+\AI{One benefit we found was that a whole family of wrappers collapsed into a
+single tactic. Every downstream file carried its own near-copy of a
+\code{to_mon} block, unfolding that file's functor into the bundled monotone
+form by hand. \newrc{} replaced all of them with one shared driver and a
+one-line lemma per functor:}
+\begin{lstlisting}
+Lemma eqit_to_mon_obs b1 b2 f RR t1 t2 :
+  eqitF RR b1 b2 (f RR) (observe t1) (observe t2)
+  = eqit_mon b1 b2 f RR t1 t2.
+Proof. reflexivity. Qed.
+
+Hint Rewrite @eqit_to_mon_obs : to_mon_obs.
+\end{lstlisting}
+\AI{Seven such lemmas replaced nineteen hand-written blocks.}
 
 \input{figures/tbl-grid}
 
@@ -30,21 +40,8 @@ shared driver plus a one-line \code{reflexivity} lemma per functor.}
 comparisons the design supports.
 
 Tactic text went from \TACTICTEXTPORTMAG{} above the \paco{} baseline to
-\TACTICTEXTOVERALLMAG{} below it, and the custom tactic count from
-\TACTICCOUNTOLDV{} to \TACTICCOUNTNEWO{}, against \TACTICCOUNTPACO{} under
-\paco{}. The proof reduction was kept.
+\TACTICTEXTOVERALLMAG{} below it (\Cref{tab:paths}), and the custom tactic
+count from \TACTICCOUNTOLDV{} to \TACTICCOUNTNEWO{}, against
+\TACTICCOUNTPACO{} under \paco{}. The proof reduction was kept.
 
 \AI{Compilation stayed within \BUILDTIMEOVERALL{} of \paco{}.}
-
-\note{The three build times are measured and sit in \code{numbers.tex} as
-\code{BUILDTIME-AT-PACO}, \code{BUILDTIME-AT-OLD-VERBOSE} and
-\code{BUILDTIME-AT-NEW-OPTIMIZED}. Only the gap against \paco{} is stated
-here; the other two are available if the section wants the first port's cost
-as well.}
-
-\gap{The before/after proof pair, which is the one piece of evidence in this
-section that does not exist yet. The talk has two candidates (slides 67 and
-68), and there is a third with an identical lemma statement at both
-checkpoints, which is the only genuinely like-for-like comparison of the three.
-The tactic-surface chart of \Cref{fig:tactic-surface} covers the first port
-only; a three-checkpoint version belongs here, and waits on the measurement.}

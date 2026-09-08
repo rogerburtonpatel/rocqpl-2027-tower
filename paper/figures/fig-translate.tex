@@ -37,14 +37,12 @@ Proof.
   - rewrite H. econstructor. eauto with itree.
 Qed.
 \end{lstlisting}
-\caption{\AI{\code{eutt_translate}, at \paco{} and after the first port. The
-statement is character-for-character identical, and the port introduces no
-helper lemma, so the two proofs are directly comparable. The proof body falls
-from $391$ to $189$ characters. Four of the five cases disappear: under
-\paco{} each one must re-enter the guarded form with \code{gstep} and discharge
-the coinduction hypothesis with \code{pclearbot}, and those steps differ enough
-per case that they cannot be shared. With the guarded and unguarded forms
-identified, the cases become interchangeable and \code{eauto with itree}
-discharges them together. Only the case that rewrites by \code{H} survives.}}
+\caption{\code{eutt_translate}, at \paco{} and after the first port. The proof
+body falls from $391$ to $189$ characters, with four of the five cases
+disappearing. Under \paco{}, each case must re-enter the guarded form with
+\code{gstep} and discharge the coinduction hypothesis with \code{pclearbot}, and
+those steps differ enough per case that they cannot be shared. With the guarded
+and unguarded forms identified, the cases become interchangeable and \code{eauto
+with itree} discharges them together.}
 \label{fig:translate}
 \end{figure}

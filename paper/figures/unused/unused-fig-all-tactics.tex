@@ -37,10 +37,10 @@
     enlarge y limits={upper, value=0.16},
   ]
   \addplot[draw=none, fill=tacWrap] table [col sep=comma, x=idx, y=wrappers]
-      {data/all-tactics.csv};
+      {../../data/all-tactics.csv};
   \addlegendentry{wrapper tactics}
   \addplot[draw=none, fill=tacRest] table [col sep=comma, x=idx, y=nonwrappers]
-      {data/all-tactics.csv};
+      {../../data/all-tactics.csv};
   \addlegendentry{every other tactic}
 \end{axis}
 \end{tikzpicture}
@@ -49,5 +49,5 @@ portion is the wrapper subset the paper measures; the light portion is every
 other \Ltac{} and \code{Tactic Notation} in the development. The wrapper
 portion swings by a factor of six across the five checkpoints while the rest
 barely moves.}}
-\label{fig:all-tactics}
+\label{unused-fig:all-tactics}
 \end{figure}

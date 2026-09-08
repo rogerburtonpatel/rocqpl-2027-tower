@@ -7,13 +7,13 @@ at scale by porting \itrees{} and benchmarking proof size, tactic count, and
 definition size, controlling for orthogonal optimizations. While the initial \rc{} 
 port yielded smaller proofs, usability bugs and under-expressive OCaml-based 
 tactics caused severe tactic inflation. To ameliorate this, we developed 
-\rcimproved{}, a Gallina- and Ltac-native rewrite that fixed the bugs, exported 
-more robust tactics, and reduced the tactic interface by TODO\% CHARS. With 
-\rcimproved{}, we eliminated the tactic inflation while maintaining the proof size 
+\newrc{}, a Gallina- and \Ltac{}-native rewrite that fixed the bugs, exported 
+more robust tactics, and reduced the tactic interface by \TACTICIMPLDROP{}. With 
+\newrc{}, we eliminated the tactic inflation while maintaining the proof size 
 reduction, yielding an \itrees{} implementation strictly more efficient across all 
 measured metrics than \paco{}. 
 
-A practical limitation remains evaluating \rcimproved{} beyond \itrees{}. While 
+A practical limitation remains evaluating \newrc{} beyond \itrees{}. While 
 \itrees{} validates \rc{} against many common coinductive proof patterns, its 
 underlying mechanisms may prove awkward in other contexts. Refining \rc{} for 
 these edge cases is compelling future work. Because \rc{} already streamlines 

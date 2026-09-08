@@ -1,5 +1,6 @@
 % !TEX root = ../main.tex
-%% AI: this file was written by the assistant, comments included.
+%% AI: this file was written by the assistant, comments included. 
+%% HUMAN: Except for the caption! 
 %% AI: Refactor and Refactor' are one move, as are Optimize and Optimize';
 %% AI: the figure labels both pairs without the prime. collect-data.py still
 %% AI: measures all four.
@@ -7,13 +8,16 @@
 \begin{figure}[t]
 \centering
 \small
-\begin{tikzpicture}[>=stealth, node distance=15mm and 24mm,
-                    every node/.style={font=\small}]
-  \node (paco) {\code{paco}};
-  \node (ov) [below=of paco] {old-verbose};
-  \node (nv) [right=of ov] {new-verbose};
-  \node (oo) [below=of ov] {old-optimized};
-  \node (no) [right=of oo] {new-optimized};
+%% Columns are pinned to fixed x rather than placed with [right=of ...],
+%% which measures from each node's edge: old-optimized is wider than
+%% old-verbose, so the right column drifted and the square came out a
+%% trapezoid.
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+  \node (paco) at (0,3)   {\code{paco}};
+  \node (ov)   at (0,1.5) {old-verbose};
+  \node (nv)   at (4.6,1.5) {new-verbose};
+  \node (oo)   at (0,0)   {old-optimized};
+  \node (no)   at (4.6,0) {new-optimized};
   \draw[->] (paco) -- node[right] {\Port{}} (ov);
   \draw[->] (ov) -- node[above] {\Refactor{}} (nv);
   \draw[->] (ov) -- node[left] {\Optimize{}} (oo);
@@ -21,9 +25,8 @@
   \draw[->] (oo) -- node[below] {\Refactor{}} (no);
 \end{tikzpicture}
 \caption{The measurement design for the second experiment. \Port{} is the first
-port, carrying all the original improvements. \Refactor{} ports a development onto the
-rewritten library. \Optimize{} are all optimizations orthogonal to the \rc{} refactor. 
-\AI{Each is measured on both arms and comes out the same either
-way, so the diagram has two moves rather than four.}}
+port, carrying all the original improvements. \Refactor{} ports a development
+onto the rewritten library. \Optimize{} are all optimizations orthogonal to the
+\rc{} refactor. In our data collection, we test to ensure the diagram commutes.}
 \label{fig:design}
 \end{figure}

@@ -65,16 +65,17 @@ contributions are:
 
 \begin{enumerate}
   \item \textbf{A Native Re-engineering of \rc{}:} We replaced the OCaml plugin
-  with Gallina and Ltac, making the library \rocq{}-native. This implementation
+  with Gallina and \Ltac{}, making the library \rocq{}-native. This implementation
   is \TACTICIMPLDROP{} smaller than the original code, resolves existing bugs,
   quadruples the test suite, and exports missing, highly expressive tactics.
   \item \textbf{An Empirical Evaluation of Coinductive Tooling:} We evaluate the
-  differences between the \paco{}-based, original \rc{}-based, and re-engineered
-  \rc{}-based ITrees developments.
+  differences between the \paco{}-based, \rc{}-based, and \newrc{}-based
+  ITrees developments.
   \item \textbf{Measurable Proof Reduction:} We demonstrate that our
-  re-engineered \rc{} maintains the 12\% reduction in proof text from the
-  initial port, while drastically reducing the required tactic text from 178\%
-  above the \paco{} baseline to 44.5\% below it.
+  \newrc{} maintains the \PROOFTEXTPORTMAG{} reduction in proof text from the
+  initial port, while drastically reducing the required tactic text from
+  \TACTICTEXTPORTMAG{} above the \paco{} baseline to
+  \TACTICTEXTOVERALLMAG{} below it.
 \end{enumerate}
 
 

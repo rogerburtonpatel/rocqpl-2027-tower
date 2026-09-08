@@ -99,7 +99,7 @@ However, \paco{} and \gpaco{} introduce significant friction in practice:
 \textbf{Tower Induction.} Tower induction offers a unified alternative by
 interpreting coinduction through transfinite induction of $b$. Following
 Schäfer and Smolka, we construct a chain $C$ that is closed under $b$ and under
-infima. We define this chain inductively in Rocq:
+infima (\b-closed and inf-closed). We define this chain inductively in Rocq:
 \begin{lstlisting}
 Inductive C: X -> Prop :=
 | Cb:   forall x, C x -> C (b x)
@@ -108,11 +108,18 @@ Inductive C: X -> Prop :=
 Crucially, the \gfp{} is simply the infimum of this chain. Because of this, the
 proof structure for standard coinduction and the soundness of up-to techniques
 become completely identical: both are reduced to standard induction over the
-tower.
+tower. 
 
-To see this in practice, observe the goal state in Rocq immediately after
-applying the \code{coinduction} tactic. The tower-induction hypothesis
-(\code{CIH}) acts seamlessly as the coinduction hypothesis:
+Also crucially, the second case of the induction- that the predicate \code{P} in
+question is inf-closed- can be dispatched in the cases of most practical goal
+shapes for a coinductive proof. The original \rc{} library proves
+inf-closedeness automatically using a reification module written in OCaml; our
+newer approach uses a decision procedure based on \rocq's \code{auto}.
+
+To see proof by coinduction using the tower principle in practice, observe the
+goal state in Rocq immediately after applying the \code{coinduction} tactic from
+\rc{}. The tower-induction hypothesis (\code{CIH}) acts seamlessly as the
+coinduction hypothesis:
 \begin{lstlisting}
 c   : Chain b
 CIH : forall x, elem c x x
