@@ -1,6 +1,0 @@
-idx,label,wrappers,nonwrappers,total
-0,paco,4586,15524,20110
-1,old-verbose,12754,19266,32020
-2,old-optimized,12405,16094,28499
-3,new-verbose,2271,19056,21327
-4,new-optimized,1922,15884,17806

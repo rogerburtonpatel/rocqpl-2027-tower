@@ -1,3 +1,6 @@
+(* HUMAN: This file was created by an AI to reproduce a known failure, but all
+proof text is originally human written. *)
+
 (* A second [coinduction] inside the first is rejected by both libraries: once
    the chain variable is introduced the conclusion is no longer a [gfp], so
    there is nothing to start a second proof on. Only the message differs.

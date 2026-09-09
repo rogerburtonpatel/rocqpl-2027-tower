@@ -1,52 +1,49 @@
-% !TEX root = ../main.tex
+% !TEX root = ../main.tex HUMAN: This file was created by AI and edited by a
+% human. 
 %% =====================================================================
-%% EVERY NUMBER THE PAPER STATES. This file is the whole data handoff.
+%% This file contains every number (data value) the paper states. This file is
+% the handoff between data collection and the typesetting.
 %%
-%% OWNED BY THE DATA PASS. The typesetting pass does not edit this file;
-%% the data pass edits nothing else. One number, one line, one place.
+%% The typesetting pass does not edit this file, this is the only .tex file
+%% edited by the data collection scripts. This means both can run in parallel.
 %%
-%% Unfilled numbers render as a highlighted ALL-CAPS placeholder naming the
+%% Unfilled numbers render as a highlighted ALL-CAPS placeholder naming the 
 %% quantity. To fill one, replace the \PH{...} body with the measured value:
 %%
-%%     \newcommand{\PROOFTEXTPORT}{-11.4\%}   <- unfilled
-%%     \newcommand{\PROOFTEXTPORT}{12\%}                   <- filled
+%%     \newcommand{\PROOFTEXTPORT}{-11.4\%}   <- unfilled 
+%%     \newcommand{\PROOFTEXTPORT}{12\%}      <- filled
 %%
-%% ./check-placeholders.py lists what is still owed, what uses it, and what
-%% is defined but unused.
+%% ./check-placeholders.py lists what is missing from the paper, what uses it, and what is
+%%  defined but unused.
 %% =====================================================================
 %%
 %% THE MEASUREMENT DIAGRAM
 %%
 %%                        paco
 %%                          |
-%%                          | Port           the first attempt: all the
-%%                          v                original improvements
-%%      old-verbose --Refactor--> new-verbose
+%%                          | Port           the first attempt: all the % v
+%original improvements %      old-verbose --Refactor--> new-verbose
 %%           |                         |
-%%   Optimize|                         |Optimize    same move on both arms
-%%           v                         v
-%%    old-optimized --Refactor--> new-optimized
+%%   Optimize|                         |Optimize    same move on both arms % v
+%v %    old-optimized --Refactor--> new-optimized
 %%
-%%   Port             paco -> old-verbose
-%%   Refactor         put a development on the rewritten library
-%%   Optimize         delete a development's dead tactics
-%%   Refactor and Refactor' are one move, as are Optimize and Optimize'; the
-%%   paper prints both pairs without the prime. The REFACTORPRIME and OPTIMIZEPRIME macros
-%%   stay so the equality can still be checked.
+%%   Port             paco -> old-verbose %   Refactor         put a development
+%on the rewritten library %   Optimize         delete a development's dead
+%tactics %   Refactor and Refactor' are one move, as are Optimize and Optimize';
+%the %   paper prints both pairs without the prime. The REFACTORPRIME and
+%OPTIMIZEPRIME macros %   stay so the equality can still be checked.
 %%
-%%   Port x Refactor  how much better we did than the first attempt, via the
-%%                    new library alone.
-%%   Port x Refactor x Optimize   how much we improved over paco overall.
-%%   Both orders reach new-optimized.
+%%   Port x Refactor  how much better we did than the first attempt, via the %
+%new library alone. %   Port x Refactor x Optimize   how much we improved over
+%paco overall. %   Both orders reach new-optimized.
 %%
 %% NAMING. Every slot is \<MEASURE><SLOT>.
 %%
-%%   MEASURE  PROOFTEXT  TACTICTEXT  TACTICCOUNT  BUILDTIME
-%%   SLOT     node:      PACO OLDV NEWV OLDO NEWO      absolute value
-%%            edge:      PORT=Port REFACTOR=Refactor OPTIMIZE=Optimize,
-%%                       REFACTORPRIME OPTIMIZEPRIME = the primed second arm
-%%            path:      NEWLIBGAIN = Port x Refactor
-%%                       OVERALL    = Port x Refactor x Optimize
+%%   MEASURE  PROOFTEXT  TACTICTEXT  TACTICCOUNT  BUILDTIME %   SLOT     node:
+%PACO OLDV NEWV OLDO NEWO      absolute value %            edge:      PORT=Port
+%REFACTOR=Refactor OPTIMIZE=Optimize, %                       REFACTORPRIME
+%OPTIMIZEPRIME = the primed second arm %            path:      NEWLIBGAIN = Port
+%x Refactor %                       OVERALL    = Port x Refactor x Optimize
 %% =====================================================================
 
 
@@ -54,23 +51,23 @@
 \newcommand{\ITREESLOC}{20,871}
 \newcommand{\ITREESFILES}{96}
 \newcommand{\ITREESCOINDPROOFS}{212}
-\newcommand{\ITREESDEFS}{798}
+\newcommand{\ITREESDEFS}{859}
 
 
 %% ---- PROOF TEXT ------------------------------------------------------
-\newcommand{\PROOFTEXTPACO}{399,700}
-\newcommand{\PROOFTEXTOLDV}{356,422}
-\newcommand{\PROOFTEXTNEWV}{354,905}
-\newcommand{\PROOFTEXTOLDO}{354,070}
-\newcommand{\PROOFTEXTNEWO}{352,553}
-\newcommand{\PROOFTEXTPORT}{-10.8\%}
+\newcommand{\PROOFTEXTPACO}{387,139}
+\newcommand{\PROOFTEXTOLDV}{343,861}
+\newcommand{\PROOFTEXTNEWV}{342,344}
+\newcommand{\PROOFTEXTOLDO}{341,509}
+\newcommand{\PROOFTEXTNEWO}{339,992}
+\newcommand{\PROOFTEXTPORT}{-11.2\%}
 \newcommand{\PROOFTEXTREFACTOR}{-0.4\%}
 \newcommand{\PROOFTEXTOPTIMIZE}{-0.7\%}
 \newcommand{\PROOFTEXTREFACTORPRIME}{-0.4\%}
 \newcommand{\PROOFTEXTOPTIMIZEPRIME}{-0.7\%}
-\newcommand{\PROOFTEXTBESTOLD}{-11.4\%}
-\newcommand{\PROOFTEXTNEWLIBGAIN}{-11.2\%}
-\newcommand{\PROOFTEXTOVERALL}{-11.8\%}
+\newcommand{\PROOFTEXTBESTOLD}{-11.8\%}
+\newcommand{\PROOFTEXTNEWLIBGAIN}{-11.6\%}
+\newcommand{\PROOFTEXTOVERALL}{-12.2\%}
 
 
 %% ---- TACTIC TEXT -----------------------------------------------------
@@ -149,50 +146,50 @@
 %% Characters outside proofs and outside tactic definitions. collect-data.py
 %% reports "def chars" with tactic chars included; these subtract them, so
 %% def text, proof text and tactic text partition the development.
-\newcommand{\DEFTEXTPACO}{349,439}
-\newcommand{\DEFTEXTOLDV}{341,987}
+\newcommand{\DEFTEXTPACO}{362,000}
+\newcommand{\DEFTEXTOLDV}{354,548}
 \newcommand{\DEFTEXTPORT}{-2.1\%}
 
 
 %% ---- PROOFS: characters and count -----------------------------------------
-\newcommand{\PROOFCOUNTPACO}{1,356}
-\newcommand{\PROOFCOUNTOLDV}{1,312}
-\newcommand{\PROOFCOUNTNEWV}{1,316}
-\newcommand{\PROOFCOUNTOLDO}{1,312}
-\newcommand{\PROOFCOUNTNEWO}{1,316}
-\newcommand{\PROOFCOUNTPORT}{-3.2\%}
+\newcommand{\PROOFCOUNTPACO}{1,295}
+\newcommand{\PROOFCOUNTOLDV}{1,251}
+\newcommand{\PROOFCOUNTNEWV}{1,255}
+\newcommand{\PROOFCOUNTOLDO}{1,251}
+\newcommand{\PROOFCOUNTNEWO}{1,255}
+\newcommand{\PROOFCOUNTPORT}{-3.4\%}
 \newcommand{\PROOFCOUNTREFACTOR}{+0.3\%}
 \newcommand{\PROOFCOUNTOPTIMIZE}{+0.0\%}
 \newcommand{\PROOFCOUNTREFACTORPRIME}{+0.3\%}
 \newcommand{\PROOFCOUNTOPTIMIZEPRIME}{+0.0\%}
-\newcommand{\PROOFCOUNTBESTOLD}{-3.2\%}
-\newcommand{\PROOFCOUNTNEWLIBGAIN}{-2.9\%}
-\newcommand{\PROOFCOUNTOVERALL}{-2.9\%}
+\newcommand{\PROOFCOUNTBESTOLD}{-3.4\%}
+\newcommand{\PROOFCOUNTNEWLIBGAIN}{-3.1\%}
+\newcommand{\PROOFCOUNTOVERALL}{-3.1\%}
 
 %% ---- DEFINITIONS: characters and count ------------------------------------
-\newcommand{\DEFTEXTNEWV}{342,890}
-\newcommand{\DEFTEXTOLDO}{339,340}
-\newcommand{\DEFTEXTNEWO}{340,243}
+\newcommand{\DEFTEXTNEWV}{355,451}
+\newcommand{\DEFTEXTOLDO}{351,901}
+\newcommand{\DEFTEXTNEWO}{352,804}
 \newcommand{\DEFTEXTREFACTOR}{+0.3\%}
-\newcommand{\DEFTEXTOPTIMIZE}{-0.8\%}
+\newcommand{\DEFTEXTOPTIMIZE}{-0.7\%}
 \newcommand{\DEFTEXTREFACTORPRIME}{+0.3\%}
-\newcommand{\DEFTEXTOPTIMIZEPRIME}{-0.8\%}
-\newcommand{\DEFTEXTBESTOLD}{-2.9\%}
-\newcommand{\DEFTEXTNEWLIBGAIN}{-1.9\%}
-\newcommand{\DEFTEXTOVERALL}{-2.6\%}
-\newcommand{\DEFCOUNTPACO}{798}
-\newcommand{\DEFCOUNTOLDV}{813}
-\newcommand{\DEFCOUNTNEWV}{813}
-\newcommand{\DEFCOUNTOLDO}{813}
-\newcommand{\DEFCOUNTNEWO}{813}
-\newcommand{\DEFCOUNTPORT}{+1.9\%}
+\newcommand{\DEFTEXTOPTIMIZEPRIME}{-0.7\%}
+\newcommand{\DEFTEXTBESTOLD}{-2.8\%}
+\newcommand{\DEFTEXTNEWLIBGAIN}{-1.8\%}
+\newcommand{\DEFTEXTOVERALL}{-2.5\%}
+\newcommand{\DEFCOUNTPACO}{859}
+\newcommand{\DEFCOUNTOLDV}{874}
+\newcommand{\DEFCOUNTNEWV}{874}
+\newcommand{\DEFCOUNTOLDO}{874}
+\newcommand{\DEFCOUNTNEWO}{874}
+\newcommand{\DEFCOUNTPORT}{+1.7\%}
 \newcommand{\DEFCOUNTREFACTOR}{+0.0\%}
 \newcommand{\DEFCOUNTOPTIMIZE}{+0.0\%}
 \newcommand{\DEFCOUNTREFACTORPRIME}{+0.0\%}
 \newcommand{\DEFCOUNTOPTIMIZEPRIME}{+0.0\%}
-\newcommand{\DEFCOUNTBESTOLD}{+1.9\%}
-\newcommand{\DEFCOUNTNEWLIBGAIN}{+1.9\%}
-\newcommand{\DEFCOUNTOVERALL}{+1.9\%}
+\newcommand{\DEFCOUNTBESTOLD}{+1.7\%}
+\newcommand{\DEFCOUNTNEWLIBGAIN}{+1.7\%}
+\newcommand{\DEFCOUNTOVERALL}{+1.7\%}
 
 %% ---- WRAPPER TACTICS: characters and count --------------------------------
 \newcommand{\TACTICCOUNTREFACTOR}{-73.8\%}
@@ -216,6 +213,6 @@
 \newcommand{\ICAUTOCALLSITES}{0}
 
 %% ---- unsigned twins, for prose that says "above"/"below"/"decreased" ----
-\newcommand{\PROOFTEXTPORTMAG}{10.8\%}
+\newcommand{\PROOFTEXTPORTMAG}{11.2\%}
 \newcommand{\TACTICTEXTPORTMAG}{129.2\%}
 \newcommand{\TACTICTEXTOVERALLMAG}{58.1\%}

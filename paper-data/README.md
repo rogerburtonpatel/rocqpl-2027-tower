@@ -1,5 +1,8 @@
 # Data for the CPP writeup
 
+HUMAN: This file was written by AI to document infrastructure that was either
+created or vetted by a human. 
+
 Everything here is reproducible from the checkouts alone. Nothing modifies a
 working tree.
 

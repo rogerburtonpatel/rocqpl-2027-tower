@@ -1,3 +1,6 @@
+(* HUMAN: This file was created by an AI to reproduce a known failure, but all
+proof text is originally human written. *)
+
 (* The released rocq-coinduction rejects a goal whose premise mentions the
    same greatest fixed point as its conclusion. The shape is routine: in
    InteractionTrees it is every lemma that assumes one bisimilarity to conclude

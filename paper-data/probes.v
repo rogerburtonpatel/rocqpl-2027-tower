@@ -1,3 +1,6 @@
+(* HUMAN: This file was drafted by a human and spruced up by AI using
+human-written Rocq code from the original source [rocq-coinduction] library. *)
+
 (** Behavioural claims made in the writeup, as a file that must compile.
 
     Each [Fail] pins a failure the rewritten library is expected to produce, and

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# HUMAN: This file was originally created by a human and then heavily iterated upon by AI 
+# according to prompted requests for additional features. Each functionality of the file 
+# is tested in [../tests]
 r"""Measure the ITrees ports and write the numbers into the paper.
 
 This is the only data-collection script for the CPP paper. Nothing else
@@ -346,9 +349,12 @@ def size(text):
 
 
 # The command with any #[...] attributes and Global style modifiers removed.
+# Existing is not one of them. Stripping it turns `Existing Instance f.` into
+# `Instance f.`, which has no body and so reads as a proof, and the proof text
+# then runs on to the next Qed. tests/fixture.v holds the case.
 def head(cmd):
     return re.sub(r'^(?:#\[[^\]]*\]\s*|(?:Global|Local|Polymorphic|Monomorphic|'
-                  r'Cumulative|NonCumulative|Private|Program|Existing)\s+)*',
+                  r'Cumulative|NonCumulative|Private|Program)\s+)*',
                   '', cmd.lstrip())
 
 
@@ -413,7 +419,7 @@ def count_file(path, wanted):
     # Two masks over the file, so a character belongs to exactly one kind.
     proof = bytearray(len(clean))
     wrapper = bytearray(len(clean))
-    names, wchars, wdefs, nproofs, ndefs = [], 0, 0, 0, 0
+    names, wdefs, nproofs, ndefs = [], 0, 0, 0
     for start, end in commands(clean):
         cmd = clean[start:end]
         name = tactic_name(cmd)
@@ -423,7 +429,6 @@ def count_file(path, wanted):
             # development defines for its own reasons is ordinary def text.
             if name in wanted:
                 wdefs += 1
-                wchars += size(cmd)[1]
                 for j in range(start, end):
                     wrapper[j] = 1
         elif opens_proof(cmd):
