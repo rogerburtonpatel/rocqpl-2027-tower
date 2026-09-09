@@ -11,19 +11,21 @@ employ.
 We assessed that promise at scale by porting the \mbox{coinductive}
 infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
 library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
-\PROOFTEXTPORTMAG{}, but tactic text more than doubled.
-\rc{} required significant client-side plumbing around its exposed tactics and
-contained several usability bugs that required verbose workarounds. Development
-also stalled because \rc{}'s tactics were written in OCaml over complex \rocq{}
-infrastructure, which made them difficult to debug.
+\PROOFTEXTPORTMAG{}, but tactic text more than doubled. \rc{} required
+significant client-side plumbing around its exposed tactics and contained
+several usability bugs that required verbose workarounds. Development also
+stalled because \rc{}'s tactics were written in a mix of complex OCaml and
+\rocq{} code that relied on intricate invariants, which made them difficult to
+debug.
 
 Observing that \rc{} was theoretically rich but challenging to use, we rewrote
-its tactic layer from scratch. The new implementation is \rocq{}-native,
-replacing the OCaml plugin with Gallina and \Ltac{}, and is \TACTICIMPLDROP{}
-smaller than the code it supersedes while exporting more expressive tactics and
-removing the limitations above. Rerunning the \itrees{} port against the
-reimplemented library keeps the proof reduction and takes tactic text from
-\TACTICTEXTPORTMAG{} above the \paco{} baseline to \TACTICTEXTOVERALLMAG{} below it.
-These results suggest that \newrc{} is
-not only a theoretical simplification but a practical improvement over \paco{}
-for large coinductive developments.
+its tactic layer from scratch. The new implementation is \TACTICIMPLDROP{}
+smaller than the code it supersedes while fixing the previous library's bugs,
+exporting more expressive tactics, and simplifying the underlying infrastructure
+significantly. 
+
+Rerunning the \itrees{} port against the reimplemented library keeps the proof
+reduction and takes tactic text from \TACTICTEXTPORTMAG{} above the \paco{}
+baseline to \TACTICTEXTOVERALLMAG{} below it. These results suggest that
+\newrc{} is not only a theoretical simplification but a practical improvement
+over \paco{} for large coinductive developments.

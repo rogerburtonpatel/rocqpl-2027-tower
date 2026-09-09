@@ -1035,6 +1035,15 @@ def emit_numbers():
             vals["BUILDTIMENET"] = f"{abs(net):.1f} seconds"
             vals["BUILDTIMENETPCT"] = \
                 f"{abs(net) / (pl + bt['paco']) * 100:.1f}\\%"
+            # what a client actually builds: the library and then ITrees
+            # Bare numbers for the table, which puts the unit in its caption.
+            # LIB / DEV / STACK by PACO / NEWRC, all seconds.
+            vals["BUILDTIMESTACKPACO"] = f"{pl + bt['paco']:.1f}"
+            vals["BUILDTIMESTACKNEWRC"] = f"{nl + bt['new-optimized']:.1f}"
+            vals["BUILDTIMELIBPACO"] = f"{pl:.1f}"
+            vals["BUILDTIMELIBNEWRC"] = f"{nl:.1f}"
+            vals["BUILDTIMEDEVPACO"] = f"{bt['paco']:.1f}"
+            vals["BUILDTIMEDEVNEWRC"] = f"{bt['new-optimized']:.1f}"
 
     if "paco" in bt and "new-optimized" in bt:
         # The gap from paco to new-optimized, as measured. Both places the

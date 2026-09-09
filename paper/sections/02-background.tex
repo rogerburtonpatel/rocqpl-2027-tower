@@ -7,12 +7,10 @@ we briefly review the foundational concepts of lattice theory, coinduction, and
 existing verification frameworks.
 
 \subsection{Notation.} We will work in the context of complete lattices, written
-$\CL$. We write $x==y$ over two elements $x$ and $y$ of a complete lattice to
-mean $x \leq y$ and $y \leq x$. We write $b$ to refer to a function on elements
-of a given complete lattice that is monotone with respect to the preorder
-$\leq$. We write \mon{X} to mean a monotone function from type $X$ to type $X$.
-We write \gfp{} or $\nu$ to refer to the greatest fix point of a given monotone
-function.
+$\CL$. We write $b$ to refer to a function on elements of a given complete
+lattice that is monotone with respect to the preorder $\leq$. We write \mon{X}
+to mean a monotone function from type $X$ to type $X$. We write \gfp{} or $\nu$
+to refer to the greatest fix point of a given monotone function.
 
 \subsection{Theoretical background}
 
@@ -23,7 +21,7 @@ and $\leq~=~\Rightarrow$. Additionally, for any $L$, if $L$ is a complete
 lattice, then the functions with type $X \rightarrow L$ for any $X$ form a
 complete lattice. Therefore functions with type $X \to Y \to \P$ form a complete
 lattice for any $X$ and $Y$, with $\leq$ determined pointwise: $f \leq g :=
-\forall x y, f x y \Rightarrow g x y$.
+\forall~x~y,~f~x~y~\Rightarrow~g~x~y$.
 
 \textbf{Coinduction.} \textit{Coinduction} is used for writing an infinite proof
 about (potentially) infinite objects. In particular, coinduction is useful for

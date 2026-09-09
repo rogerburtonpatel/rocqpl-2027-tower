@@ -9,7 +9,7 @@ simplicity over \paco{}, \textbf{we hypothesized that \rc{} (which implements to
 induction) would enable proofs by coinduction that:
 \begin{enumerate}
     \item are shorter
-    \item require library fewer tactics, and
+    \item require fewer library tactics, and
     \item are more uniform with up-to proofs
 \end{enumerate}
 than with \paco{}.}
@@ -30,14 +30,13 @@ To test our hypothesis above, we ported \itrees{} from \paco{} to \rc{}
 \ITREESCOINDPROOFS{} proofs by coinduction and \ITREESDEFS{} definitions.
 
 \textbf{We performed this port manually with little to no use of generative AI}
-to ensure that the port would be written thoughtfully, non-mechanically, and
-fully in the style of \rc{} rather than awkwardly forced into a \paco{}-shaped
-framework. In particular, we hoped to eliminate some of the numerous ``wrapper
-tactics'' that \itrees{} defined on top of \paco{}. These wrapper tactics
-originally served to abstract some of {\paco{}}'s complexity during the
-\itrees{} development---but given that \rc{} is theoretically simpler than
-\paco{}, it should require less infrastructure on top of it to write simple
-proofs. 
+to ensure a deliberate, idiomatic translation rather than one that awkwardly
+forced \rc{} into a \paco{}-shaped framework. In particular, we hoped to
+eliminate some of the numerous ``wrapper tactics'' that \itrees{} defined on top
+of \paco{}. These wrapper tactics originally served to abstract some of
+{\paco{}}'s complexity during the \itrees{} development---but given that \rc{}
+is theoretically simpler than \paco{}, it should require less infrastructure on
+top of it to write simple proofs. 
 
 We measured specifically \textit{wrapper} tactics rather than tactics overall
 because we found counting the overall number of tactics to be noisy; the port

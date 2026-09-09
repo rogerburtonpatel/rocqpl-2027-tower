@@ -23,9 +23,6 @@ Through the port, we were able to remove \WRAPPERSREMOVED{} wrappers and
 \CHANGELINESREMOVED{} \code{change} lines, which brought the baselines for each
 below \paco{}. 
 
-
-Compilation stayed within \BUILDTIMEOVERALL{} of \paco{}.
-
 \label{sec:discussion}
 \subsection{Benefits}
 \label{sec:benefits}
@@ -93,15 +90,16 @@ order to produce a failing goal shape. In practice, both in our tests and in the
 \itrees{} library, we observed no difference between the old and new approaches
 to inf-closedness. 
 
-We observed a small but notable limitation in compilation time of \itrees{}
-using \rc{} or \newrc{} versus \paco{}. Compiling the \itrees{} development
-under \rc{} or \newrc{} incurs a \BUILDTIMEOVERALL{} (\BUILDTIMEOVERALLPCT{})
-build-time regression over three interleaved trials. We remark that in the case
-of \itrees{}, this localized cost is offset for clients performing a fresh
-installation, since the \newrc{} library itself compiles in \BUILDTIMENEWRCLIB{}
-(whereas \paco{} requires \BUILDTIMEPACOLIB{}), making the net end-to-end build
-time of the combined stack is \BUILDTIMENET{} (\BUILDTIMENETPCT{}) faster under
-\newrc{}. Nevertheless, ensuring that downstream projects do not experience
-compilation slowdowns when adopting \newrc{} is critical. Mitigating the
-compilation overhead observed at the \itrees{} layer therefore remains an
-important objective for future work.
+\input{figures/tbl-buildtime}
+
+\Cref{tab:buildtime} gives build times, measured with \code{make -j1} over three
+interleaved trials on one of the authors' machines. In comparing build times
+(measured with \code{make -j1} over three interleaved trials on one of the
+authors' machines), we found \itrees{} compiles \BUILDTIMEOVERALL{}
+(\BUILDTIMEOVERALLPCT{}) slower on \newrc{} than with \paco{}. However, \newrc{}
+itself compiles \BUILDTIMELIBSAVING{} faster, so a client installing \itrees{}
+that needs to build both will experience a (machine-proportioned) speedup of
+\BUILDTIMENET{} (\BUILDTIMENETPCT{}). Nevertheless, ensuring that downstream
+projects do not experience significant compilation slowdowns when adopting
+\newrc{} is critical. Mitigating the compilation overhead observed at the
+\itrees{} layer therefore remains an important objective for future work.
