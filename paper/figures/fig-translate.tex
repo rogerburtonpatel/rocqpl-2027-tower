@@ -43,8 +43,8 @@ body falls from $391$ to $189$ characters, with four of the five cases
 disappearing. Under \paco{}, each case must re-enter the guarded form with
 \code{gstep} and discharge the coinduction hypothesis with \code{pclearbot}, and
 those steps differ enough per case that they cannot be shared. With the guarded
-and unguarded forms identified, the cases become interchangeable and \code{eauto
-with itree} discharges them together.}
+and unguarded forms both simplified under \rc{}, the cases become
+interchangeable and \code{eauto with itree} discharges them together.}
 \label{fig:translate}
 \end{tcolorbox}
 \end{figure}

@@ -1,13 +1,16 @@
 % !TEX root = ../main.tex
-\section{Reimplementing the rocq-coinduction tactic layer}
+\section{Reimplementing the \rc{} Tactic Layer}
 \label{sec:reimplementation}
 
 Observing that \rc{} was theoretically rich but challenging to use, we
 reimplemented its tactic layer to fix the bugs, export more expressive tactics,
-and give better error messages. We also observed that all of this could be
-accomplished in Gallina and \Ltac{} with \TACTICIMPLDROP{} less code than
-the previous OCaml-based implementation. We refer to the result as
-\newrc{}.
+and give better error messages. We originally attempted to accomplish these
+goals using the original OCaml plugin, but we found the challenges above to be
+both fundamental to the design and frustrating to overcome. We also observed
+that accomplishing these goals of this could be accomplished via a
+reimplementation in Gallina and \Ltac{} with \TACTICIMPLDROP{} less code than
+the previous OCaml-based implementation. For the remainder of this paper, we
+refer to the result as \newrc{}.
 
 \subsection{Design}
 The original \rc{} used an OCaml-based reification plugin that: 
@@ -63,18 +66,25 @@ in the supplementary material.
 
 \subsubsection{Implementation Shrinkage}
 
-Through the refactor, the size of the \rc{} tactic layer library decreased by
-\TACTICIMPLDROP{}. The tactic layer is also now Rocq-native, using only Gallina
-and \Ltac{}. An experimental but functioning version also exists in
-\Ltac\code{2}.
+Through this refactoring, the total size of the \rc{} tactic layer decreased by
+\TACTICIMPLDROP{}. The tactic layer is now entirely Rocq-native, relying solely
+on Gallina and \Ltac{}. 
 
-(TODO: Talk more about \Ltac{} vs. Ltac2 - some people object to \Ltac{} and
-would rather see a plugin in another tactic language, so we did that as well.)
+We acknowledge the well-known difficulties associated with debugging legacy
+\Ltac{}, a limitation that often motivates developers to write OCaml plugins for
+complex tactic behavior. In practice, however, the \rc{} library is small enough
+that its tactic layer exposes a minimal, tightly bounded set of behaviors. The
+\Ltac{} routines we developed are kept intentionally simple, are thoroughly
+documented, and consistently yield informative error messages across our test
+suite. Furthermore, we have written an experimental but fully functional variant
+written in \Ltac\code{2}. Our \Ltac\code{2} version provides a robust, strongly
+typed alternative that systematically mitigates the historical maintainability
+and debugging concerns associated with \Ltac{}.
 
 \subsubsection{Testing}
 
 We tested our refactor with a suite of regression tests, along with an expanded
 test suite that addressed the bugs. We took the total number of tests from
-\TESTSBEFORE{} to \TESTSAFTER{}, a \TESTGROWTH{} increase, to validate that the
-approach had the desired behaviors.
+\TESTSBEFORE{} to \TESTSAFTER{} %,  a \TESTGROWTH{} increase,
+to validate that the approach had the desired behaviors.
 

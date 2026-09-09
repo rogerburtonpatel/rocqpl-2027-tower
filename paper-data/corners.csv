@@ -1,6 +1,6 @@
-corner,revision,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),code lines,files,token change,token tower induction,token icauto,token monauto
-paco,bd356ec,176031,399700,970,1356,209535,349439,512,798,4181,4586,21,26,20871,96,22,0,0,0
-old-verbose,7594fff,163632,356422,935,1312,204414,341987,514,813,8537,10509,69,80,20398,93,38,21,0,19
-new-verbose,ba74103,163002,354905,936,1316,204751,342890,514,813,2271,2271,21,21,20161,93,14,19,0,17
-old-optimized,9ef16fd,161895,354070,935,1312,202371,339340,514,813,8188,10160,67,78,20314,93,35,21,0,19
-new-optimized,b6e309b,161265,352553,936,1316,202708,340243,514,813,1922,1922,19,19,20077,93,11,19,0,17
+corner,revision,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),code lines,files,token change,token tower induction,token icauto,token monauto,token pmonauto
+paco,bd356ec,176031,399700,970,1356,209535,349439,512,798,4181,4586,21,26,20871,96,22,0,0,0,3
+old-verbose,7594fff,163632,356422,935,1312,204414,341987,514,813,8537,10509,69,80,20398,93,38,21,0,19,0
+new-verbose,ba74103,163002,354905,936,1316,204751,342890,514,813,2271,2271,21,21,20161,93,14,19,0,17,0
+old-optimized,9ef16fd,161895,354070,935,1312,202371,339340,514,813,8188,10160,67,78,20314,93,35,21,0,19,0
+new-optimized,b6e309b,161265,352553,936,1316,202708,340243,514,813,1922,1922,19,19,20077,93,11,19,0,17,0

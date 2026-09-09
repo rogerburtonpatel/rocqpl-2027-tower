@@ -203,7 +203,8 @@ MEASURES = ["proof chars", "proofs", "def chars", "defs",
 TOKENS = {"change":          r"\bchange\b",
           "tower induction": r"tower[ _]induction",
           "icauto":          r"\bicauto\b",
-          "monauto":         r"\bmonauto\b"}
+          "monauto":         r"\bmonauto\b",
+          "pmonauto":        r"\bpmonauto\w*"}
 TOKEN_RX = {t: re.compile(p) for t, p in TOKENS.items()}
 
 # Individual declarations the prose points at by name, so that a figure like
@@ -738,17 +739,67 @@ def run_buildtime(slots, rounds, work):
                 continue
             best[slot] = min(best.get(slot, el), el)
             print(f"  round {r+1}  {NAME[slot]:16s} {el:8.2f}s", flush=True)
+    # The two libraries themselves, on the same protocol. A client of ITrees
+    # builds one of these as well as ITrees, so the library is part of what
+    # the port costs its users, not a separate concern.
+    libs = time_libraries(work, rounds)
+
     print("\nBUILD TIME, make -j1, best of every round")
     for s in slots:
         print(f"  {NAME[s]:18s}" + (f"{best[s]:8.2f}s" if s in best else "   failed"))
-    if best:
+    for k, v in libs.items():
+        print(f"  {k:18s}{v:8.2f}s")
+    if best or libs:
         with open(os.path.join(HERE, "buildtime.csv"), "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["corner", "seconds", "rounds"])
             for s in slots:
                 if s in best:
                     w.writerow([NAME[s], f"{best[s]:.2f}", rounds])
+            for k, v in libs.items():
+                w.writerow([k, f"{v:.2f}", rounds])
         print(f"\nwrote buildtime.csv in {HERE}")
+
+
+def time_libraries(work, rounds):
+    """Time the paco library and the rewritten one, interleaved with each other.
+
+    paco ships its sources in user-contrib, so they are copied out and given a
+    Makefile; the rewritten library is taken from its own repository. The
+    released rocq-coinduction is not timed: building it needs the OCaml plugin
+    toolchain, which is the point the paper makes about it elsewhere.
+    """
+    best = {}
+    for r in range(rounds):
+        for label, src in (("paco library", PACOLIB),
+                           ("new-rocq-coinduction library", COIND)):
+            d = os.path.join(work, f"lib{r}{label.split()[0]}")
+            shutil.rmtree(d, ignore_errors=True)
+            os.makedirs(d)
+            if src is PACOLIB:
+                for f in sorted(os.listdir(src)):
+                    if f.endswith(".v"):
+                        shutil.copy(os.path.join(src, f), d)
+                if subprocess.run(["rocq", "makefile", "-Q", ".", "Paco",
+                                   *sorted(f for f in os.listdir(d) if f.endswith(".v")),
+                                   "-o", "Makefile"],
+                                  cwd=d, capture_output=True).returncode:
+                    print("  paco library: could not generate a Makefile", flush=True)
+                    continue
+            else:
+                tar = subprocess.run(["git", "-C", src, "archive", "HEAD"],
+                                     check=True, stdout=subprocess.PIPE)
+                subprocess.run(["tar", "xf", "-", "-C", d], input=tar.stdout, check=True)
+            t = time.time()
+            ok = subprocess.run(["make", "-j1"], cwd=d, capture_output=True)
+            el = time.time() - t
+            shutil.rmtree(d, ignore_errors=True)
+            if ok.returncode:
+                print(f"  round {r+1}  {label:28s} build failed", flush=True)
+                continue
+            best[label] = min(best.get(label, el), el)
+            print(f"  round {r+1}  {label:28s} {el:8.2f}s", flush=True)
+    return best
 
 
 # ===========================================================================
@@ -922,6 +973,10 @@ def emit_numbers():
         # the arrow the surrounding sentence is about.
         vals["WRAPPERSREMOVED"] = f"{cell(ov, 'wrapper defs') - cell(nv, 'wrapper defs'):,}"
         vals["CHANGELINESREMOVED"] = f"{tok(ov, 'change') - tok(nv, 'change'):,}"
+    if paco:
+        # paco exposed monotonicity automation, but ITrees still had to wrap it
+        # per development; new-rocq-coinduction exposes it directly.
+        vals["PMONAUTOSITES"] = f"{tok(paco, 'pmonauto'):,}"
     if no:
         vals["TOWERINDUCTIONSITES"] = f"{tok(no, 'tower induction'):,}"
         vals["ICAUTOCALLSITES"] = f"{tok(no, 'icauto'):,}"
@@ -968,12 +1023,27 @@ def emit_numbers():
                         ("new-optimized", "NEWO")):
         if label in bt:
             vals["BUILDTIME" + slot] = f"{bt[label]:.1f}\\,s"
+    # The libraries themselves. A client builds one of these as well as ITrees,
+    # so the regression at the ITrees level is only half the story.
+    if "paco library" in bt and "new-rocq-coinduction library" in bt:
+        pl, nl = bt["paco library"], bt["new-rocq-coinduction library"]
+        vals["BUILDTIMEPACOLIB"] = f"{pl:.1f} seconds"
+        vals["BUILDTIMENEWRCLIB"] = f"{nl:.1f} seconds"
+        vals["BUILDTIMELIBSAVING"] = f"{pl - nl:.1f} seconds"
+        if "paco" in bt and "new-optimized" in bt:
+            net = (nl + bt["new-optimized"]) - (pl + bt["paco"])
+            vals["BUILDTIMENET"] = f"{abs(net):.1f} seconds"
+            vals["BUILDTIMENETPCT"] = \
+                f"{abs(net) / (pl + bt['paco']) * 100:.1f}\\%"
+
     if "paco" in bt and "new-optimized" in bt:
         # The gap from paco to new-optimized, as measured. Both places the
         # paper uses it, the bound in section 6 and the figure in section 7,
         # get the measurement itself rather than a rounded one.
         vals["BUILDTIMEOVERALL"] = \
             f"{bt['new-optimized'] - bt['paco']:.1f} seconds"
+        vals["BUILDTIMEOVERALLPCT"] = \
+            f"{(bt['new-optimized'] - bt['paco']) / bt['paco'] * 100:.1f}\\%"
 
     src = open(NUMBERS).read()
     wrote, missing = [], []
