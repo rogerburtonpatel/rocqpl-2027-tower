@@ -28,9 +28,9 @@ THE PIPELINE, END TO END
                                cpp/paper/data/          cpp/paper/
 
                                numbers.tex ----------> preamble.tex does
-                                 45 macros written       \input{data/numbers},
+                                 most macros written     \input{data/numbers},
                                  by --emit               so every macro in the
-                                 15 hand-entered         prose resolves
+                                 a few hand-entered      prose resolves
 
                                tactic-surface-        figures/fig-tactic-
                                initial.csv ---------> surface.tex plots it
@@ -42,7 +42,10 @@ numeric columns, which a macro cannot supply, so it gets the one CSV.
   paper/check-placeholders.py      what is still unfilled; fails on chart drift
 
 Never hand-edit a macro --emit owns; the next run overwrites it. Fix the
-measurement instead. --emit prints the 15 macros that are yours to type.
+measurement instead. --emit prints how many it owns and names the ones that
+are still yours to type. Prefer moving a number here over typing it: every
+hand-entered figure in this paper that could be checked had gone stale,
+because the branches moved and the prose did not.
 
 
 THE DIAGRAM
@@ -111,7 +114,7 @@ WHAT IT WRITES, AND WHERE
   paper-data/libraries.csv     --library only
 
   paper/data/numbers.tex             --emit. Rewrites, in place and by name,
-                                     the 45 macros this script owns. Every
+                                     the macros this script owns. Every
                                      other macro in that file is left exactly
                                      as it was; --emit prints which ones those
                                      are, so you can see what is still hand-
@@ -145,7 +148,7 @@ diagram means, not because they test anything.
 --emit refuses to run if validation failed.
 """
 
-import csv, math, os, re, shutil, subprocess, sys, tempfile, time
+import csv, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
 ROOT   = os.path.dirname(os.path.dirname(HERE))
@@ -189,6 +192,32 @@ SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
 # Require or a Hint is a command and is neither.
 MEASURES = ["proof chars", "proofs", "def chars", "defs",
             "wrapper chars", "wrapper defs"]
+
+# Names the prose counts one by one, as in "monauto discharges 17 of them" or
+# "we removed 24 change lines". Counted per corner over the same files as the
+# measures, comments stripped. These are occurrences of a name, not
+# definitions of it, so "monauto" is how many times the tactic is called.
+#
+# They live here because every one of them was hand-entered before, and every
+# hand-entered number silently went stale the moment the branches moved.
+TOKENS = {"change":          r"\bchange\b",
+          "tower induction": r"tower[ _]induction",
+          "icauto":          r"\bicauto\b",
+          "monauto":         r"\bmonauto\b"}
+TOKEN_RX = {t: re.compile(p) for t, p in TOKENS.items()}
+
+# Individual declarations the prose points at by name, so that a figure like
+# "up-to bind costs four declarations here and one there" is measured rather
+# than typed. Each entry names the macro stem, the corner, the file and the
+# commands; a command that opens a proof carries its proof with it.
+SNIPPETS = [
+    ("UPTOBINDPACO", "PACO", "theories/Eq/Eqit.v",
+     ["Inductive eqit_bind_clo", "Hint Constructors eqit_bind_clo",
+      "Lemma eqit_clo_bind"]),
+    ("UPTOBINDNEW", "NEWO", "theories/Eq/Eqit.v", ["Lemma eqit_bind_chain"]),
+]
+TOKEN_KEYS = [f"token {t}" for t in TOKENS]
+COUNTED = ["code lines", "files"] + TOKEN_KEYS
 COLUMNS  = [(m, s) for m in MEASURES for s, _ in SCOPES]
 REPO = {slot: (repo, rev) for slot, _, repo, rev in NODES}
 NAME = {slot: label for slot, label, _, _ in NODES}
@@ -418,10 +447,13 @@ def count_file(path, wanted):
                     dc += 1
             cl += 1
         pos += len(line) + 1
-    return {"proof chars": pc, "proofs": nproofs,
-            "def chars": dc, "defs": ndefs,
-            "wrapper chars": wc, "wrapper defs": wdefs,
-            "code lines": cl, "files": 1}, names
+    out = {"proof chars": pc, "proofs": nproofs,
+           "def chars": dc, "defs": ndefs,
+           "wrapper chars": wc, "wrapper defs": wdefs,
+           "code lines": cl, "files": 1}
+    for t, rx in TOKEN_RX.items():
+        out[f"token {t}"] = len(rx.findall(clean))
+    return out, names
 
 
 # Copies one revision of a repository into work, without touching the source.
@@ -442,7 +474,7 @@ def measure_corner(slot, work):
     per, names = {}, []
     for tree in ("theories", "extra"):
         # Driven off MEASURES so adding a measure needs no edit here.
-        per[tree] = dict.fromkeys(MEASURES + ["code lines", "files"], 0)
+        per[tree] = dict.fromkeys(MEASURES + COUNTED, 0)
         for d, _, fs in os.walk(os.path.join(base, tree)):
             for f in sorted(fs):
                 if f.endswith(".v"):
@@ -451,7 +483,7 @@ def measure_corner(slot, work):
                         per[tree][k] += v
                     names += ns
     cell = {(m, s): sum(per[t][m] for t in trees)
-            for m in MEASURES + ["code lines", "files"] for s, trees in SCOPES}
+            for m in MEASURES + COUNTED for s, trees in SCOPES}
     return {"cell": cell, "names": names,
             "missing": sorted(WANTED[slot] - set(names))}
 
@@ -608,15 +640,50 @@ def validate(corners, delta, full):
     return 1 if hard else 2 if flag else 0
 
 
+def measure_snippets(work):
+    """Size the individual declarations SNIPPETS names, at their own corner."""
+    rows = []
+    for stem, slot, path, heads in SNIPPETS:
+        repo, rev = REPO[slot]
+        base = materialise(work, slot + "-snip", repo, rev, [os.path.dirname(path)])
+        clean = strip_comments(open(os.path.join(base, path),
+                                    encoding="utf-8", errors="replace").read())
+        chars = found = 0
+        for a, b in commands(clean):
+            cmd = clean[a:b]
+            if not any(cmd.strip().startswith(h) for h in heads):
+                continue
+            end = b
+            if not tactic_name(cmd) and opens_proof(cmd):
+                m = CLOSER.search(clean, b)
+                end = m.end() if m else b
+            chars += size(clean[a:end])[1]
+            found += 1
+        rows.append({"snippet": stem, "corner": NAME[slot],
+                     "declarations": found, "chars": chars,
+                     "expected": len(heads)})
+    print("\nDECLARATIONS THE PROSE NAMES")
+    for r in rows:
+        warn = "" if r["declarations"] == r["expected"] else \
+               f"   <-- expected {r['expected']}"
+        print(f"  {r['snippet']:16s} {r['corner']:15s} "
+              f"{r['declarations']} declarations {r['chars']:6,d} chars{warn}")
+    with open(os.path.join(HERE, "snippets.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 def write_csv(corners, delta):
     cols = [f"{m} ({s})" for m, s in COLUMNS]
     with open(os.path.join(HERE, "corners.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["corner", "revision"] + cols + ["code lines", "files"])
+        w.writerow(["corner", "revision"] + cols + COUNTED)
         for slot, label, repo, rev in NODES:
             c = corners[slot]["cell"]
             w.writerow([label, revision(repo, rev)] + [c[k] for k in COLUMNS]
-                       + [c[("code lines", "main+extra")], c[("files", "main+extra")]])
+                       + [c[(k, "main+extra")] for k in COUNTED])
     with open(os.path.join(HERE, "deltas.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["arrow or path", "from", "to"] + cols)
@@ -703,7 +770,8 @@ def run_library(work):
             base = materialise(work, tag.replace(" ", "-"), repo, rev, [sub, "src"]
                                if os.path.isdir(os.path.join(repo, "src")) else [sub])
         r = dict.fromkeys(["rocq lines", "rocq chars", "tactic defs",
-                           "ltac lines", "ocaml lines"], 0)
+                           "ltac lines", "ocaml lines", "ocaml chars",
+                           "tactics.v chars", "tactics.v lines"], 0)
         for d, _, fs in os.walk(os.path.join(base, sub)):
             for f in sorted(fs):
                 if not f.endswith(".v"):
@@ -713,6 +781,12 @@ def run_library(work):
                 l, c = size(clean)
                 r["rocq lines"] += l
                 r["rocq chars"] += c
+                # The tactic implementation on its own. This is what the
+                # coinduction figure compares, since the rest of the library
+                # is the theory, which the rewrite did not touch.
+                if f == "tactics.v":
+                    r["tactics.v chars"] += c
+                    r["tactics.v lines"] += l
                 for start, end in commands(clean):
                     if tactic_name(clean[start:end]):
                         r["tactic defs"] += 1
@@ -722,13 +796,17 @@ def run_library(work):
             for f in sorted(os.listdir(src)):
                 if f.endswith((".ml", ".mli", ".mlg", ".mlpack")) \
                         and f != "reification_g.ml":
-                    r["ocaml lines"] += size(strip_comments(
-                        open(os.path.join(src, f), errors="replace").read()))[0]
+                    ol, oc = size(strip_comments(
+                        open(os.path.join(src, f), errors="replace").read()))
+                    r["ocaml lines"] += ol
+                    r["ocaml chars"] += oc
         rows.append({"library": tag, **r})
 
     print("\nTHE COINDUCTION LIBRARIES, off the diagram, no corners and no arrows")
     print(" " * 20 + "".join(r["library"].rjust(22) for r in rows))
-    for k in ["rocq lines", "rocq chars", "tactic defs", "ltac lines", "ocaml lines"]:
+    for k in ["rocq lines", "rocq chars", "tactic defs", "ltac lines",
+              "ocaml lines", "ocaml chars", "tactics.v chars",
+              "tactics.v lines"]:
         print(k.ljust(20) + "".join(f"{r[k]:,}".rjust(22) for r in rows))
     with open(os.path.join(HERE, "libraries.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -787,7 +865,10 @@ def read_csv(name):
     # an older version is missing columns; reading it would crash with a
     # KeyError or, worse, quietly emit a subset.
     if rows and name in ("corners.csv", "deltas.csv"):
-        missing = sorted({f"{m} ({SCOPE})" for m in MEASURES} - set(rows[0]))
+        want = {f"{m} ({SCOPE})" for m in MEASURES}
+        if name == "corners.csv":
+            want |= set(TOKEN_KEYS)
+        missing = sorted(want - set(rows[0]))
         if missing:
             sys.exit(f"{name} predates the current measures, missing "
                      f"{', '.join(missing)}.\nRe-run a full collection.")
@@ -828,6 +909,57 @@ def emit_numbers():
     if paco:
         vals["ITREESLOC"] = f"{int(paco['code lines']):,}"
         vals["ITREESFILES"] = paco["files"]
+        # The same count the table shows. It used to be a separate
+        # hand-entered figure and disagreed with the table by 388.
+        vals["ITREESDEFS"] = f"{cell(paco, 'defs'):,}"
+
+    # Counts the prose states one by one. Derived here rather than typed, so
+    # that a sentence naming a number cannot drift from the branches.
+    tok = lambda row, t: int(row[f"token {t}"])
+    ov, nv, no = (corners.get(k) for k in ("OLDV", "NEWV", "NEWO"))
+    if ov and nv:
+        # The port removed these between old-verbose and new-verbose, which is
+        # the arrow the surrounding sentence is about.
+        vals["WRAPPERSREMOVED"] = f"{cell(ov, 'wrapper defs') - cell(nv, 'wrapper defs'):,}"
+        vals["CHANGELINESREMOVED"] = f"{tok(ov, 'change') - tok(nv, 'change'):,}"
+    if no:
+        vals["TOWERINDUCTIONSITES"] = f"{tok(no, 'tower induction'):,}"
+        vals["ICAUTOCALLSITES"] = f"{tok(no, 'icauto'):,}"
+        vals["MONAUTODISCHARGED"] = f"{tok(no, 'monauto'):,}"
+
+    # Up-to bind, the declaration the paper contrasts by name.
+    snip = {r["snippet"]: r for r in read_csv("snippets.csv")} if os.path.exists(
+        os.path.join(HERE, "snippets.csv")) else {}
+    if {"UPTOBINDPACO", "UPTOBINDNEW"} <= set(snip):
+        a, b = snip["UPTOBINDPACO"], snip["UPTOBINDNEW"]
+        vals["UPTOBINDPACO"] = f"{int(a['chars']):,}"
+        vals["UPTOBINDNEW"] = f"{int(b['chars']):,}"
+        vals["UPTOBINDPACODECLS"] = a["declarations"]
+        vals["UPTOBINDNEWDECLS"] = b["declarations"]
+        vals["UPTOBINDDROP"] = \
+            f"{(int(a['chars']) - int(b['chars'])) / int(a['chars']) * 100:.1f}\\%"
+
+    # The coinduction figure compares the two tactic implementations. Both are
+    # in characters, like every other size in the paper; this figure used to be
+    # the one place that reported lines, and its two Rocq figures had been
+    # typed as the same number by mistake.
+    lib = {r["library"]: r for r in read_csv("libraries.csv")} if os.path.exists(
+        os.path.join(HERE, "libraries.csv")) else {}
+    rel, rew = lib.get("rocq-coinduction"), lib.get("companion-and-tower")
+    if rel and rew and "tactics.v chars" in rel:
+        old_ocaml = int(rel["ocaml chars"])
+        old_rocq = int(rel["tactics.v chars"])
+        new_rocq = int(rew["tactics.v chars"])
+        vals["OLDIMPLOCAML"] = f"{old_ocaml:,} characters"
+        # Section 4 describes the plugin by length rather than by size, which
+        # is the one place lines are the better unit: the point there is how
+        # much OCaml had to be read to debug it.
+        vals["OLDIMPLOCAMLLINES"] = f"{int(rel['ocaml lines']):,} lines"
+        vals["OLDIMPLROCQLINES"] = f"{int(rel['tactics.v lines']):,} lines"
+        vals["OLDIMPLROCQ"] = f"{old_rocq:,} characters"
+        vals["NEWIMPLROCQ"] = f"{new_rocq:,} characters"
+        total = old_ocaml + old_rocq
+        vals["TACTICIMPLDROP"] = f"{(total - new_rocq) / total * 100:.1f}\\%"
 
     bt = {r["corner"]: float(r["seconds"])
           for r in read_csv("buildtime.csv")} if os.path.exists(
@@ -837,9 +969,11 @@ def emit_numbers():
         if label in bt:
             vals["BUILDTIME" + slot] = f"{bt[label]:.1f}\\,s"
     if "paco" in bt and "new-optimized" in bt:
-        # The paper claims "within N seconds of paco", so round the gap up.
+        # The gap from paco to new-optimized, as measured. Both places the
+        # paper uses it, the bound in section 6 and the figure in section 7,
+        # get the measurement itself rather than a rounded one.
         vals["BUILDTIMEOVERALL"] = \
-            f"{math.ceil(bt['new-optimized'] - bt['paco'])}\\,s"
+            f"{bt['new-optimized'] - bt['paco']:.1f} seconds"
 
     src = open(NUMBERS).read()
     wrote, missing = [], []
@@ -923,6 +1057,8 @@ def main():
             print(f"  {NAME[s]:15s} {revision(*REPO[s])}  {REPO[s][1]}")
         corners = {s: measure_corner(s, work) for s in slots}
         delta = report(corners, arrows, paths)
+        if full:
+            measure_snippets(work)
         bad = validate(corners, delta, full)
         # Only a clean full run may rewrite the paper: a partial run would
         # leave numbers.tex describing two different measurements at once.

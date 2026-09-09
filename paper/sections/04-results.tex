@@ -2,10 +2,10 @@
 \section{Initial Results and Discussion}
 \label{sec:results-one}
 
-While we found some large improvements in our initial port of \itrees{} from
-\paco{} to \rc{}, the overall results were mixed. We report those results in
-\Cref{tab:initial} and discuss each component of the table in the subsections
-below.
+While we found some large improvements in our chosen metrics in port of
+\itrees{} from \paco{} to the released \rc{} library, the overall results of
+this port were mixed. We report those results in \Cref{tab:initial} and discuss
+each component of the table in the subsections below.
 
 \input{figures/tbl-initial}
 
@@ -14,21 +14,48 @@ below.
 
 As hypothesized, proof text decreased substantially. We saw an
 \PROOFTEXTPORTMAG{} decrease in overall proof text, from \PROOFTEXTPACO{} in the
-\paco{} version to \PROOFTEXTOLDV{} in the \rc{} port. 
+\paco{} version to \PROOFTEXTOLDV{} in the \rc{} port. More importantly, these
+numbers reflected the fact that many individual proofs became shorter, with
+fewer tactics used. A prime example is \Cref{fig:translate}, in which the \rc{}
+tactic \code{step} subsumes \paco{}'s \code{punfold}, \code{gstep},
+\code{pclearbot}, and in which the need for fewer tactics means \code{eauto with
+itree} is able to automatically discharge 4/5 of the obligations that previously
+required manual \paco{} plumbing. 
 
-More importantly, these numbers reflected the fact that many individual proofs
-became shorter, with fewer tactics used. A prime example is
-\Cref{fig:translate}, in which the \rc{} tactic \code{step} subsumes \paco{}'s
-\code{punfold}, \code{gstep}, \code{pclearbot}, and in which the need for fewer
-tactics means \code{eauto with itree} is able to automatically discharge 4/5 of
-the obligations that previously required manual \paco{} plumbing. 
-
-Further examples appear in \Cref{sec:appendix}.
+Further examples of simplified and shortened coinductive proofs under \rc{}
+appear in \Cref{sec:appendix}. \Cref{fig:uniformity} shows the difference in
+proof states that share similar goals in the Parameterized Coinduction and the
+tower induction frameworks for a proof by coinduction and an up-to proof. 
 
 \input{figures/fig-translate}
 
 
-- They also became more uniform with up-to proofs. 
+In line with our second hope, coinductive proofs also became more uniform with
+up-to proofs across the board. In \Cref{fig:uniformity}, we dissect an example
+that contrasts the dichotomy of coinductive proof and up-to proof in the \paco{}
+framework with the uniformity of the two in \rc{}. The same increase in
+uniformity was observed across all up-to proofs in the development. 
+
+Setting up a single technique shrank in the same way. Under \paco{}, up-to bind
+takes \UPTOBINDPACODECLS{} declarations: the closure \code{eqit_bind_clo} as an
+inductive datatype, a hint for its constructors, and \code{eqit_clo_bind}, whose
+statement carries three side conditions on the closure it is given. Under \rc{},
+the full proof requires a single declaration, \code{eqit_bind_chain}, %NOTE: 'single' HARDCODED
+which is \UPTOBINDDROP{} smaller than the previous three. The statement is an
+ordinary lemma about elements of the tower (\code{elem c}), with no side
+conditions and no compatibility obligation. These initial results suggest to us
+that having tower induction as the single underlying framework for proof by
+coinduction and up-to proof is beneficial for simplicity of use and instruction. 
+
+\subsubsection{Neutral Results}
+
+Definition text and proof text stayed largely the same across the port. The
+small rise in definitions comes from how \rc{} handles monotonicity. Under
+\paco{} a monotonicity fact is proved as a lemma, while under \rc{} it is
+defined as a dependent pair of a function with its monotonicity proof. Because
+these proofs became definitions in the port, definitions rose from
+\DEFCOUNTPACO{} to \DEFCOUNTOLDV{} while proofs fell from \PROOFCOUNTPACO{} to
+\PROOFCOUNTOLDV{}.
 
 \subsubsection{Negative Results}
 But this simplicity came at a cost: to write elegant proofs, \rc{} required many
@@ -36,14 +63,7 @@ more wrapper tactics than \paco{}. We saw a \TACTICTEXTPORTMAG{} increase in
 wrapper tactic text, and the number of wrapper tactics rose from
 \TACTICCOUNTPACO{} under \paco{} to \TACTICCOUNTOLDV{}. 
 
-\subsubsection{Neutral Results}
 
-Definition text and proof text stayed largely the same. The small rise in
-definitions comes from how \rc{} handles monotonicity. Under \paco{} a
-monotonicity fact is proved as a lemma, while under \rc{} it is defined as a
-dependent pair of a function with its monotonicity proof. Because these proofs
-became definitions in the port, definitions rose from \DEFCOUNTPACO{} to
-\DEFCOUNTOLDV{} while proofs fell from \PROOFCOUNTPACO{} to \PROOFCOUNTOLDV{}.
 
 
 \input{figures/fig-tactic-surface}
@@ -119,19 +139,40 @@ The error message does not name the simple reason for the error: that the
 dumps unification internals, including two metavariables and the library's own
 \code{Chain} type that the user did not write. 
 
-
-Making a workaround required a lot of bespoke unfolding in \Ltac{} that itself was
-brittle. 
-
-(TODO elaborate as needed. QUESTION: how deep do we need to go here?)
+Creating workarounds to the bugs required extra effort due to the confusing
+error messages. The workarounds themselves were ad-hoc unfoldings at the top of
+each file that relied on \rc{}'s \code{coinduction} tactic. 
 
 \subsubsection{Brittle tactics and the OCaml implementation}
 \label{sec:brittle}
 
-The tactics exported by the original \rc{} also required a lot of wrapping. 
+The tactics exported by the original \rc{} also required their own wrapping for
+reasons besides the bugs: often, they were not as expressive as the \paco{}
+tactics they replaced. Specifically, the \code{step} tactic required a wrapper
+to careful unfold and refold definitions before and after its invocation.
+Furthermore, we observed that this wrapper could be written without knowing the
+names of the definitions that needed to be unfolded. It seemed unintuitive that
+this behavior should have to be written by the client when \paco{} was able to
+incorporate it; indeed, this wrapper was one of several that we ported upstream
+in our reimplementation of \rc{} discussed in the next section. 
 
-Also, slow to develop because of OCaml with invariants. Only the plugin's
-comments state the obligations any change has to preserve:
+But debugging the failures of the original \rc{} tactics, as well as finding and
+fixing the bugs, was further slowed by the library's structuring as a Rocq
+plugin backed by OCaml. The plugin's OCaml implementation, consisting of about
+\OLDIMPLOCAMLLINES{} of complex code, had to manually uphold nontrivial
+invariants regarding Rocq's internal term representation—invariants that are
+ordinarily guaranteed by Rocq's kernel during standard \Ltac{} or Gallina
+evaluation. Compounding this difficulty, the \OLDIMPLROCQLINES{} of Rocq code
+interfacing with the OCaml plugin relied on a custom datatype to represent
+propositions and their types, adding a layer of indirection that was
+exceptionally hard to read and debug. Consequently, when these internal
+invariants were violated by unexpected goal shapes or subtle type mismatches,
+the implementation failed unpredictably, generating the misleading and
+unintuitive error messages discussed above.
+
+Because these constraints were not enforced by the type system but instead 
+embedded in OCaml, the only documentation of the obligations a developer had to
+preserve was found in the plugin's comments:
 \begin{lstlisting}
 (* the key invariant is that [e] should be
    convertible to [pT a c r x] *)
@@ -140,16 +181,20 @@ comments state the obligations any change has to preserve:
    [bool -> int -> (int -> constr) -> constr] *)
 \end{lstlisting}
 
-(TODO elaborate as needed. QUESTION: how deep do we need to go here?)
+This architecture made it prohibitively difficult to cleanly extend or debug the
+reification logic, forcing us to handle failures entirely on the user-facing
+\Ltac{} side.
 
 \subsubsection{Consequences}
 \label{sec:consequences}
 
-The result of both of these is that \itrees{} had to work around both.
+The result of the bugs, missing functionality, and opaque OCaml errors was that
+our \itrees{} port was forced to construct extensive, ad-hoc workarounds.
 
-\itrees{} must redefine is own \code{coinduction} tactic that carefully does the
-unfolding and refolding necessary to work around the bug. The same was true for
-\code{step}.
+For example, \itrees{} had to define its own \code{icoinduction} tactic to
+carefully manage the manual unfolding and refolding required to bypass the
+reification bug. The same manual management was required for the \code{step}
+tactic:
 
 \begin{lstlisting}
 #[local] Ltac iunfold_coind :=
@@ -173,13 +218,16 @@ Ltac refold :=
 
 Tactic Notation "step" := iunfold; step; refold.
 \end{lstlisting}
-To work around the bug, \code{iunfold_coind} must recurse under every binder,
-manually unfold only the last of the four aliases \itrees{} defines over
-\code{eqit} by hand, and then revert each binder. The wrappers for the
-\code{step} tactic, not shown, are much the same story. 
 
-The consequence of this is that tactic size nearly tripled compared to \paco{}
-(\Cref{fig:tactic-surface}).
+To prevent the OCaml plugin from erroneously flagging a valid goal as invalid,
+\code{iunfold_coind} had to recurse under every binder, manually unfold the
+exact alias \itrees{} defines over \code{eqit}, and then carefully revert each
+binder. Similarly, \code{refold} had to explicitly pattern match on the internal
+structure of \code{eqit_mon} just to restore the aliases the user expected to
+see. These wrappers essentially acted as a user-space implementation of the very
+features a robust library should provide out-of-the-box.
 
-(TODO Write more here?)
-(QUESTION: do we need examples here? My feeling is yes. We have several.)
+The ultimate consequence of this burden was that wrapper tactic code in the port
+more than doubled compared to \paco{} (\Cref{fig:tactic-surface}). While the
+underlying tower framework provided immense theoretical simplifications, the
+brittle OCaml implementation hindered its usability in a real development.

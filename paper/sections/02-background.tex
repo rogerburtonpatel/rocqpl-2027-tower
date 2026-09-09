@@ -2,6 +2,10 @@
 \section{Notation and Background: Coinduction, Paco, and Tower Induction}
 \label{sec:background}
 
+To establish the theoretical framework necessary for our empirical evaluation,
+we briefly review the foundational concepts of lattice theory, coinduction, and
+existing verification frameworks.
+
 \subsection{Notation.} We will work in the context of complete lattices, written
 $\CL$. We write $x==y$ over two elements $x$ and $y$ of a complete lattice to
 mean $x \leq y$ and $y \leq x$. We write $b$ to refer to a function on elements
@@ -38,13 +42,15 @@ $R$. Since $\nu b == b (\nu b)$, as it is a fix point of $b$, if $\nu b~p~q$
 then $p$ and $q$ are observationally equivalent for any number of steps, i.e.,
 any number of unfoldings into $b$.
 
-To show $\nu b~\p{}~\q{}$, it suffices to show $R~\p{}~\q{}$ for any $R$ that
-is a post-fixpoint of $b$. This proof principle, commonly called
+To show $\nu b~\p{}~\q{}$, it suffices to to exhibit a \textit{candidate}
+relation $R$ such that $R~\p{}~\q{}$ and $R \leq b R$. Practically speaking,
+this means the obligation is to select a candidate such that
+$R~\p~\q~\to~\b~R~\p~\q$ holds. This proof principle, commonly called
 \textit{Knaster-Tarski Coinduction}~\cite{knaster,tarski}, is perhaps the
 simplest mental model for intuiting proof by coinduction: by demonstrating a
 relation that contains the desired \p{} and \q{} and is preserved by any
-observation of $b$, the technique proves that \p{} and \q{} are
-observationally equivalent forever. Written formally:
+observation of $b$, the technique proves that \p{} and \q{} are observationally
+equivalent forever. Written formally:
 $$ \frac{R \leq b R}{R \leq \nu b} $$
 
 \textbf{Up-To Techniques.} \textit{Up-to techniques} enable shorter and more
@@ -98,36 +104,58 @@ However, \paco{} and \gpaco{} introduce significant friction in practice:
     requires a large, specific vocabulary of tactics.
 \end{itemize}
 
+\textbf{Interaction Trees (ITrees).} Interaction Trees~\cite{itrees} is a Rocq
+library providing a coinductive data structure for representing interactive and
+potentially non-terminating computations. Because ITrees are infinite
+structures, reasoning about program equivalence---such as comparing two programs
+while ignoring unobservable internal steps---requires extensive use of
+bisimulation and up-to techniques. Consequently, ITrees historically relied
+heavily on the \paco{} framework to manage these proofs, making it an ideal,
+large-scale candidate for our refactoring experiment.
+
 \textbf{Tower Induction.} Tower induction offers a unified alternative by
 interpreting coinduction through transfinite induction of $b$. Following
-Schäfer and Smolka, we construct a chain $C$ that is closed under $b$ and under
-infima (\b-closed and inf-closed). We define this chain inductively in Rocq:
+Schäfer and Smolka, we construct a tower $C$ that is closed under $b$ and under
+infima (\b-closed and inf-closed). We define this tower inductively in Rocq:
 \begin{lstlisting}
 Inductive C: X -> Prop :=
 | Cb:   forall x, C x -> C (b x)
 | Cinf: forall T, T <= C -> C (inf T).
 \end{lstlisting}
-Crucially, the \gfp{} is simply the infimum of this chain. Because of this, the
+Crucially, the \gfp{} is simply the infimum of this tower. Because of this, the
 proof structure for standard coinduction and the soundness of up-to techniques
-become completely identical: both are reduced to standard induction over the
-tower. 
+become completely identical: both reduce to universal properties of the tower,
+and therefore both are proved by standard induction. 
 
-Also crucially, the second case of the induction- that the predicate \code{P} in
+Also crucially, the base case of the induction- that the predicate \code{P} in
 question is inf-closed- can be dispatched in the cases of most practical goal
 shapes for a coinductive proof. The original \rc{} library proves
-inf-closedeness automatically using a reification module written in OCaml; our
+inf-closedness automatically using a reification module written in OCaml; our
 newer approach uses a decision procedure based on \rocq's \code{auto}.
 
 To see proof by coinduction using the tower principle in practice, observe the
-goal state in Rocq immediately after applying the \code{coinduction} tactic from
+goal state in Rocq before and after applying the \code{coinduction} tactic from
 \rc{}. The tower-induction hypothesis (\code{CIH}) acts seamlessly as the
 coinduction hypothesis:
+
 \begin{lstlisting}
+Goal forall x, gfp b x x.
+
+============================
+forall x, gfp b x x
+
+  coinduction c CIH.
+
 c   : Chain b
 CIH : forall x, elem c x x
---------------------------------
+============================
 forall x, b (elem c) x x
 \end{lstlisting}
+
+The library calls the tower a \code{Chain}, which is true mathematically but not
+necessary for proof. And look! Since \code{elem c} is our coinductive candidate
+$R$, we can now observe a goal shape that looks just like the principle of
+coinduction above. 
 
 The most commonly used tactics the library exports are \code{coinduction}{},
 which begins a proof by coinduction, and \code{step}, which unfolds a greatest fix
@@ -138,12 +166,5 @@ designed an experiment to port the \itrees{} library from \paco{} to \rc{},
 evaluating the practical impacts on individual and total character count across
 proofs, definitions, and wrapper tactics.
 
-\textbf{Interaction Trees (ITrees).} Interaction Trees~\cite{itrees} is a Rocq
-library providing a coinductive data structure for representing interactive
-and potentially non-terminating computations. Because ITrees are infinite
-structures, reasoning about program equivalence---such as comparing two
-programs while ignoring unobservable internal steps---requires extensive use
-of bisimulation and up-to techniques. Consequently, ITrees historically relied
-heavily on the \paco{} framework to manage these proofs, making it an ideal,
-large-scale candidate for our refactoring experiment.
+
 

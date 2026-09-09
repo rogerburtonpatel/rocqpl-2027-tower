@@ -1,4 +1,4 @@
-library,rocq lines,rocq chars,tactic defs,ltac lines,ocaml lines
-paco 4.2.3,18570,649043,174,1616,0
-rocq-coinduction,1479,49525,15,43,174
-companion-and-tower,1810,59400,42,189,0
+library,rocq lines,rocq chars,tactic defs,ltac lines,ocaml lines,ocaml chars,tactics.v chars,tactics.v lines
+paco 4.2.3,18570,649043,174,1616,0,0,0,0
+rocq-coinduction,1479,49525,15,43,174,6018,7206,229
+companion-and-tower,1810,59400,42,189,0,0,5989,185

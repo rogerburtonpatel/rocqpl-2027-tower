@@ -62,3 +62,11 @@ performance) such that a user would have to write hundreds of quantifiers in
 order to produce a failing goal shape. In practice, both in our tests and in the
 \itrees{} library, we observed no difference between the old and new approaches
 to inf-closedness. 
+
+On average, the \newrc{}-based \itrees{} takes \BUILDTIMEOVERALL{} longer to build than
+the \paco{}-based version over three trials of experimental measurements on one
+of the authors' machines. This machine also recorded the \paco{} library itself
+to build in TODO FIX seconds and \newrc{} to build in TODO FIX. Since building
+\itrees{} from a fresh install requires building either underlying library, we
+predict a net faster compilation time for clients of the \itrees{} library.
+However, fixing the underlying slowness is a worthy 

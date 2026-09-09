@@ -19,26 +19,28 @@
 \noindent\textit{Under \paco{}}\par\smallskip\noindent
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Goal forall x y, paco2 b bot2 x y.
-  pcofix self; pstep.
+(* A standard reflexivity bisimulation proof. *)
+Goal forall x, paco2 b bot2 x x.
+  pcofix CIH; pstep.
 
-r    : A -> A -> Prop
-self : forall x y, r x y
+r   : A -> A -> Prop
+CIH : forall x, r x x
 ============================
-forall x y, b (upaco2 b r) x y
+forall x, b (upaco2 b r) x x
 \end{lstlisting}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Goal wcompatible2 b clo.
+(* A statement of 'up-to f' for some f using \gpaco{}.  *)
+Goal wcompatible2 b (ctx f).
   econstructor.
 
 ============================
-monotone2 clo
+monotone2 (ctx f)
 
 goal 2 is:
-forall r x y, clo (b r) x y
-           -> b (gupaco2 b clo r) x y
+forall r x y, ctx f (b r) x y
+           -> b (gupaco2 b (ctx f) r) x y
 \end{lstlisting}
 \end{minipage}
 
@@ -46,42 +48,42 @@ forall r x y, clo (b r) x y
 \noindent\textit{Under \rc{}}\par\smallskip\noindent
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Goal forall x, gfp b x.
-  coinduction c CIH. intros x.
+(* An equivalent reflexivity bisimulation proof. *)
+Goal forall x, gfp b x x.
+  coinduction c CIH.
 
 c   : Chain b
-CIH : forall x, `c x
-x   : A
+CIH : forall x, (elem c) x x
 ============================
-b `c x
+forall x, b (elem c) x x
 \end{lstlisting}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Goal forall (c : Chain b) x,
-  elem c x -> elem c (g x).
-  tower induction. intros IH x Hx.
+(* An equivalent statement of 'up-to f', stated as a universal property of the tower. *)
+Goal forall (c : Chain b) x y,
+  elem c x y -> elem c (f x) (f y).
+  tower induction. intros CIH.
 
-c  : Chain b
-IH : forall x, `c x -> `c (g x)
-x  : A
-Hx : b `c x
+c   : Chain b
+CIH : forall x y, (elem c) x y -> (elem c) (f x) (f y)
 ============================
-b `c (g x)
+forall x y, b (elem c) x y -> b (elem c) (f x) (f y)
 \end{lstlisting}
 \end{minipage}
 
-\caption{For a coinductive proof and an up-to proof in \paco{} and \rc{},
-observe each proof's statement, its opening tactics, and the goal Rocq then
-prints. Under \paco{}, the two have nothing obvious in common at all. The
-ordinary goal is about \code{upaco2}, \paco{}'s union of guarded and unguarded
-knowledge, with the accumulated \code{r} as a separate hypothesis, while the
-up-to goal is a two-part compatibility obligation about \code{clo}, quantified
-over every \code{r}, mentioning a third operator \code{gupaco2}, and carrying no
-coinduction hypothesis. Under \rc{}, however, both goals are the same judgement:
-a hypothesis about \code{`c}, which is \code{elem c}, and a goal \code{b `c}.
-The up-to proof even carries a coinduction hypothesis of its own, \code{IH}, so
-it is not merely similar to a coinductive proof but is one.}
+\caption{For two comparable pairs of coinductive proof and up-to proof in
+\paco{} and \rc{}, observe each proof's statement, its opening tactic, and the
+goal Rocq then prints. Under \paco{}, the two have nothing obvious in common at
+all. The ordinary goal is about \code{upaco2}, \paco{}'s union of guarded and
+unguarded knowledge, with the accumulated \code{r} as a separate hypothesis,
+while the up-to goal is a two-part compatibility obligation about \code{clo},
+quantified over every \code{r}, mentioning a third operator \code{gupaco2}, and
+carrying no coinduction hypothesis. Under \rc{}, however, both goals are the
+same judgement: a hypothesis about \code{(elem c)}, which is the coinductive
+candidate $R$, and a goal \code{b (elem c)}, which is $\b R$. The up-to proof
+carries a 'coinduction' hypothesis of its own, \code{CIH}, so its reasoning
+principle is exactly that of a coinductive proof.}
 \label{fig:uniformity}
 \end{tcolorbox}
 \end{figure*}

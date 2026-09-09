@@ -228,6 +228,55 @@ check("counts: one proof", mx["proofs"], 1)
 check("counts: two wrappers", mx["wrapper defs"], 2)
 
 
+# ------------------------------------------------------------ token counts
+# The paper states some numbers one by one, as in "monauto discharges 17 of
+# them". Those used to be typed by hand and went stale whenever a branch
+# moved, so count_file counts them too. Every expectation below was counted by
+# hand from the source printed above it.
+
+# Comments must not count. This is the whole point: the word "change" appears
+# in prose far more often than the tactic does.
+#
+#   Ltac t := change (a = b).          one change
+#   (* we change nothing here *)       none, it is a comment
+#   Lemma l : True. Proof. exact I. Qed.
+TOK = ('Ltac t := change (a = b).\n'
+       '(* we change nothing here *)\n'
+       'Lemma l : True. Proof. exact I. Qed.\n')
+tk, _ = count_text(TOK)
+check("change counts once, and not in a comment", tk["token change"], 1)
+
+# A prefix or suffix must not match: `changed` and `exchange` are not the
+# tactic, and Eqit.v contains both spellings of tower induction.
+#
+#   change x.  changed y.  exchange z.        -> one
+#   tower induction.  tower_induction.        -> two
+WORDS = ('Ltac a := change x.\n'
+         'Ltac b := idtac changed exchange.\n'
+         'Ltac c := tower induction.\n'
+         'Ltac d := tower_induction.\n')
+wk, _ = count_text(WORDS)
+check("change does not match changed or exchange", wk["token change"], 1)
+check("tower induction counts both spellings", wk["token tower induction"], 2)
+
+# A call is counted wherever it appears, including inside another tactic's
+# body, because that is a site where the tactic does work.
+#
+#   Ltac solve_it := monauto; monauto.     two
+#   Lemma l : True. Proof. monauto. Qed.   one
+CALLS = ('Ltac solve_it := monauto; monauto.\n'
+         'Lemma l : True. Proof. monauto. Qed.\n')
+ck, _ = count_text(CALLS)
+check("monauto counted at every call site", ck["token monauto"], 3)
+check("icauto absent counts zero", ck["token icauto"], 0)
+
+# Token counts are independent of the wrapper list: they count occurrences of
+# a name, not definitions of it, so passing a wanted set changes nothing.
+ck2, _ = count_text(CALLS, wanted={"solve_it"})
+check("token counts do not depend on the wrapper list",
+      ck2["token monauto"], ck["token monauto"])
+
+
 # ------------------------------------------------------------------ done
 print(f"\n{RUN - len(FAILS)}/{RUN} passed")
 for f in FAILS:

@@ -54,71 +54,81 @@
 \newcommand{\ITREESLOC}{20,871}
 \newcommand{\ITREESFILES}{96}
 \newcommand{\ITREESCOINDPROOFS}{212}
-\newcommand{\ITREESDEFS}{1,186}
+\newcommand{\ITREESDEFS}{798}
 
 
 %% ---- PROOF TEXT ------------------------------------------------------
 \newcommand{\PROOFTEXTPACO}{399,700}
-\newcommand{\PROOFTEXTOLDV}{354,014}
-\newcommand{\PROOFTEXTNEWV}{352,509}
-\newcommand{\PROOFTEXTOLDO}{354,014}
-\newcommand{\PROOFTEXTNEWO}{352,509}
-\newcommand{\PROOFTEXTPORT}{-11.4\%}
+\newcommand{\PROOFTEXTOLDV}{356,422}
+\newcommand{\PROOFTEXTNEWV}{354,905}
+\newcommand{\PROOFTEXTOLDO}{354,070}
+\newcommand{\PROOFTEXTNEWO}{352,553}
+\newcommand{\PROOFTEXTPORT}{-10.8\%}
 \newcommand{\PROOFTEXTREFACTOR}{-0.4\%}
-\newcommand{\PROOFTEXTOPTIMIZE}{+0.0\%}
+\newcommand{\PROOFTEXTOPTIMIZE}{-0.7\%}
 \newcommand{\PROOFTEXTREFACTORPRIME}{-0.4\%}
-\newcommand{\PROOFTEXTOPTIMIZEPRIME}{+0.0\%}
+\newcommand{\PROOFTEXTOPTIMIZEPRIME}{-0.7\%}
 \newcommand{\PROOFTEXTBESTOLD}{-11.4\%}
-\newcommand{\PROOFTEXTNEWLIBGAIN}{-11.8\%}
+\newcommand{\PROOFTEXTNEWLIBGAIN}{-11.2\%}
 \newcommand{\PROOFTEXTOVERALL}{-11.8\%}
 
 
 %% ---- TACTIC TEXT -----------------------------------------------------
 \newcommand{\TACTICTEXTPACO}{4,586}
-\newcommand{\TACTICTEXTOLDV}{12,754}
+\newcommand{\TACTICTEXTOLDV}{10,509}
 \newcommand{\TACTICTEXTNEWV}{2,271}
-\newcommand{\TACTICTEXTOLDO}{12,405}
+\newcommand{\TACTICTEXTOLDO}{10,160}
 \newcommand{\TACTICTEXTNEWO}{1,922}
-\newcommand{\TACTICTEXTPORT}{+178.1\%}
-\newcommand{\TACTICTEXTREFACTOR}{-82.2\%}
-\newcommand{\TACTICTEXTOPTIMIZE}{-2.7\%}
-\newcommand{\TACTICTEXTREFACTORPRIME}{-84.5\%}
+\newcommand{\TACTICTEXTPORT}{+129.2\%}
+\newcommand{\TACTICTEXTREFACTOR}{-78.4\%}
+\newcommand{\TACTICTEXTOPTIMIZE}{-3.3\%}
+\newcommand{\TACTICTEXTREFACTORPRIME}{-81.1\%}
 \newcommand{\TACTICTEXTOPTIMIZEPRIME}{-15.4\%}
-\newcommand{\TACTICTEXTBESTOLD}{+170.5\%}
+\newcommand{\TACTICTEXTBESTOLD}{+121.5\%}
 \newcommand{\TACTICTEXTNEWLIBGAIN}{-50.5\%}
 \newcommand{\TACTICTEXTOVERALL}{-58.1\%}
 
 
 %% ---- TACTIC COUNT (distinct custom tactics) --------------------------
 \newcommand{\TACTICCOUNTPACO}{26}
-\newcommand{\TACTICCOUNTOLDV}{100}
+\newcommand{\TACTICCOUNTOLDV}{80}
 \newcommand{\TACTICCOUNTNEWV}{21}
-\newcommand{\TACTICCOUNTOLDO}{98}
+\newcommand{\TACTICCOUNTOLDO}{78}
 \newcommand{\TACTICCOUNTNEWO}{19}
 \newcommand{\TACTICCOUNTOVERALL}{-26.9\%}
-\newcommand{\TACTICCOUNTPORT}{+284.6\%}
+\newcommand{\TACTICCOUNTPORT}{+207.7\%}
 
+
+%% ---- up-to bind, the one technique the paper contrasts declaration by
+%% ---- declaration. Owned by --emit, measured from the two Eqit.v files.
+\newcommand{\UPTOBINDPACO}{1,367}
+\newcommand{\UPTOBINDNEW}{750}
+\newcommand{\UPTOBINDPACODECLS}{3}
+\newcommand{\UPTOBINDNEWDECLS}{1}
+\newcommand{\UPTOBINDDROP}{45.1\%}
 
 %% ---- BUILD TIME ------------------------------------------------------
 \newcommand{\BUILDTIMEPACO}{81.2\,s}
 \newcommand{\BUILDTIMEOLDV}{88.3\,s}
 \newcommand{\BUILDTIMENEWO}{87.4\,s}
-\newcommand{\BUILDTIMEOVERALL}{7\,s}
+\newcommand{\BUILDTIMEOVERALL}{6.2 seconds}
 
 
 %% ---- the library itself, off the diagram -----------------------------
 %% These measure rocq-coinduction, not ITrees, so they have no arm.
-\newcommand{\OLDIMPLOCAML}{174 lines}
-\newcommand{\OLDIMPLROCQ}{169 lines}
-\newcommand{\NEWIMPLLINES}{169 lines}
-\newcommand{\TACTICIMPLDROP}{50.7\%}
+\newcommand{\OLDIMPLOCAML}{6,018 characters}
+\newcommand{\OLDIMPLOCAMLLINES}{174 lines}
+\newcommand{\OLDIMPLROCQLINES}{229 lines}
+\newcommand{\OLDIMPLROCQ}{7,206 characters}
+\newcommand{\NEWIMPLROCQ}{5,989 characters}
+\newcommand{\TACTICIMPLDROP}{54.7\%}
 \newcommand{\TESTSBEFORE}{14}
 \newcommand{\TESTSAFTER}{60}
 \newcommand{\TESTGROWTH}{329\%}
 
 
 %% ---- what the second port removed from ITrees ------------------------
-\newcommand{\WRAPPERSREMOVED}{79}
+\newcommand{\WRAPPERSREMOVED}{59}
 \newcommand{\CHANGELINESREMOVED}{24}
 
 
@@ -128,8 +138,8 @@
 %% reports "def chars" with tactic chars included; these subtract them, so
 %% def text, proof text and tactic text partition the development.
 \newcommand{\DEFTEXTPACO}{349,439}
-\newcommand{\DEFTEXTOLDV}{342,447}
-\newcommand{\DEFTEXTPORT}{-2.0\%}
+\newcommand{\DEFTEXTOLDV}{341,987}
+\newcommand{\DEFTEXTPORT}{-2.1\%}
 
 
 %% ---- PROOFS: characters and count -----------------------------------------
@@ -148,16 +158,16 @@
 \newcommand{\PROOFCOUNTOVERALL}{-2.9\%}
 
 %% ---- DEFINITIONS: characters and count ------------------------------------
-\newcommand{\DEFTEXTNEWV}{343,350}
-\newcommand{\DEFTEXTOLDO}{339,275}
-\newcommand{\DEFTEXTNEWO}{340,178}
+\newcommand{\DEFTEXTNEWV}{342,890}
+\newcommand{\DEFTEXTOLDO}{339,340}
+\newcommand{\DEFTEXTNEWO}{340,243}
 \newcommand{\DEFTEXTREFACTOR}{+0.3\%}
-\newcommand{\DEFTEXTOPTIMIZE}{-0.9\%}
+\newcommand{\DEFTEXTOPTIMIZE}{-0.8\%}
 \newcommand{\DEFTEXTREFACTORPRIME}{+0.3\%}
-\newcommand{\DEFTEXTOPTIMIZEPRIME}{-0.9\%}
+\newcommand{\DEFTEXTOPTIMIZEPRIME}{-0.8\%}
 \newcommand{\DEFTEXTBESTOLD}{-2.9\%}
-\newcommand{\DEFTEXTNEWLIBGAIN}{-1.7\%}
-\newcommand{\DEFTEXTOVERALL}{-2.7\%}
+\newcommand{\DEFTEXTNEWLIBGAIN}{-1.9\%}
+\newcommand{\DEFTEXTOVERALL}{-2.6\%}
 \newcommand{\DEFCOUNTPACO}{798}
 \newcommand{\DEFCOUNTOLDV}{813}
 \newcommand{\DEFCOUNTNEWV}{813}
@@ -173,11 +183,11 @@
 \newcommand{\DEFCOUNTOVERALL}{+1.9\%}
 
 %% ---- WRAPPER TACTICS: characters and count --------------------------------
-\newcommand{\TACTICCOUNTREFACTOR}{-79.0\%}
-\newcommand{\TACTICCOUNTOPTIMIZE}{-2.0\%}
-\newcommand{\TACTICCOUNTREFACTORPRIME}{-80.6\%}
+\newcommand{\TACTICCOUNTREFACTOR}{-73.8\%}
+\newcommand{\TACTICCOUNTOPTIMIZE}{-2.5\%}
+\newcommand{\TACTICCOUNTREFACTORPRIME}{-75.6\%}
 \newcommand{\TACTICCOUNTOPTIMIZEPRIME}{-9.5\%}
-\newcommand{\TACTICCOUNTBESTOLD}{+276.9\%}
+\newcommand{\TACTICCOUNTBESTOLD}{+200.0\%}
 \newcommand{\TACTICCOUNTNEWLIBGAIN}{-19.2\%}
 
 
@@ -193,6 +203,6 @@
 \newcommand{\ICAUTOCALLSITES}{0}
 
 %% ---- unsigned twins, for prose that says "above"/"below"/"decreased" ----
-\newcommand{\PROOFTEXTPORTMAG}{11.4\%}
-\newcommand{\TACTICTEXTPORTMAG}{178.1\%}
+\newcommand{\PROOFTEXTPORTMAG}{10.8\%}
+\newcommand{\TACTICTEXTPORTMAG}{129.2\%}
 \newcommand{\TACTICTEXTOVERALLMAG}{58.1\%}

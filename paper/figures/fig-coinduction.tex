@@ -27,7 +27,7 @@ Tactic Notation "coinduction" ident(R)
 \caption{The \code{coinduction} tactic, before and after the rewrite. The
 released version is one line of \Ltac{}, but \code{apply_ptower R O} is a call
 into the plugin and has \OLDIMPLOCAML{} of OCaml and \OLDIMPLROCQ{} of \rocq{}
-supporting it. The rewritten version is \NEWIMPLLINES{} of \rocq{} and no OCaml,
+supporting it. The rewritten version is \NEWIMPLROCQ{} of \rocq{} and no OCaml,
 a \TACTICIMPLDROP{} reduction. The step that replaces the plugin is
 \code{pattern (elem R)}, which abstracts the goal over the chain element and so
 produces the predicate \code{tower} must be applied to. That is precisely the

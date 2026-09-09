@@ -5,7 +5,7 @@
 Observing that \rc{} was theoretically rich but challenging to use, we
 reimplemented its tactic layer to fix the bugs, export more expressive tactics,
 and give better error messages. We also observed that all of this could be
-accomplished in Gallina and \Ltac{} with \TACTICIMPLDROP{} fewer lines of code than
+accomplished in Gallina and \Ltac{} with \TACTICIMPLDROP{} less code than
 the previous OCaml-based implementation. We refer to the result as
 \newrc{}.
 
@@ -63,9 +63,10 @@ in the supplementary material.
 
 \subsubsection{Implementation Shrinkage}
 
-Through the refactor, size of the \rc{} library decreased by \TACTICIMPLDROP{}.
-The library is also now Rocq-native, using only Gallina and \Ltac{} to implement 
-its tactic interface. An experimental but functioning version also exists in \Ltac\code{2}.
+Through the refactor, the size of the \rc{} tactic layer library decreased by
+\TACTICIMPLDROP{}. The tactic layer is also now Rocq-native, using only Gallina
+and \Ltac{}. An experimental but functioning version also exists in
+\Ltac\code{2}.
 
 (TODO: Talk more about \Ltac{} vs. Ltac2 - some people object to \Ltac{} and
 would rather see a plugin in another tactic language, so we did that as well.)

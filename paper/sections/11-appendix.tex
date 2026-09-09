@@ -1,5 +1,5 @@
 % !TEX root = ../main.tex
-\newpage
+\onecolumn
 \section{Further proof comparisons}
 \label{sec:appendix}
 We show further proof pairs in \itrees{} in which the change from \paco{} to
@@ -8,7 +8,7 @@ Each pair below is quoted verbatim from the two library
 instances. The third proof involves a small refactoring, so we state what
 changed in the caption. 
 
-\begin{figure*}[t]
+\begin{figure}[ht]
 \begin{tcolorbox}[floatbox]
 \scriptsize
 \lstset{basicstyle=\ttfamily\scriptsize}
@@ -63,9 +63,9 @@ single \code{econstructor} once that distinction is gone. The second direction
 is identical to the first in both versions and is elided.}}
 \label{fig:app-properr}
 \end{tcolorbox}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[ht]
 \begin{tcolorbox}[floatbox]
 \scriptsize
 \lstset{basicstyle=\ttfamily\scriptsize}
@@ -113,9 +113,9 @@ to unfold a hypothesis, invert it and clear the guardedness marker, while \rc{}
 uses three.}
 \label{fig:app-eventless}
 \end{tcolorbox}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[ht]
 \begin{tcolorbox}[floatbox]
 \scriptsize
 \lstset{basicstyle=\ttfamily\scriptsize}
@@ -151,11 +151,11 @@ Proof.
 Qed.
 \end{lstlisting}
 \end{minipage}
-\caption{The \itrees{} library's \code{rutt_inv_Tau_l}, which went from $410$ to
-$276$ characters across the port. The proof structures is the same, with an
+\caption{The \itrees{} library's \code{rutt_inv_Tau_l}, which went from $327$ to
+$193$ characters across the port. The proof structures is the same, with an
 induction on the derivation under a coinduction hypothesis. \rc{} needs less
 plumbing than \paco{} at each step in order to dispatch subgoals, as the
 underlying theory on which it relies requires less manipulation.}
 \label{fig:app-rutt}
 \end{tcolorbox}
-\end{figure*}
+\end{figure}

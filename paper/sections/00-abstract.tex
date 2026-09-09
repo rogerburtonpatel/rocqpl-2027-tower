@@ -11,7 +11,7 @@ employ.
 We assessed that promise at scale by porting the \mbox{coinductive}
 infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
 library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
-\PROOFTEXTPORTMAG{}, but tactic text nearly tripled.
+\PROOFTEXTPORTMAG{}, but tactic text more than doubled.
 \rc{} required significant client-side plumbing around its exposed tactics and
 contained several usability bugs that required verbose workarounds. Development
 also stalled because \rc{}'s tactics were written in OCaml over complex \rocq{}

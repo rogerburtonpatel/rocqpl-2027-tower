@@ -2,24 +2,29 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We evaluated Parametrized Coinduction (\paco{}) against Tower Induction (\rc{}) 
-at scale by porting \itrees{} and benchmarking proof size, tactic count, and 
-definition size, controlling for orthogonal optimizations. While the initial \rc{} 
-port yielded smaller proofs, usability bugs and under-expressive OCaml-based 
-tactics caused severe tactic inflation. To ameliorate this, we developed 
-\newrc{}, a Gallina- and \Ltac{}-native rewrite that fixed the bugs, exported 
-more robust tactics, and reduced the tactic interface by \TACTICIMPLDROP{}. With 
-\newrc{}, we eliminated the tactic inflation while maintaining the proof size 
-reduction, yielding an \itrees{} implementation strictly more efficient across all 
-measured metrics than \paco{}. 
+To assess the potential of the tower induction proof principle as scale, we
+ported \itrees{} from Parameterized Coinduction (\paco{}) to tower induction
+(\rc{}) and measured proof size, tactic count, and definition size, controlling
+for orthogonal optimizations. While the initial \rc{} port yielded smaller
+proofs, usability bugs and under-expressive tactics caused severe tactic
+inflation. Additionally, these issues were difficult to fix due to \rc{}'s
+OCaml-based implementation that relied on complex Rocq invariants. To fix the
+exiting issues and simplify the overall library framework, we developed
+\newrc{}, a Gallina- and \Ltac{}-native based implementation of the library's
+tactic interface that fixed the bugs, exported more robust tactics, and reduced
+the code size by \TACTICIMPLDROP{}. Using \newrc{}, we eliminated the tactic
+inflation in \itrees{} while maintaining the proof size reduction, yielding an
+implementation of Interaction Trees strictly more efficient across all measured
+metrics than with \paco{}. 
 
-A practical limitation remains evaluating \newrc{} beyond \itrees{}. While 
-\itrees{} validates \rc{} against many common coinductive proof patterns, its 
-underlying mechanisms may prove awkward in other contexts. Refining \rc{} for 
-these edge cases is compelling future work. Because \rc{} already streamlines 
-proofs in a development as large and representative as \itrees{}, 
-a robustly extended \rc{} shows strong potential as a standard 
-for mechanized coinduction in Rocq at scale.
+A practical limitation remains evaluating \newrc{} in coinductive contexts that
+differ significantly from \itrees{}. While \itrees{} validates \rc{} against
+many common coinductive proof patterns, its underlying mechanisms may prove
+awkward in other contexts, such as concurrent calculi. Refining \rc{} for these
+edge cases is compelling future work. Because \rc{} already streamlines proofs
+in a development as large and representative as \itrees{}, a robustly extended
+\rc{} shows strong potential as a standard for mechanized coinduction in Rocq at
+scale.
 
 
 % \subsection{Observations}
