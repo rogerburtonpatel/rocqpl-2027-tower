@@ -2,6 +2,7 @@
 %% A paco wrapper tactic, verbatim from the paco checkpoint, with the machinery
 %% it hides. Quoted from theories/Eq/UpToTaus.v and theories/Eq/Paco2.v.
 \begin{figure}[t]
+\begin{tcolorbox}[floatbox]
 \small
 \begin{lstlisting}
 (* ITrees defines one wrapper per euttG rule, ten in all. *)
@@ -33,4 +34,5 @@ Ltac apply_paco_acc CIH unpack_goal unpack_hyp :=
 the \paco{} checkpoint. The \code{pcofix} family accounts for $2{,}164$ of the
 \TACTICTEXTPACO{} characters of wrapper text at this checkpoint.}
 \label{fig:wrapper}
+\end{tcolorbox}
 \end{figure}

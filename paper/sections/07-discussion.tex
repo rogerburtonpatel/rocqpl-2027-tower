@@ -2,60 +2,63 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Discovered benefits}
+\subsection{Benefits}
 \label{sec:benefits}
 
-Proofs of soundness of up-to techniques required manual inf-closed proofs.
+\subsubsection{Automation}
 
-Now that the machinery for proving inf-closedness isn't in OCaml, it can be
-client-facing. So the ad-hoc machinery in \itrees{} for dispatching these common
-subgoals is upstreamed, and anyone can use it.
+With the machinery for proving inf-closedness as a distinct module in Rocq
+rather than an inseparable piece of OCaml code, client-facing automation became
+much more available in \newrc{}. In particular, up-to proofs require an
+inf-closedness sub-proof that the old \rc{} does not expose machinery for,
+meaning the up-to proofs in the \itrees{} library had to close such subgoals by
+either manually applying lemmas or using ad-hoc machinery. This machinery is now
+both streamlined and upstreamed, so any client of \newrc{} can use it. 
 
-Same with \code{monauto}: a benefit of \paco{} over \rc{} was automatic
-monotonicity for simple proofs. We now expose this. It discharges
+With \newrc{}, \itrees{} uses the exported \code{tower induction} tactic at
+\TOWERINDUCTIONSITES{} sites and contains \ICAUTOCALLSITES{} explicit calls to
+\code{icauto}, because the obligation is discharged without the user seeing it.
+
+This was the same with \code{monauto}: a benefit of \paco{} over \rc{} was
+automatic monotonicity for simple proofs. We now expose this. It discharges
 \MONAUTODISCHARGED{} of the \MONAUTOTOTAL{} monotonicity statements in
-\itrees{}.
+\itrees{}, with the last being a nontrivial proof that \paco{}'s \code{pmonauto}
+could not dispatch. 
 
-\itrees{} uses tower induction at \TOWERINDUCTIONSITES{} sites and contains
-\ICAUTOCALLSITES{} explicit calls to \code{icauto}, because the obligation is
-discharged without the user seeing it.
+(TODO talk about pmonauto and how we 'have it back' now.)
 
-\AI{Facts available for this section, as bullets. Each is measured; none is
-written up yet.
+One other benefit we found was that a whole family of wrappers collapsed into a
+single tactic. Every downstream file carried its own near-copy of a
+\code{to_mon} block, which unfolding that file's instance of \b{} into the
+dependent pair by hand. With \newrc{}, we were able to replace all of them with
+one shared driver and a one-line lemma per functor:
+\begin{lstlisting}
+Lemma eqit_to_mon_obs b1 b2 f RR t1 t2 :
+  eqitF RR b1 b2 (f RR) (observe t1) (observe t2)
+  = eqit_mon b1 b2 f RR t1 t2.
+Proof. reflexivity. Qed.
 
-\begin{itemize}
-  \item \textbf{The thesis the section does not yet state.} Every benefit below
-  is the same thing: automation that was locked inside the OCaml plugin, or
-  that only \paco{} had, is now client-facing. \code{icauto}, \code{monauto}
-  and the \code{to_mon} driver are three instances of one pattern. This is a
-  claim about library design rather than about one port.
+Hint Rewrite @eqit_to_mon_obs : to_mon_obs.
+\end{lstlisting}
 
-  \item \textbf{\code{icauto} has \ICAUTOCALLSITES{} explicit call sites.}
-  \itrees{} uses tower induction at \TOWERINDUCTIONSITES{} sites and never
-  calls \code{icauto} by hand. The inf-closedness obligation, which the entire
-  OCaml plugin existed to discharge, is now invisible to the user.
+Seven such lemmas replaced nineteen hand-written blocks.
 
-  \item \textbf{\code{monauto} discharges \MONAUTODISCHARGED{} of
-  \MONAUTOTOTAL{} monotonicity statements.} The remaining one is worth naming;
-  a reviewer will ask what the automation misses. We have not identified it.
+\subsubsection{Backwards Compatibility}
 
-  \item \textbf{Backwards compatibility cost one deletion.} The port was fully
-  backwards-compatible once the hand-rolled \code{monauto} that \itrees{} had
-  built to cover \rc{}'s lack of it was removed. That is the same story as the
-  bullet above: \itrees{} had built the library's missing feature itself, and
-  the rewrite took it upstream.
+In our refactor we strove for backwards compatibility with the original library
+by exposing the same tactic interface. We were 100\% backwards-compatible once
+we removed the hand-rolled definition of \code{monauto} we had built in
+\itrees{} to make up for \rc{}'s lack of it. 
 
-  \item \textbf{The port removed 44 tactic definitions and added 52}, a net of
-  eight. Of the 52, roughly 4,500 characters sit in one downstream development,
-  \code{extra/Secure/}, and \code{smart_constructor} alone is 2,271. On the
-  library proper the count is 78 under \paco{} against 77 after, one below.
-
-  \item \textbf{Tactics unrelated to coinduction did not move.} Non-wrapper
-  tactic text went from 15,524 characters to 15,884 across the whole
-  experiment. The port did not disturb tactics it had no business disturbing.
-
-  \item \textbf{The one disclosed cost was paid and closed.}
-  \Cref{sec:reimplementation} notes that inf-closedness is now proof search
-  rather than reification. Zero call sites, and no behavioural difference in
-  the tests or in \itrees{}, is where that tradeoff is settled.
-\end{itemize}}
+\subsubsection{Limitations}
+Besides the fixes, we observed one difference in behavior between the old and
+new implementations. inf-closedness of a predicate is now discharged via a
+decision procedure rather than automatically via the shape of a reified goal.
+This means that if the user writes a goal with enough quantifiers and
+conjunctives, our approach fails with an appropriate error message. However,
+because this number of quantifiers is proportionate to the depth of \rocq's
+\code{auto} search procedure, we are able to raise it enough (without losing
+performance) such that a user would have to write hundreds of quantifiers in
+order to produce a failing goal shape. In practice, both in our tests and in the
+\itrees{} library, we observed no difference between the old and new approaches
+to inf-closedness. 

@@ -1,12 +1,10 @@
 % !TEX root = ../main.tex
 %% AI: this file was written by the assistant, comments included.
-%% AI: Proof openings quoted from the paco and new-optimized checkpoints, cut
-%% AI: at the point where each proof stops being characteristic. The left
-%% AI: column is the same lemma (eqit_flip) in both rows. The source of the
-%% AI: bottom-left proof says [icoinduction], ITrees' own wrapper for
-%% AI: [coinduction R H; icbn]; the figure shows [coinduction], which is what
-%% AI: a library user writes. The caption discloses this.
+%% AI: Goal states printed by Rocq after the opening tactics of each proof,
+%% AI: for a schematic monotone b rather than an ITrees instance, so the four
+%% AI: cells are directly comparable. The caption says so.
 \begin{figure*}[t]
+\begin{tcolorbox}[floatbox]
 \small
 \lstset{basicstyle=\ttfamily\scriptsize}
 
@@ -21,28 +19,26 @@
 \noindent\textit{Under \paco{}}\par\smallskip\noindent
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Lemma eqit_flip RR b1 b2 : forall u v,
-  eqit (flip RR) b2 b1 v u -> eqit RR b1 b2 u v.
-Proof.
+Goal forall x y, paco2 b bot2 x y.
   pcofix self; pstep.
-  intros u v euv. punfold euv.
-  red in euv |- *.
-  induction euv; pclearbot;
-    eauto 7 with paco itree.
-Qed.
+
+r    : A -> A -> Prop
+self : forall x y, r x y
+============================
+forall x y, b (upaco2 b r) x y
 \end{lstlisting}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Lemma eqitC_wcompat b1 b2 vclo ... :
-  wcompatible2 (eqit_ RR b1 b2 vclo) (eqitC b1 b2).
-Proof.
-  econstructor; [ eauto with paco itree | ].
-  intros. destruct PR.
-  punfold EQVl. punfold EQVr. unfold_eqit.
-  hinduction REL before r; ...
-    ... econstructor. gclo. ...
-Qed.
+Goal wcompatible2 b clo.
+  econstructor.
+
+============================
+monotone2 clo
+
+goal 2 is:
+forall r x y, clo (b r) x y
+           -> b (gupaco2 b clo r) x y
 \end{lstlisting}
 \end{minipage}
 
@@ -50,43 +46,42 @@ Qed.
 \noindent\textit{Under \rc{}}\par\smallskip\noindent
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Lemma eqit_flip RR b1 b2 : forall u v,
-  eqit (flip RR) b2 b1 v u -> eqit RR b1 b2 u v.
-Proof.
-  coinduction c CIH.
-  intros u v euv.
-  step in euv.
-  induction euv;
-    eauto 4 with itree.
-Qed.
+Goal forall x, gfp b x.
+  coinduction c CIH. intros x.
+
+c   : Chain b
+CIH : forall x, `c x
+x   : A
+============================
+b `c x
 \end{lstlisting}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-Lemma eqit_bind_chain b1 b2
-  (c : Chain (eqit_mon b1 b2)) ... :
-  elem c UU t1 t2 -> ... ->
-  elem c RR (ITree.bind t1 k1) (ITree.bind t2 k2).
-Proof.
-  tower induction.
-  - intros. down in *.
-    genobs t1 ot1. genobs t2 ot2.
-    hinduction H0 before RR; ...
-Qed.
+Goal forall (c : Chain b) x,
+  elem c x -> elem c (g x).
+  tower induction. intros IH x Hx.
+
+c  : Chain b
+IH : forall x, `c x -> `c (g x)
+x  : A
+Hx : b `c x
+============================
+b `c (g x)
 \end{lstlisting}
 \end{minipage}
 
-\caption{\AI{Proof openings, cut where each stops being characteristic. The
-left column is the same lemma in both rows. Under \paco{} the two proofs share
-no tactic: the ordinary one opens with \code{pcofix} and moves between
-\paco{}'s guarded and unguarded forms with \code{pstep}, \code{punfold} and
-\code{pclearbot}, while the up-to proof mentions none of them and instead
-builds a \code{wcompatible2} record and reasons with \code{gclo}. Under \rc{}
-both proofs invoke the tower and then do an ordinary induction on the
-derivation, with \code{step} and \code{down} moving between levels in each.
-\coinduction{} is not a second principle: as \Cref{fig:coinduction} shows, its
-body is \code{apply tower}, so the ordinary case is the up-to case with sugar.
-The bottom-left proof reads \code{icoinduction} in the source, \itrees{}'s own
-wrapper for \coinduction{}; we show the tactic a library user writes.}}
+\caption{For a coinductive proof and an up-to proof in \paco{} and \rc{},
+observe each proof's statement, its opening tactics, and the goal Rocq then
+prints. Under \paco{}, the two have nothing obvious in common at all. The
+ordinary goal is about \code{upaco2}, \paco{}'s union of guarded and unguarded
+knowledge, with the accumulated \code{r} as a separate hypothesis, while the
+up-to goal is a two-part compatibility obligation about \code{clo}, quantified
+over every \code{r}, mentioning a third operator \code{gupaco2}, and carrying no
+coinduction hypothesis. Under \rc{}, however, both goals are the same judgement:
+a hypothesis about \code{`c}, which is \code{elem c}, and a goal \code{b `c}.
+The up-to proof even carries a coinduction hypothesis of its own, \code{IH}, so
+it is not merely similar to a coinductive proof but is one.}
 \label{fig:uniformity}
+\end{tcolorbox}
 \end{figure*}

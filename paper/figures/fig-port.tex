@@ -3,6 +3,7 @@
 %% Experiment 1. The development keeps its own wrapper layer; the coinduction
 %% library underneath it is what the port swaps out.
 \begin{figure}[t]
+\begin{tcolorbox}[floatbox]
 \centering
 \begin{tikzpicture}[>=stealth, font=\small]
   \node[align=center, text width=3.0cm] (LI) at (0,0.85)
@@ -23,4 +24,5 @@
 \caption{The first port. \itrees{} is rebuilt on \rc{} in place of
 \paco{}, carrying its own layer of wrapper tactics across with it.}
 \label{fig:port}
+\end{tcolorbox}
 \end{figure}

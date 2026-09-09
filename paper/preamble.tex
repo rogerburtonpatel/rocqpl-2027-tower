@@ -81,6 +81,18 @@
 \newcommand{\AI}[1]{\ifdraft\textbf{AI:}~[#1]\else#1\fi}
 \newenvironment{aiblock}{\ifdraft\noindent\textbf{AI:}~[\fi}{\ifdraft]\fi}
 
+%% ---------------------------------------------------------- float framing
+%% AI: every figure and table body sits in a light grey box, caption included,
+%% AI: so a reader can see where each one starts and stops. The box is opened
+%% AI: inside each float rather than by patching the float environments:
+%% AI: \AtBeginEnvironment leaves tcolorbox unbalanced across a float and the
+%% AI: next \begin{figure*} then fails with "Not in outer par mode".
+\definecolor{floatback}{HTML}{F5F5F2}
+\definecolor{floatrule}{HTML}{DCDCD7}
+\tcbset{floatbox/.style={enhanced, arc=2pt, colback=floatback,
+    colframe=floatrule, boxrule=0.4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt, boxsep=0pt}}
+
 %% ------------------------------------------------------------------ macros
 %% \code must survive inside macro arguments (notes, captions, headings), so
 %% it cannot be \lstinline, which is verbatim.

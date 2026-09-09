@@ -14,9 +14,11 @@ induction) would enable proofs by coinduction that:
 \end{enumerate}
 than with \paco{}.
 
-\AI{\Cref{fig:uniformity} shows what the third of these means. Under \paco{}
-an up-to proof and an ordinary coinductive proof are stated in different
-vocabularies; under \rc{} they are stated in the same one.}
+Point 3 is of particular interest: under \paco{} an up-to proof and an ordinary
+coinductive proof are stated in different vocabularies, while under \rc{} they
+are stated in the same one. This is because tower induction is the \textit{only}
+proof principle used by the \rc{} library, and it is sufficient both coinductive
+and up-to proofs. \Cref{fig:uniformity} describes Point 3 in more detail. 
 
 \input{figures/fig-uniformity}
 

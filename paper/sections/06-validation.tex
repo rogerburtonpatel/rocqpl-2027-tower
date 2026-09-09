@@ -8,31 +8,6 @@ We measured each of the six metrics across five checkpoints, described in
 
 \input{figures/fig-design}
 
-In our refactor we strove for backwards compatibility with the original library
-by exposing the same tactic interface.
-
-- we were 100\% backwards-compat once we removed the hand-rolled definition of
-monauto we had built in \itrees{} to make up for \rc{}'s lack of it
-
-- we had MUCH better results
-
-- We were able to remove a lot of wrappers and awkward lines:
-\WRAPPERSREMOVED{} wrappers and \CHANGELINESREMOVED{} \code{change} lines.
-
-\AI{One benefit we found was that a whole family of wrappers collapsed into a
-single tactic. Every downstream file carried its own near-copy of a
-\code{to_mon} block, unfolding that file's functor into the bundled monotone
-form by hand. \newrc{} replaced all of them with one shared driver and a
-one-line lemma per functor:}
-\begin{lstlisting}
-Lemma eqit_to_mon_obs b1 b2 f RR t1 t2 :
-  eqitF RR b1 b2 (f RR) (observe t1) (observe t2)
-  = eqit_mon b1 b2 f RR t1 t2.
-Proof. reflexivity. Qed.
-
-Hint Rewrite @eqit_to_mon_obs : to_mon_obs.
-\end{lstlisting}
-\AI{Seven such lemmas replaced nineteen hand-written blocks.}
 
 \input{figures/tbl-grid}
 
@@ -44,4 +19,9 @@ Tactic text went from \TACTICTEXTPORTMAG{} above the \paco{} baseline to
 count from \TACTICCOUNTOLDV{} to \TACTICCOUNTNEWO{}, against
 \TACTICCOUNTPACO{} under \paco{}. The proof reduction was kept.
 
-\AI{Compilation stayed within \BUILDTIMEOVERALL{} of \paco{}.}
+Through the port, we were able to remove \WRAPPERSREMOVED{} wrappers and
+\CHANGELINESREMOVED{} \code{change} lines, which brought the baselines for each
+below \paco{}. 
+
+
+Compilation stayed within \BUILDTIMEOVERALL{} of \paco{}.

@@ -70,17 +70,19 @@ for proof by coinduction, Rocq's default method is instead a
 proofs, it does not scale, is difficult to use, and has no tooling for proving
 the soundness of up-to techniques.
 
-\textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings
-was Parameterized Coinduction (\paco{})~\cite{paco}. At a theoretical level,
-\paco{} formalizes an extended form of Knaster-Tarski coinduction by
-parameterizing the greatest fixpoint with an accumulator variable. This allows
-users to safely accumulate previously visited relations during a proof (TODO:
-justify why this is important, or drop it). For more advanced up-to
-techniques, the library relies on Generalized Parameterized Coinduction
-(\gpaco{})~\cite{gpaco}. The theoretical machinery of \gpaco{} relies on
-closure operators (companions)~\cite{pous-companion} and is too complex to
-detail fully here, but it forms the backbone of advanced coinductive
-reasoning.
+\textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings was
+Parameterized Coinduction (\paco{})~\cite{paco}. At a theoretical level, \paco{}
+formalizes an extended form of Knaster-Tarski coinduction and permits writing
+compositional, incremental proofs. The most commonly used tactics the library
+exports are \code{pcofix}{}, which begins a proof by coinduction, and the
+\code{pfold}, \code{pstep}, \code{pstep_reverse} and \code{punfold_reverse}
+tactics, which fold and unfold a greatest fix point. 
+
+For up-to techniques, the library relies on
+Generalized Parameterized Coinduction (\gpaco{})~\cite{gpaco}. The theoretical
+machinery of \gpaco{} relies on closure operators
+(companions)~\cite{pous-companion} and is too complex to detail fully here, but
+it forms the backbone of advanced coinductive reasoning.
 
 However, \paco{} and \gpaco{} introduce significant friction in practice:
 \begin{itemize}
@@ -127,8 +129,12 @@ CIH : forall x, elem c x x
 forall x, b (elem c) x x
 \end{lstlisting}
 
+The most commonly used tactics the library exports are \code{coinduction}{},
+which begins a proof by coinduction, and \code{step}, which unfolds a greatest fix
+point. 
+
 With tower induction offering a unified, theoretically simpler framework, we
-designed an experiment to port the \itrees{} library entirely away from \paco{},
+designed an experiment to port the \itrees{} library from \paco{} to \rc{},
 evaluating the practical impacts on individual and total character count across
 proofs, definitions, and wrapper tactics.
 

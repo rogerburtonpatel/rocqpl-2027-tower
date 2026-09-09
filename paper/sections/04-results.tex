@@ -152,16 +152,31 @@ unfolding and refolding necessary to work around the bug. The same was true for
 \code{step}.
 
 \begin{lstlisting}
-Tactic Notation "coinduction"
-  simple_intropattern(c) simple_intropattern(CIH) :=
-  repeat red; coinduction c CIH.
+#[local] Ltac iunfold_coind :=
+  first
+    [ intros ?; iunfold_coind; revert_last
+    | unfold euttge, eutt, eq_itree, eqit ].
 
 Tactic Notation "icoinduction"
   simple_intropattern(R) simple_intropattern(H) :=
-  coinduction R H; icbn.
+  iunfold_coind; coinduction R H;
+  cbn [eqit_mon body]; unfold eqit_.
+
+Ltac refold :=
+  match goal with
+  |- context[gfp (@eqit_mon ?E ?R1 ?R2 ?RR ?b1 ?b2)] =>
+      fold (@eqit E R1 R2 RR b1 b2);
+      fold (@eq_itree E _ _ RR);
+      fold (@euttge E _ _ RR);
+      fold (@eutt E _ _ RR)
+  end.
+
+Tactic Notation "step" := iunfold; step; refold.
 \end{lstlisting}
-\AI{Both live in \code{theories/Eq/Eqit.v}. Every call site goes through them,
-so the goal is normalised before the library ever sees it.}
+To work around the bug, \code{iunfold_coind} must recurse under every binder,
+manually unfold only the last of the four aliases \itrees{} defines over
+\code{eqit} by hand, and then revert each binder. The wrappers for the
+\code{step} tactic, not shown, are much the same story. 
 
 The consequence of this is that tactic size nearly tripled compared to \paco{}
 (\Cref{fig:tactic-surface}).

@@ -77,15 +77,3 @@ test suite that addressed the bugs. We took the total number of tests from
 \TESTSBEFORE{} to \TESTSAFTER{}, a \TESTGROWTH{} increase, to validate that the
 approach had the desired behaviors.
 
-\subsection{Limitation}
-Besides the fixes, we observed one difference in behavior between the old and
-new implementations. inf-closedness of a predicate is now discharged via a
-decision procedure rather than automatically via the shape of a reified goal.
-This means that if the user writes a goal with enough quantifiers and
-conjunctives, our approach fails with an appropriate error message. However,
-because this number of quantifiers is proportionate to the depth of \rocq's
-\code{auto} search procedure, we are able to raise it enough (without losing
-performance) such that a user would have to write hundreds of quantifiers in
-order to produce a failing goal shape. In practice, both in our tests and in the
-\itrees{} library, we observed no difference between the old and new approaches
-to inf-closedness. 
