@@ -2,7 +2,7 @@
 \section{Initial Results and Discussion}
 \label{sec:results-one}
 
-While we found some large improvements in our chosen metrics in port of
+While we found some large improvements in our chosen metrics in the port of
 \itrees{} from \paco{} to the released \rc{} library, the overall results of
 this port were mixed. We report those results in \Cref{tab:initial} and discuss
 each component of the table in the subsections below.
@@ -12,31 +12,33 @@ each component of the table in the subsections below.
 \subsection{Results and Primary Discussion}
 \subsubsection{Positive Results}
 
-As hypothesized, proof text decreased substantially. We saw an
-\PROOFTEXTPORTMAG{} decrease in overall proof text, from \PROOFTEXTPACO{} in the
-\paco{} version to \PROOFTEXTOLDV{} in the \rc{} port. More importantly, these
-numbers reflected the fact that many individual proofs became shorter, with
-fewer tactics used. A prime example is \Cref{fig:translate}, in which the \rc{}
-tactic \code{step} subsumes \paco{}'s \code{punfold}, \code{gstep},
-\code{pclearbot}, and in which the need for fewer tactics means \code{eauto with
-itree} is able to automatically discharge 4/5 of the obligations that previously
-required manual \paco{} plumbing. 
+As predicted, proof text decreased substantially. We saw an \PROOFTEXTPORTMAG{}
+decrease in overall proof text, from \PROOFTEXTPACO{} in the \paco{} version to
+\PROOFTEXTOLDV{} in the \rc{} port. More importantly, these numbers reflected
+the fact that many individual proofs became shorter, with fewer tactics used. A
+prime example, as shown in \Cref{fig:translate}, is how \rc{}'s \code{step}
+tactic subsumes \paco{}'s \code{punfold}, \code{gstep}, and \code{pclearbot}
+tactics. Cascadingly, this brevity enables the \code{eauto with itree} search
+procedure to automatically discharge more obligations in large proofs. In
+\Cref{fig:translate}, 4/5 of the obligations that previously required manual
+\paco{} plumbing can now be immediately discharged in this way. 
 
 Further examples of simplified and shortened coinductive proofs under \rc{}
-appear in \Cref{sec:appendix}. \Cref{fig:uniformity} shows the difference in
-proof states that share similar goals in the Parameterized Coinduction and the
-tower induction frameworks for a proof by coinduction and an up-to proof. 
+appear in the Appendix (\Cref{sec:appendix}). \Cref{fig:uniformity} shows the
+difference in proof states that share similar goals in the Parameterized
+Coinduction and the tower induction frameworks for a proof by coinduction and an
+up-to proof. 
 
 \input{figures/fig-translate}
 
 
-In line with our second hope, coinductive proofs also became more uniform with
-up-to proofs across the board. In \Cref{fig:uniformity}, we dissect an example
-that contrasts the dichotomy of coinductive proof and up-to proof in the \paco{}
-framework with the uniformity of the two in \rc{}. The same increase in
+Also in line with our predictions, coinductive proofs also became more uniform
+with up-to proofs across the board. In \Cref{fig:uniformity}, we dissect an
+example that contrasts the dichotomy of coinductive proof and up-to proof in the
+\paco{} framework with the uniformity of the two in \rc{}. The same increase in
 uniformity was observed across all up-to proofs in the development. 
 
-Setting up a single technique shrank in the same way. Under \paco{}, up-to bind
+Setting up a single technique shrank inme the same way. Under \paco{}, up-to bind
 takes \UPTOBINDPACODECLS{} declarations: the closure \code{eqit_bind_clo} as an
 inductive datatype, a hint for its constructors, and \code{eqit_clo_bind}, whose
 statement carries three side conditions on the closure it is given. Under \rc{},
@@ -76,8 +78,8 @@ We identified two main reasons for this blowup.
 \subsubsection{Bugs and Misleading Error Messages}
 \label{sec:bugs}
 
-The original \rc{} reification module disallowed using the \coinduction{} tactic
-on a goal with the \gfp{} of two distinct \b, \b\code{'}: 
+The original \rc{}'s reification module disallowed using the \coinduction{}
+tactic on a goal with the \gfp{} of two distinct \b, \b\code{'}: 
 
 \begin{lstlisting}
 Goal gfp b 5 6 /\ gfp c 7 8.
@@ -85,18 +87,18 @@ Goal gfp b 5 6 /\ gfp c 7 8.
 Abort.
 \end{lstlisting}
 
-This behavior is generally helpful: it is ambiguous which \gfp{} should
-\coinduction{} should pick. But the module's check for this form of goal
-over-approximated, and users were also unable to write proofs of the form
+This behavior is generally helpful: it is ambiguous which \gfp{} \coinduction{}
+should pick. But the module's check for this form of goal over-approximated, and
+users were also unable to write proofs of the form
 $\gfp~\b~\p~\q~\to~\gfp~b'~\p~\q$. This latter excluded behavior is a very
-common proof pattern in \itrees: it shows up \PATTERNSITES{} times in the \paco{}
-version. 
+common proof pattern in \itrees: it shows up \PATTERNSITES{} times in the
+\paco{} version. 
 
 Furthermore, in this case, the error reported to the user was not the expected
-“only one gfp” (\code{only one coinductive predicate is allowed}, which the plugin does
-emit for other goal shapes), but
-instead was “no such section variable or assumption R”, where R was the
-candidate named in the coinduction tactic. 
+“only one gfp” (\code{only one coinductive predicate is allowed}, which the
+plugin does emit for other goal shapes), but instead was “no such section
+variable or assumption R”, where R was the candidate named in the coinduction
+tactic. 
 
 \begin{lstlisting}
 Goal forall (t1 : itree E R1) (t2 : itree E R2),
@@ -189,8 +191,8 @@ reification logic, forcing us to handle failures entirely on the user-facing
 \subsubsection{Consequences}
 \label{sec:consequences}
 
-The result of the bugs, missing functionality, and opaque OCaml errors was that
-our \itrees{} port was forced to construct extensive, ad-hoc workarounds.
+Due to the bugs, missing functionality, and opaque OCaml errors, our \itrees{}
+port was forced to construct extensive, ad-hoc workarounds. 
 
 For example, \itrees{} had to define its own \code{icoinduction} tactic to
 carefully manage the manual unfolding and refolding required to bypass the

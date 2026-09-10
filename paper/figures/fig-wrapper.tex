@@ -3,8 +3,8 @@
 %% it hides. Quoted from theories/Eq/UpToTaus.v and theories/Eq/Paco2.v.
 \begin{figure}[t]
 \begin{tcolorbox}[floatbox]
-\small
-\begin{lstlisting}
+\begin{lstlisting}[basicstyle=\ttfamily\halfscript,language=Rocq,%
+  literate=*{under_forall}{{under\_forall}}{12}]
 (* ITrees defines one wrapper per euttG rule, ten in all. *)
 Ltac einit := repeat red;
   under_forall ltac:(eapply euttG_le_eutt; eauto with paco itree).

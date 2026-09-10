@@ -4,10 +4,10 @@
 
 Observing that \rc{} was theoretically rich but challenging to use, we
 reimplemented its tactic layer to fix the bugs, export more expressive tactics,
-and give better error messages. We originally attempted to accomplish these
-goals using the original OCaml plugin, but we found the challenges above to be
-both fundamental to the design and frustrating to overcome. We also observed
-that accomplishing these goals of this could be accomplished via a
+and give more descriptive error messages. We originally attempted to accomplish
+these goals using the original OCaml plugin, but we found the challenges above
+to be both fundamental to the design and frustrating to overcome. We also
+observed that accomplishing these goals of this could be accomplished via a
 reimplementation in Gallina and \Ltac{} with \TACTICIMPLDROP{} less code than
 the previous OCaml-based implementation. For the remainder of this paper, we
 refer to the result as \newrc{}.
@@ -22,18 +22,21 @@ The original \rc{} used an OCaml-based reification plugin that:
     \item Coerced the reified type back into a readable goal. 
 \end{enumerate}
 
-OCaml was needed to preserve names under binders from Step 2 to Step 4. 
+OCaml was needed to preserve names under binders from Step 2 to Step 4. Without
+it, a naive approach would produce a goal after the \coinduction{} tactic that
+was correct in shape but contained procedurally-generated binder names, which
+looked confusing to a user. 
 
-Our key insight was that Rocq's native \code{pattern} tactic essentially
-bypassed the needs for Steps 2 and 4, which was the purpose of the OCaml plugin
-in the first place. We also observed that the inf-closedeness of a predicate
-could be decided using an automatic procedure, which we call \code{icauto}. In
-practice, \code{icauto} performs at least as well as the reification module,
-gives more informative error messages, and is available to the user for use in
-up-to proofs. 
+Our key insight was that an approach using Rocq's native \code{pattern} tactic
+essentially bypassed the needs for Steps 2 and 4, which was the purpose of the
+OCaml plugin in the first place. We also observed that the inf-closedeness of a
+predicate could be decided using an automatic procedure, which we call
+\code{icauto}. In practice, \code{icauto} performs at least as well as the
+reification module, gives more informative error messages, and is available to
+the user for use in up-to proofs. 
 
 \input{figures/fig-coinduction}
-\Cref{fig:coinduction} gives the two implementations side by side.
+\Cref{fig:coinduction} shows the two implementations side by side.
 
 \subsection{Library-level Results}
 
@@ -41,10 +44,11 @@ The library, results, and scripts for reproduction are all available in the
 supplementary material. See the \hyperref[sec:data-avail]{Data Availability Statement}.
 \subsubsection{Bug Fixes and Improved Error Messages}
 
-The refactor fixed the bugs and gave more informative error messages. 
+Firstly, the refactor fixed the old implementation's bugs and registered more
+informative error messages. 
 
-The goal the old plugin rejected with a mysterious error message is now simply
-proved:
+The goal the old plugin erroneously rejected with a mysterious error message is
+now simply accepted:
 \begin{lstlisting}
 Goal forall x y, gfp b x y -> gfp b x y.
   coinduction R CIH.
@@ -55,15 +59,15 @@ unification internals when invoking an erroneous second \coinduction{},
 \\\newrc{} reports
 \begin{lstlisting}
 Error: Tactic failure:
-  [coinduction] no greatest fixpoint in the conclusion
-  (level 1).
+  [coinduction] no greatest fixpoint in the conclusion.
 \end{lstlisting}
 
-which names the theoretical rather than practical reason for failure.
+which names the theoretical rather than mechanical reason for failure.
 
-The refactor fixed several other error messages. Comparative tests can be found
-in the supplementary material. 
+The refactor improved on several other error messages. Comparative tests can be
+found in the supplementary material. 
 
+\subsubsection{}
 \subsubsection{Implementation Shrinkage}
 
 Through this refactoring, the total size of the \rc{} tactic layer decreased by

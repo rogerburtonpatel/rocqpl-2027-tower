@@ -7,10 +7,22 @@ we briefly review the foundational concepts of lattice theory, coinduction, and
 existing verification frameworks.
 
 \subsection{Notation.} We will work in the context of complete lattices, written
-$\CL$. We write $b$ to refer to a function on elements of a given complete
-lattice that is monotone with respect to the preorder $\leq$. We write \mon{X}
-to mean a monotone function from type $X$ to type $X$. We write \gfp{} or $\nu$
-to refer to the greatest fix point of a given monotone function.
+$\CL$. Here $X$ is the carrier type, $\leq$ is the preorder of type $X \to X \to
+\P$ ($\P$ being the type of Propositions), and $\vee$ being the supremum
+operator of type $(X \to \P) \to X$. We write $\top$ to mean the top element of
+a complete lattice according to the preorder, an likewise $\bot$ with the bottom
+element. 
+
+We write \mon{A} to mean the type of a monotone function (according to the
+preorder) from type $A$ to type $A$. 
+
+We write $b$ to refer to an arbitrary monotone endofunction function on elements
+of a given complete lattice. The type of $b$ on lattice $\CL$ is \mon{X}, a.k.a.
+$X \to X$. 
+
+
+We write \gfp{} or $\nu$ to refer to the greatest fix point of a given
+monotone function.
 
 \subsection{Theoretical background}
 
@@ -23,13 +35,14 @@ complete lattice. Therefore functions with type $X \to Y \to \P$ form a complete
 lattice for any $X$ and $Y$, with $\leq$ determined pointwise: $f \leq g :=
 \forall~x~y,~f~x~y~\Rightarrow~g~x~y$.
 
-\textbf{Coinduction.} \textit{Coinduction} is used for writing an infinite proof
-about (potentially) infinite objects. In particular, coinduction is useful for
-proving properties about nonterminating programs. One common such property of
-two potentially-diverging programs is \textit{bisimilarity}: do two programs
-exhibit the same observable behaviors forever?
+\textbf{Coinduction.} \textit{Coinduction} is a foundational proof principle
+used for proving properties about (potentially) infinite or cyclic objects. In
+particular, coinduction is useful for proving properties about nonterminating
+programs. One common such property of two potentially-diverging programs is
+\textit{bisimilarity}: do two programs exhibit the same observable behaviors
+forever?
 
-To prove two objects \p{} and \q{} of type $\mathsf{X}$ and $\mathsf{Y}$ are
+To prove two objects \p{} and \q{} of type $X$ and $Y$ are
 \textit{bisimilar} by coinduction, we must demonstrate that they are related by
 the \textit{greatest fix point} (\gfp{} or $\nu$), of a monotone function $b$ of
 type \mon{X \to Y \to \P}.
@@ -49,13 +62,24 @@ simplest mental model for intuiting proof by coinduction: by demonstrating a
 relation that contains the desired \p{} and \q{} and is preserved by any
 observation of $b$, the technique proves that \p{} and \q{} are observationally
 equivalent forever. Written formally:
-$$ \frac{R \leq b R}{R \leq \nu b} $$
+\[
+\frac{R \leq b R}{R \leq \nu b} 
+\;\;\;
+\raisebox{0.15ex}{\small\scshape coinduction}
+\]
+
 
 \textbf{Up-To Techniques.} \textit{Up-to techniques} enable shorter and more
 modular proofs by coinduction. For a function $f$ with certain properties, it
-suffices to show that the candidate relation $R$ is a post-fixpoint of $b (f R)$
-rather than $b R$:
-$$ \frac{R \leq b(f R)}{R \leq \nu b} $$ Given the right $f$ (for example, the
+suffices to show that the candidate relation $R$ is a post-fixpoint of $b \circ
+f$ rather than $b$:
+\[
+\frac{R \leq (b \circ f) R}{R \leq \nu b}
+\;\;\;
+\raisebox{0.15ex}{\small\scshape sound-up-to-{\ensuremath{f}}}
+\]
+
+Given the right $f$ (for example, the
 reflexive, transitive, or up-to closure of $R$), this can massively simplify a
 proof. The onus is on the user to supply a proof that $f$ is a sound choice for
 an up-to function.
@@ -64,23 +88,29 @@ There are many techniques for such soundness proofs (often called ``up-to
 proofs''), though some are far more complex than others and require larger
 amounts of theoretical knowledge. As with proofs by coinduction, up-to proofs
 should be simplified as much as possible by the theoretical framework of study.
-See~\cite{pous-sangiorgi} for a comprehensive historical overview of up-to
-techniques.
+See~\citeauthor{pous-sangiorgi} for a comprehensive historical overview of up-to
+techniques~\cite{pous-sangiorgi}.
 
 
 \textbf{\cofix{}.} Though Knaster-Tarski provides a lattice-theoretic principle
 for proof by coinduction, Rocq's default method is instead a
 \textit{type-theoretic} one called \cofix{}. While \cofix{} suffices for simple
-proofs, it does not scale, is difficult to use, and has no tooling for proving
-the soundness of up-to techniques.
+proofs, the approach suffers from extreme drawbacks at scale. The tactic relies
+on a form of syntactic guardedness to ensure well-founded proofs, meaning lemmas
+written with \cofix{} do not compose. This makes large-scale incremental
+development with \cofix{} all but impossible. Beyond this, \cofix{} is also
+widely regarded as difficult to use, and it has no tooling for proving the
+soundness of up-to techniques.
 
 \textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings was
 Parameterized Coinduction (\paco{})~\cite{paco}. At a theoretical level, \paco{}
 formalizes an extended form of Knaster-Tarski coinduction and permits writing
-compositional, incremental proofs. The most commonly used tactics the library
-exports are \code{pcofix}{}, which begins a proof by coinduction, and the
-\code{pfold}, \code{pstep}, \code{pstep_reverse} and \code{punfold_reverse}
-tactics, which fold and unfold a greatest fix point. 
+compositional, incremental proofs. Unlike \code{cofix}, \paco{} relies on
+\textit{semantic} rather than \textit{syntactic} guardedness, allowing it to
+scale to the size of large developments like \itrees{}. The most commonly used
+tactics the library exports are \code{pcofix}{}, which begins a proof by
+coinduction, and the \code{pfold}, \code{pstep}, \code{pstep_reverse} and
+\code{punfold_reverse} tactics, which fold and unfold a greatest fix point. 
 
 For up-to techniques, the library relies on
 Generalized Parameterized Coinduction (\gpaco{})~\cite{gpaco}. The theoretical
@@ -89,32 +119,27 @@ machinery of \gpaco{} relies on closure operators
 it forms the backbone of advanced coinductive reasoning.
 
 However, \paco{} and \gpaco{} introduce significant friction in practice:
+
 \begin{itemize}
-    \item \textbf{Arity Bloat:} \paco{} requires distinct definitions and lemmas
-    for every arity of relation (e.g., \code{paco1} through \code{paco14}). This
-    ``arity hell'' clutters the namespace, complicates automation, and slows
-    compilation time.
-    \item \textbf{Theoretical Overhead:} Proving the soundness of an up-to
-    technique in \paco{} relies on a different theoretical framework than the
-    primary proof by coinduction, forcing the user to juggle two distinct
-    mathematical models.
-    \item \textbf{Tactic Surface:} Managing the accumulated context in \gpaco{}
-    requires a large, specific vocabulary of tactics.
+  \item \textbf{Large Tactic Surface:} \paco{} requires the use of 8 distinct
+  tactics to conduct standard coinductive proofs, while \gpaco{} requires an
+  additional 11. This complicates both manual proofs and automated tactic
+  development. 
+ \item \textbf{Up-to Non-uniformity:} While \textit{up-to techniques} are
+ critical for coinductive proofs~\cite{pous-sangiorgi}, proving them valid in
+ \paco{} requires verbose machinery entirely distinct from standard coinductive
+ proofs, requiring the user to juggle multiple mental frameworks. 
+ \item \textbf{Arity Blowup:} \paco{} requires distinct definitions and lemmas
+  for every arity of relation (e.g., \code{paco1} through \code{paco14}). This
+  redefinition clutters the namespace, complicates automation, and slows
+  compilation time.
 \end{itemize}
 
-\textbf{Interaction Trees (ITrees).} Interaction Trees~\cite{itrees} is a Rocq
-library providing a coinductive data structure for representing interactive and
-potentially non-terminating computations. Because ITrees are infinite
-structures, reasoning about program equivalence---such as comparing two programs
-while ignoring unobservable internal steps---requires extensive use of
-bisimulation and up-to techniques. Consequently, ITrees historically relied
-heavily on the \paco{} framework to manage these proofs, making it an ideal,
-large-scale candidate for our refactoring experiment.
-
-\textbf{Tower Induction.} Tower induction offers a unified alternative by
-interpreting coinduction through transfinite induction of $b$. Following
-Schäfer and Smolka, we construct a tower $C$ that is closed under $b$ and under
-infima (\b-closed and inf-closed). We define this tower inductively in Rocq:
+\textbf{Tower Induction.} Tower induction offers a unified alternative to
+\paco{} by interpreting coinduction through transfinite induction of $b$.
+Following Schäfer and Smolka, we construct a tower $C$ that is closed under $b$
+and under infima (\b-closed and inf-closed). We define this tower inductively in
+Rocq:
 \begin{lstlisting}
 Inductive C: X -> Prop :=
 | Cb:   forall x, C x -> C (b x)
@@ -125,10 +150,10 @@ proof structure for standard coinduction and the soundness of up-to techniques
 become completely identical: both reduce to universal properties of the tower,
 and therefore both are proved by standard induction. 
 
-Also crucially, the base case of the induction- that the predicate \code{P} in
-question is inf-closed- can be dispatched in the cases of most practical goal
-shapes for a coinductive proof. The original \rc{} library proves
-inf-closedness automatically using a reification module written in OCaml; our
+Also crucially, the base case of the induction---that the predicate \code{P} in
+question is inf-closed---can be automatically dispatched in the cases of most
+practical goal shapes for a coinductive proof. The original \rc{} library
+handles this automatic dispatch using a reification module written in OCaml; our
 newer approach uses a decision procedure based on \rocq's \code{auto}.
 
 To see proof by coinduction using the tower principle in practice, observe the
@@ -159,10 +184,10 @@ The most commonly used tactics the library exports are \code{coinduction}{},
 which begins a proof by coinduction, and \code{step}, which unfolds a greatest fix
 point. 
 
-With tower induction offering a unified, theoretically simpler framework, we
-designed an experiment to port the \itrees{} library from \paco{} to \rc{},
-evaluating the practical impacts on individual and total character count across
-proofs, definitions, and wrapper tactics.
+To assess the practical utility of tower induction as a unified, theoretically
+simpler framework, we undertook a case study porting the \itrees{} library from
+\paco{} to \rc{}. We evaluated the resulting impacts on individual and total
+character counts across proofs, definitions, and wrapper tactics.
 
 
 

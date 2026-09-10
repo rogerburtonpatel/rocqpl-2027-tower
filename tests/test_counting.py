@@ -191,6 +191,15 @@ REGIONS = {
                 "monauto": 4, "pmonauto": 1},
         counts={"code lines": 14, "defs": 0, "proofs": 1, "wrapper defs": 8,
                 "def chars": 24, "proof chars": 50, "wrapper chars": 264}),
+
+    # paco2 and bot2 stand in for the coinduction library. Eight definitions,
+    # no proofs and no wrappers. Which three of them are coinductive is
+    # checked separately below, because that closure runs over a whole corner
+    # rather than a file at a time.
+    "coinductive definitions": dict(
+        wanted=[], names=[], commands=8, tokens=NO_TOKENS,
+        counts={"code lines": 8, "defs": 8, "proofs": 0, "wrapper defs": 0,
+                "def chars": 357, "proof chars": 0, "wrapper chars": 0}),
 }
 
 
@@ -234,8 +243,8 @@ check("the whole file's token counts add up",
       {t: whole[f"token {t}"] for t in cd.TOKENS})
 check("the whole file's tactic names are the regions' in order",
       whole_names, [n for row in REGIONS.values() for n in row["names"]])
-check("the whole file has 92 commands",
-      len(list(cd.commands(cd.strip_comments(SOURCE)))), 92)
+check("the whole file has 100 commands",
+      len(list(cd.commands(cd.strip_comments(SOURCE)))), 100)
 
 # Proof text, definition text and wrapper text partition the file. Every
 # character that is not blank and not in a comment is in exactly one of them.
@@ -246,14 +255,14 @@ ALL_CHARS = sum(len(l.strip()) for l in CLEAN.split("\n") if l.strip())
 check("proof, definition and wrapper text are every character",
       whole["proof chars"] + whole["def chars"] + whole["wrapper chars"],
       ALL_CHARS)
-check("and that is 1919 characters", ALL_CHARS, 1919)
+check("and that is 2276 characters", ALL_CHARS, 2276)
 
 # size is the other way into the same characters. count_file does its own
 # line walk, but size is what measures the named declarations the paper
 # points at and the tactic implementations it compares, so it is checked
 # against the same file.
-check("size sees the same 92 lines and 1919 characters",
-      cd.size(CLEAN), (92, 1919))
+check("size sees the same 100 lines and 2276 characters",
+      cd.size(CLEAN), (100, 2276))
 
 
 # ================================================= what counts as a wrapper
@@ -370,6 +379,38 @@ check("the two braced blocks and the Qed after them are one command",
       len([c for c in COMMANDS if "{ exact I. }" in c]), 1)
 check("an unfinished proof is closed by Admitted",
       cd.opens_proof(only("closed_by_admitted")), True)
+
+
+# ==================================== which definitions are coinductive
+# This closure runs over a whole checkpoint rather than a file at a time,
+# because a definition's dependencies cross files, so it is exercised through
+# read_defs and coinductive rather than through count_file.
+import shutil
+work = tempfile.mkdtemp()
+try:
+    os.makedirs(os.path.join(work, "theories"))
+    shutil.copy(FIXTURE, os.path.join(work, "theories", "fixture.v"))
+    found = cd.read_defs(work, ["theories"])
+    picked = cd.coinductive(found, cd.COIND_SEED["PACO"])
+    check("only the definitions built on paco are coinductive",
+          sorted(found[i]["name"] for i in picked),
+          ["wraps_a_wrapper", "wraps_bot", "wraps_paco", "wraps_two_removes"])
+    # Everything the closure must NOT reach, spelled out. paco2 and bot2 are
+    # named after the library and are not coinductive for that reason;
+    # wraps_nothing mentions neither; binds_it says wraps_paco as its own
+    # binder, and a bound name is not a reference.
+    names = {found[i]["name"] for i in picked}
+    for absent in ("paco2", "bot2", "wraps_nothing", "binds_it"):
+        check(f"{absent} is not coinductive", absent in names, False)
+    # The other nine regions define plenty and none of it is coinductive, so
+    # the closure does not leak across a file it has no business in.
+    check("the rest of the fixture is untouched by the closure",
+          len(picked), 4)
+    # NOT covered here: a name resolves in its own file before it resolves
+    # anywhere else. One fixture file cannot show that, and on the real
+    # checkpoints the rule is worth one definition in each direction.
+finally:
+    shutil.rmtree(work, ignore_errors=True)
 
 
 # ==================================================================== done

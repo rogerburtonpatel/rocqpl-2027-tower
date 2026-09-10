@@ -12,6 +12,19 @@ examine this pursuit of simple, teachable, uniform tooling in the context of
 observational properties of potentially infinite objects or non-terminating
 computations---within the Rocq Proof Assistant.
 
+% MAJOR TODO: Put this back in at the end. keeping to preserve steve's line-count based comments.
+% Coinduction underpins the verification of large-scale systems with complex
+% infrastructure~\cite{compcert,leroy-grall}. Central to many such developments is
+% the \textit{Interaction Trees} (ITrees) framework~\cite{itrees}, which abstracts
+% low-level coinductive reasoning behind a high-level, compositional interface.
+% Beyond its foundational role in systems like Vellvm~\cite{vellvm}, ITrees has
+% established itself as a versatile standard across the coinduction literature: it
+% supplies the semantics for a verified C networked server~\cite{itrees-server},
+% powers cryptographic security preservation proofs in the Jasmin
+% compiler~\cite{jasmin-mlkem}, and bridges software verification to hardware
+% formalisms via a model of the RISC-V instruction set~\cite{itrees-riscv}.
+
+
 Coinduction underpins the verification of large-scale systems with complex
 infrastructure, including CompCert~\cite{compcert,leroy-grall} and
 Vellvm~\cite{vellvm}. In particular, Vellvm is built upon the
@@ -22,27 +35,21 @@ heavily relied upon because the framework ITrees builds upon,
 use directly.
 
 While \paco{} enables sophisticated coinductive reasoning at scale (which Rocq's
-native \cofix{} tactic cannot), it introduces significant friction into the
-proof process. Specifically, \paco{} suffers from three notable sources of
-friction:
+native \code{cofix} tactic cannot), three structural factors introduce friction
+into the proof process. First, \paco{} relies on a large interface of 19
+distinct tactics to navigate standard proofs\footnote{The curious reader may
+find these 19 tactics in the Appendix (\ref{sec:appendix}).}. Second, it
+maintains separate, orthogonal frameworks for coinductive proofs and for
+establishing the soundness of up-to techniques. Finally, \paco{}'s definitions
+are bound to arity, requiring up to 15 distinct variants (e.g.,
+\code{paco1} through \code{paco14}) that complicate the development of portable
+automation.
 
-\begin{enumerate}
-  \item \textbf{Tactic Bloat:} \paco{} requires a vast array of specialized
-  tactics, complicating both manual proofs and automated tactic development.
-  \item \textbf{Up-to Non-uniformity:} While \textit{up-to techniques} are
-  critical for coinductive proofs~\cite{pous-sangiorgi}, proving them valid in
-  \paco{} requires repetitive, verbose machinery entirely distinct from standard
-  coinductive proofs, forcing the user to juggle multiple mental frameworks.
-  \item \textbf{Arity Bloat:} Every \paco{} operator must be redefined for each
-  arity (e.g., \code{paco1} through \code{paco16}), making portable automation
-  brittle.
-\end{enumerate}
-
-The \rc{} library~\cite{rocq-coinduction} promises a theoretical remedy to these problems. Based on the
-\textit{tower induction} principle~\cite{schafer-smolka}, it offers a
-single, uniform proof structure for both standard coinduction and the soundness
-of up-to techniques that relies on very few exported tactics and definitions
-that function at any arity.
+The \rc{} library~\cite{rocq-coinduction} promises a theoretical remedy to these
+problems. Based on the \textit{tower induction} principle~\cite{schafer-smolka},
+it offers a single, uniform proof structure for both standard coinduction and
+the soundness of up-to techniques that relies on very few exported tactics and
+definitions that function at any arity.
 
 Why focus on low-level coinductive tooling when frameworks like ITrees are
 designed to abstract it away? We see two compelling reasons: first, tower
@@ -57,17 +64,18 @@ porting \itrees{} from \paco{} to \rc{}.
 
 \subsection{Contributions}
 
-Our initial port revealed that while \rc{} was theoretically elegant, its
-implementation suffered from usability bugs, missing library tactics, and
-complex OCaml infrastructure that made debugging difficult. To realize the
-theory's potential, we rewrote the tactic layer from scratch. Our specific
-contributions are:
+Our initial port of \itrees{} from \paco{} to \rc{} revealed that while \rc{}
+was theoretically elegant, its implementation suffered from usability bugs,
+missing library tactics, and complex infrastructure that made debugging
+difficult. To realize the theory's potential, we rewrote \rc{}'s tactic layer
+from scratch. Our specific contributions are:
 
 \begin{enumerate}
-  \item \textbf{A Native Re-engineering of \rc{}:} We replaced the OCaml plugin
-  with Gallina and \Ltac{}, making the library \rocq{}-native. This implementation
-  is \TACTICIMPLDROP{} smaller than the original code, resolves existing bugs,
-  quadruples the test suite, and exports missing, highly expressive tactics.
+  \item \textbf{An Efficient Re-engineering of \rc{}:} We rewrote \rc{}'s tactic
+  layer to an implementation that is \TACTICIMPLDROP{} smaller than the original
+  code, resolves existing bugs, quadruples the test suite, and exports highly
+  expressive tactics. The new library also exports several tactics that we
+  identified as missing during our port of \itrees{}. 
   \item \textbf{An Empirical Evaluation of Coinductive Tooling:} We evaluate the
   differences between the \paco{}-based, \rc{}-based, and \newrc{}-based
   ITrees developments.

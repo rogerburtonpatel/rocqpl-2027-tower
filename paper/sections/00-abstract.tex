@@ -1,31 +1,57 @@
 % !TEX root = ../main.tex
-Parameterized coinduction, or \paco{}, improves on \rocq{}'s awkward
-\code{cofix} tactic for low-level coinductive reasoning. But \paco{} still
-relies on many interlocking definitions and a wide array of library tactics
-that can make proofs complex. The \rc{} library, which mechanizes the tower
-induction principle of Schäfer and Smolka, promises shorter and more uniform
-proofs: tower induction is the single proof method for both coinduction and
-soundness for up-to techniques, and it requires fewer tactics than \paco{} to
-employ.
+Parameterized coinduction, or \paco{}, improves on Rocq's awkward \cofix{}
+tactic for low-level coinductive reasoning. But \paco{} still relies on many
+interlocking definitions and a wide array of library tactics that can make
+proofs complex. The \rc{} library, which mechanizes the tower induction
+principle of Schäfer and Smolka, promises a theoretical simplification over
+\paco{} via a unified mechanism for coinduction and up-to proofs that requires
+fewer tactics to interface with. 
 
-We assessed that promise at scale by porting the \mbox{coinductive}
-infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
-library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
-\PROOFTEXTPORTMAG{}, but tactic text more than doubled. \rc{} required
-significant client-side plumbing around its exposed tactics and contained
-several usability bugs that required verbose workarounds. Development also
-stalled because \rc{}'s tactics were written in a mix of complex OCaml and
-\rocq{} code that relied on intricate invariants, which made them difficult to
-debug.
+We assessed that promise at scale by porting the coinductive infrastructure of
+Interaction Trees (ITrees), a large coinduction-heavy library, from \paco{} to
+\rc{}. We found a mixed result: proof text decreased by \PROOFTEXTPORTMAG{}, but
+tactic text more than doubled. \rc{} required significant client-side plumbing
+around its exposed tactics, contained several usability bugs that required
+verbose workarounds, and relied on intricate invariants that were difficult to
+debug. 
 
 Observing that \rc{} was theoretically rich but challenging to use, we rewrote
-its tactic layer from scratch. The new implementation is \TACTICIMPLDROP{}
-smaller than the code it supersedes while fixing the previous library's bugs,
-exporting more expressive tactics, and simplifying the underlying infrastructure
-significantly. 
+its tactic layer from scratch, creating a new implementation that fixes the old
+library's issue while retaining the proof reduction in \itrees{} and taking
+tactic text from \TACTICTEXTPORTMAG{} above the \paco{} baseline to
+\TACTICTEXTOVERALLMAG{} below it. These results suggest that \rc{} is not only a
+theoretical simplification but a practical improvement over \paco{} for large
+coinductive developments.
 
-Rerunning the \itrees{} port against the reimplemented library keeps the proof
-reduction and takes tactic text from \TACTICTEXTPORTMAG{} above the \paco{}
-baseline to \TACTICTEXTOVERALLMAG{} below it. These results suggest that
-\newrc{} is not only a theoretical simplification but a practical improvement
-over \paco{} for large coinductive developments.
+% Parameterized coinduction, or \paco{}, improves on \rocq{}'s awkward
+% \code{cofix} tactic for low-level coinductive reasoning. But \paco{} still
+% relies on many interlocking definitions and a wide array of library tactics
+% that can make proofs complex. The \rc{} library, which mechanizes the tower
+% induction principle of Schäfer and Smolka, promises shorter and more uniform
+% proofs: tower induction is the single proof method for both coinduction and
+% soundness for up-to techniques, and it requires fewer tactics than \paco{} to
+% employ.
+
+% We assessed that promise at scale by porting the \mbox{coinductive}
+% infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
+% library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
+% \PROOFTEXTPORTMAG{}, but tactic text more than doubled. \rc{} required
+% significant client-side plumbing around its exposed tactics and contained
+% several usability bugs that required verbose workarounds. Development also
+% stalled because \rc{}'s tactics were written in a mix of complex OCaml and
+% \rocq{} code that relied on intricate invariants, which made them difficult to
+% debug.
+
+% Observing that \rc{} was theoretically rich but challenging to use, we rewrote
+% its tactic layer from scratch. The new implementation is \TACTICIMPLDROP{}
+% smaller than the code it supersedes while fixing the previous library's bugs,
+% exporting more expressive tactics, and simplifying the underlying infrastructure
+% significantly. 
+
+% Rerunning the \itrees{} port against the reimplemented library keeps the proof
+% reduction and takes tactic text from \TACTICTEXTPORTMAG{} above the \paco{}
+% baseline to \TACTICTEXTOVERALLMAG{} below it. These results suggest that
+% \newrc{} is not only a theoretical simplification but a practical improvement
+% over \paco{} for large coinductive developments.
+
+

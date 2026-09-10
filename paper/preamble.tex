@@ -90,8 +90,17 @@
 \tcbset{floatbox/.style={enhanced, arc=2pt, colback=floatback,
     colframe=floatrule, boxrule=0.4pt,
     left=6pt, right=6pt, top=6pt, bottom=6pt, boxsep=0pt}}
+%% Same look, minimal padding: for a small in-text table that should not eat a
+%% third of the column.
+\tcbset{tightbox/.style={floatbox,
+    left=4pt, right=4pt, top=2pt, bottom=2pt,
+    before skip=4pt, after skip=4pt}}
 
 %% ------------------------------------------------------------------ macros
+%% A size between \tiny (6pt/7) and \scriptsize (7pt/8) in acmart at 10pt,
+%% for listings that must fit a column but stay readable.
+\newcommand{\halfscript}{\fontsize{6.5}{7.5}\selectfont}
+
 %% \code must survive inside macro arguments (notes, captions, headings), so
 %% it cannot be \lstinline, which is verbatim.
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}

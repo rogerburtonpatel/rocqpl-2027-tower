@@ -28,30 +28,30 @@
    ends the command, which [rocqwc] actually fails to property report. See the
    MWE in [paper-data/rocqwc-mwe] for examples. *)
 
-Require Import Stdlib.Init.Nat.                       (* 31 *)
-Open Scope nat_scope.                                 (* 21 *)
-Set Printing Width 80.                                (* 22 *)
+Require Import Stdlib.Init.Nat.                               (* 31 *)
+Open Scope nat_scope.                                         (* 21 *)
+Set Printing Width 80.                                        (* 22 *)
 
-Inductive colour := red | green.                      (* 32 *)
-Record point := { px : nat ; py : nat }.              (* 40 *)
-Notation "p ~+~ q" := (px p + py q) (at level 60).    (* 50 *)
-Definition origin : point := {| px := 0 ; py := 0 |}. (* 53 *)
-Class Small (n : nat) := small_eq : n = n.            (* 42 *)
-Definition small_one : Small 1 := eq_refl.            (* 42 *)
-Existing Instance small_one.                          (* 28 *)
+Inductive colour := red | green.                              (* 32 *)
+Record point := { px : nat ; py : nat }.                      (* 40 *)
+Notation "p ~+~ q" := (px p + py q) (at level 60).            (* 50 *)
+Definition origin : point := {| px := 0 ; py := 0 |}.         (* 53 *)
+Class Small (n : nat) := small_eq : n = n.                    (* 42 *)
+Definition small_one : Small 1 := eq_refl.                    (* 42 *)
+Existing Instance small_one.                                  (* 28 *)
 
 
 (* ==== section plumbing ==== *)
 
-Axiom stated : 0 = 0.                                 (* 21 *)
-Parameter opaque_nat : nat.                           (* 27 *)
+Axiom stated : 0 = 0.                                         (* 21 *)
+Parameter opaque_nat : nat.                                   (* 27 *)
 
-Section Plumbing.                                     (* 17 *)
-Context (n : nat).                                    (* 18 *)
-Variable m : nat.                                     (* 17 *)
-Hypothesis n_is_n : n = n.                            (* 26 *)
-Definition inside := n + m.                           (* 27 *)
-End Plumbing.                                         (* 13 *)
+Section Plumbing.                                             (* 17 *)
+Context (n : nat).                                            (* 18 *)
+Variable m : nat.                                             (* 17 *)
+Hypothesis n_is_n : n = n.                                    (* 26 *)
+Definition inside := n + m.                                   (* 27 *)
+End Plumbing.                                                 (* 13 *)
 
 (* ==== proofs ==== *)
 
@@ -61,58 +61,58 @@ End Plumbing.                                         (* 13 *)
    Since its only := is a default argument inside brackets and a reader of the
    top level alone would call it a definition. *)
 
-Theorem thm_zero : 0 = 0.                             (* 25 *)
-Proof.                                                (*  6 *)
-  reflexivity.                                        (* 12 *)
-Qed.                                                  (*  4 *)
+Theorem thm_zero : 0 = 0.                                     (* 25 *)
+Proof.                                                        (*  6 *)
+  reflexivity.                                                (* 12 *)
+Qed.                                                          (*  4 *)
 
-Example ex_one : 1 = 1.                               (* 23 *)
-Proof.                                                (*  6 *)
-  reflexivity.                                        (* 12 *)
-Qed.                                                  (*  4 *)
+Example ex_one : 1 = 1.                                       (* 23 *)
+Proof.                                                        (*  6 *)
+  reflexivity.                                                (* 12 *)
+Qed.                                                          (*  4 *)
 
-Goal 2 = 2.                                           (* 11 *)
-Proof.                                                (*  6 *)
-  reflexivity.                                        (* 12 *)
-Qed.                                                  (*  4 *)
+Goal 2 = 2.                                                   (* 11 *)
+Proof.                                                        (*  6 *)
+  reflexivity.                                                (* 12 *)
+Qed.                                                          (*  4 *)
 
-Definition by_tactic : nat.                           (* 27 *)
-Proof.                                                (*  6 *)
-  exact 3.                                            (*  8 *)
-Defined.                                              (*  8 *)
+Definition by_tactic : nat.                                   (* 27 *)
+Proof.                                                        (*  6 *)
+  exact 3.                                                    (*  8 *)
+Defined.                                                      (*  8 *)
 
-Definition with_default (n := 4) : nat.               (* 39 *)
-Proof.                                                (*  6 *)
-  exact n.                                            (*  8 *)
-Defined.                                              (*  8 *)
+Definition with_default (n := 4) : nat.                       (* 39 *)
+Proof.                                                        (*  6 *)
+  exact n.                                                    (*  8 *)
+Defined.                                                      (*  8 *)
 
-Instance small_two : Small 2.                         (* 29 *)
-Proof.                                                (*  6 *)
-  reflexivity.                                        (* 12 *)
-Defined.                                              (*  8 *)
+Instance small_two : Small 2.                                 (* 29 *)
+Proof.                                                        (*  6 *)
+  reflexivity.                                                (* 12 *)
+Defined.                                                      (*  8 *)
 
 
 (* ==== closers ==== *)
 
 (* Where a proof stops. Each of the four closers ends the proof text at itself. *)
 
-Lemma closed_by_qed : True.                           (* 27 *)
-Proof.                                                (*  6 *)
-  exact I.                                            (*  8 *)
-Qed.                                                  (*  4 *)
+Lemma closed_by_qed : True.                                   (* 27 *)
+Proof.                                                        (*  6 *)
+  exact I.                                                    (*  8 *)
+Qed.                                                          (*  4 *)
 
-Lemma closed_by_defined : True.                       (* 31 *)
-Proof.                                                (*  6 *)
-  exact I.                                            (*  8 *)
-Defined.                                              (*  8 *)
+Lemma closed_by_defined : True.                               (* 31 *)
+Proof.                                                        (*  6 *)
+  exact I.                                                    (*  8 *)
+Defined.                                                      (*  8 *)
 
-Lemma closed_by_abort : True.                         (* 29 *)
-Proof.                                                (*  6 *)
-Abort.                                                (*  6 *)
+Lemma closed_by_abort : True.                                 (* 29 *)
+Proof.                                                        (*  6 *)
+Abort.                                                        (*  6 *)
 
-Lemma closed_by_admitted : True.                      (* 32 *)
-Proof.                                                (*  6 *)
-Admitted.                                             (*  9 *)
+Lemma closed_by_admitted : True.                              (* 32 *)
+Proof.                                                        (*  6 *)
+Admitted.                                                     (*  9 *)
 
 
 (* ==== focus braces ==== *)
@@ -122,12 +122,12 @@ Admitted.                                             (*  9 *)
    command reader from being tuned to the top level alone. The agent caught this
    one. *)
 
-Lemma braced : True /\ True.                          (* 28 *)
-Proof.                                                (*  6 *)
-  split.                                              (*  6 *)
-  { exact I. }                                        (* 12 *)
-  { exact I. }                                        (* 12 *)
-Qed.                                                  (*  4 *)
+Lemma braced : True /\ True.                                  (* 28 *)
+Proof.                                                        (*  6 *)
+  split.                                                      (*  6 *)
+  { exact I. }                                                (* 12 *)
+  { exact I. }                                                (* 12 *)
+Qed.                                                          (*  4 *)
 
 (* ==== one line ==== *)
 
@@ -136,8 +136,8 @@ Qed.                                                  (*  4 *)
    text and 21 to proof text rather than counted in both, and the second
    counts once as a line while counting twice as a definition. *)
 
-Lemma both_halves : True. Proof. exact I. Qed.        (* 46 *)
-Definition first := 0. Definition second := 1.        (* 46 *)
+Lemma both_halves : True. Proof. exact I. Qed.                (* 46 *)
+Definition first := 0. Definition second := 1.                (* 46 *)
 
 
 (* ==== qualified names ==== *)
@@ -149,13 +149,13 @@ Definition first := 0. Definition second := 1.        (* 46 *)
    period is the mistake that makes a line counter overcount this development by
    roughly 1500 lines. *)
 
-Definition n_add := Nat.add.                          (* 28 *)
-Definition sum3 := Nat.add 1 (Nat.add 2 3).           (* 43 *)
+Definition n_add := Nat.add.                                  (* 28 *)
+Definition sum3 := Nat.add 1 (Nat.add 2 3).                   (* 43 *)
 
-Ltac say_dot := idtac "one. two.".                    (* 34 *)
-Ltac deep :=                                          (* 12 *)
-  unfold Nat.add;                                     (* 15 *)
-  unfold Nat.mul.                                     (* 15 *)
+Ltac say_dot := idtac "one. two.".                            (* 34 *)
+Ltac deep :=                                                  (* 12 *)
+  unfold Nat.add;                                             (* 15 *)
+  unfold Nat.mul.                                             (* 15 *)
 
 
 (* ==== comments ==== *)
@@ -171,8 +171,8 @@ Ltac deep :=                                          (* 12 *)
 (* This comment says change, monauto and tower induction, and not one of
    the three may be counted. *)
 
-Definition uncommented := 0.                          (* 28 *)
-Ltac quoted := fail "(* not a comment *)".            (* 42 *)
+Definition uncommented := 0.                                  (* 28 *)
+Ltac quoted := fail "(* not a comment *)".                    (* 42 *)
 
 
 (* ==== wrappers ==== *)
@@ -184,12 +184,12 @@ Ltac quoted := fail "(* not a comment *)".            (* 42 *)
    name stops at its := and does not reach into its body. The agent helped
    generate this test. *)
 
-Ltac plain := auto.                                   (* 19 *)
-Local Ltac locally := auto.                           (* 27 *)
-#[local] Ltac attributed := auto.                     (* 33 *)
-Tactic Notation "step" "in" ident(h) := revert h.     (* 49 *)
-Tactic Notation "shout" := idtac "boom".              (* 40 *)
-Ltac calls_plain := plain; plain.                     (* 33 *)
+Ltac plain := auto.                                           (* 19 *)
+Local Ltac locally := auto.                                   (* 27 *)
+#[local] Ltac attributed := auto.                             (* 33 *)
+Tactic Notation "step" "in" ident(h) := revert h.             (* 49 *)
+Tactic Notation "shout" := idtac "boom".                      (* 40 *)
+Ltac calls_plain := plain; plain.                             (* 33 *)
 
 
 (* ==== tokens ==== *)
@@ -201,18 +201,42 @@ Ltac calls_plain := plain; plain.                     (* 33 *)
    use of [change]. [tower induction] is written both ways and both are counted.
    *)
 
-Ltac monauto := auto.                                 (* 21 *)
-Ltac icauto := auto.                                  (* 20 *)
-Ltac pmonauto_itree := auto.                          (* 28 *)
-Ltac tower_induction := idtac.                        (* 30 *)
-Tactic Notation "tower" "induction" := idtac.         (* 45 *)
-Ltac uses_change := change (0 = 0).                   (* 35 *)
-Ltac says_changed := idtac "changed exchange".        (* 46 *)
-Ltac calls_monauto := monauto; monauto.               (* 39 *)
+Ltac monauto := auto.                                         (* 21 *)
+Ltac icauto := auto.                                          (* 20 *)
+Ltac pmonauto_itree := auto.                                  (* 28 *)
+Ltac tower_induction := idtac.                                (* 30 *)
+Tactic Notation "tower" "induction" := idtac.                 (* 45 *)
+Ltac uses_change := change (0 = 0).                           (* 35 *)
+Ltac says_changed := idtac "changed exchange".                (* 46 *)
+Ltac calls_monauto := monauto; monauto.                       (* 39 *)
 
-Lemma token_site : True.                              (* 24 *)
-Proof.                                                (*  6 *)
-  tower induction.                                    (* 16 *)
-  tower_induction.                                    (* 16 *)
-  monauto.                                            (*  8 *)
-Qed.                                                  (*  4 *)
+Lemma token_site : True.                                      (* 24 *)
+Proof.                                                        (*  6 *)
+  tower induction.                                            (* 16 *)
+  tower_induction.                                            (* 16 *)
+  monauto.                                                    (*  8 *)
+Qed.                                                          (*  4 *)
+
+(* ==== coinductive definitions ==== *)
+
+(* Which definitions are about coinduction. A definition is, if it is built on
+   the coinduction library's fixed point operator either directly or through
+   another definition that is, so the four wraps_ definitions below are and
+   the last two are not. paco2 and bot2 stand in for the library here, and
+   neither is coinductive itself, because a definition is judged by what it
+   mentions and not by what it is called.
+
+   binds_it is the case that matters. It says wraps_paco, but as its own
+   binder, and reading a bound name as a reference to the definition of the
+   same name elsewhere is what once dragged the whole category library into
+   the count. *)
+
+Definition paco2 (f r : nat -> Prop) := r.                    (* 42 *)
+Definition bot2 (n : nat) := False.                           (* 35 *)
+
+Definition wraps_paco := paco2 (fun _ => True) bot2.          (* 52 *)
+Definition wraps_bot := bot2.                                 (* 29 *)
+Definition wraps_a_wrapper := wraps_paco.                     (* 41 *)
+Definition wraps_two_removes := wraps_a_wrapper.              (* 48 *)
+Definition wraps_nothing := fun (n : nat) => True.            (* 50 *)
+Definition binds_it := fun (wraps_paco : nat) => wraps_paco.  (* 60 *)

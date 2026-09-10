@@ -194,7 +194,12 @@ SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
 # a proof, so the three counts do not add up to the number of commands: a
 # Require or a Hint is a command and is neither.
 MEASURES = ["proof chars", "proofs", "def chars", "defs",
-            "wrapper chars", "wrapper defs"]
+            "wrapper chars", "wrapper defs", "coind defs", "lib tactics"]
+
+# "coind defs" is the one measure that cannot be counted a file at a time,
+# because a definition's dependencies cross files. measure_corner computes it
+# over the whole corner and then splits the answer by tree.
+PER_FILE = [m for m in MEASURES if m not in ("coind defs", "lib tactics")]
 
 # Names the prose counts one by one, as in "monauto discharges 17 of them" or
 # "we removed 24 change lines". Counted per corner over the same files as the
@@ -462,6 +467,168 @@ def count_file(path, wanted):
     return out, names
 
 
+# ===========================================================================
+# COINDUCTIVE DEFINITIONS
+#
+# A definition is coinductive if it is built on the coinduction library's
+# fixed point operator, either directly or through another definition that is.
+# `eqit` is coinductive because its body says `paco2`; `eutt` is coinductive
+# because its body says `eqit`; and so on to a fixed point. The measure is the
+# size of that closure, so it answers "how much of this development is about
+# coinduction" without anyone deciding case by case.
+#
+# The seeds are the library's own names, one table per library, the same split
+# as PACO_TACTICS and ITREES_TACTICS. `body` is absent from the rc table for
+# the reason it is absent from the tactic tables: it is a record field of
+# rocq-coinduction and also an ordinary variable name.
+#
+# Two things this has to get right, both of which produced a wrong answer
+# first:
+#
+#   Dependencies are FREE identifiers. `Definition iter ... := cofix iter_ i
+#   := ...` mentions `iter_`, but that is its own cofix binder, and resolving
+#   it to an unrelated `iter_` in a Dijkstra file dragged the whole category
+#   library into the closure. bound_in strips binders before resolving.
+#
+#   A name resolves in its own file first. Local helper names repeat across
+#   files, and a global lookup crosses developments that never import one
+#   another.
+#
+# Generating functors are deliberately NOT counted. `eqitF` is what paco is
+# applied to, so paco wraps it rather than it wrapping paco, and the rule as
+# stated does not reach it. Counting them as well adds 32 to the paco corner.
+# ===========================================================================
+
+COIND_SEED = {
+    "PACO": re.compile(r'^(paco\d+|upaco\d+|gpaco\d+|gupaco\d+|cpn\d+|gcpn\d+'
+                       r'|rclo\d+|bot\d+|monotone\d+|wcompatible\d+'
+                       r'|compatible\d+|wrespectful\d+|respectful\d+)$'),
+    "ITREES": re.compile(r'^(gfp|Chain|elem|mon|to_mon\w*|to_rmon\w*'
+                         r'|inf_closed\w*|chain_\w*|\w+_chain)$'),
+}
+
+DECL_HEAD = re.compile(r'(Definition|Let|Fixpoint|CoFixpoint|Instance|Inductive'
+                       r'|CoInductive|Variant|Record|Structure|Class|Canonical'
+                       r'|Axiom|Conjecture)\s+([A-Za-z_][A-Za-z0-9_\']*)')
+DECL_NOTA = re.compile(r'Notation\s+([A-Za-z_][A-Za-z0-9_\']*)\s*:=')
+DECL_EXIS = re.compile(r'Existing\s+Instance\s+([A-Za-z_][A-Za-z0-9_\']*)')
+IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
+BIND_KW = re.compile(r'\b(?:cofix|fix|fun|forall|let|with|as|in)\s+'
+                     r'([A-Za-z_][A-Za-z0-9_\']*)')
+BIND_GRP = re.compile(r'[({]\s*([A-Za-z_][A-Za-z0-9_\'\s]*?)\s*:[^=]')
+
+
+# The name a definitional command introduces, or None.
+def declared(cmd):
+    s = head(cmd)
+    for rx in (DECL_EXIS, DECL_NOTA):
+        m = rx.match(s)
+        if m:
+            return m.group(1)
+    m = DECL_HEAD.match(s)
+    return m.group(2) if m else None
+
+
+# Names the command binds itself, which are therefore not dependencies.
+def bound_in(s):
+    out = set(BIND_KW.findall(s))
+    for g in BIND_GRP.findall(s):
+        out |= set(IDENT.findall(g))
+    return out
+
+
+# Every definition in a corner, with the names it mentions freely.
+def read_defs(base, trees):
+    defs = []
+    for tree in trees:
+        for d, _, fs in os.walk(os.path.join(base, tree)):
+            for f in sorted(fs):
+                if not f.endswith(".v"):
+                    continue
+                path = os.path.join(d, f)
+                rel = os.path.relpath(path, base)
+                clean = strip_comments(open(path, encoding="utf-8",
+                                            errors="replace").read())
+                for a, b in commands(clean):
+                    cmd = clean[a:b]
+                    if tactic_name(cmd) or opens_proof(cmd) or not defines(cmd):
+                        continue
+                    s = head(cmd)
+                    seen = set(IDENT.findall(s))
+                    name = declared(cmd)
+                    defs.append({"tree": tree, "file": rel, "at": a,
+                                 "name": name if name and len(name) > 1 else None,
+                                 "seen": seen, "free": seen - bound_in(s)})
+    return defs
+
+
+# Indices of the definitions that are coinductive, as the closure above.
+def coinductive(defs, seed):
+    glob, local = {}, {}
+    for i, d in enumerate(defs):
+        if d["name"]:
+            glob.setdefault(d["name"], []).append(i)
+            local.setdefault((d["file"], d["name"]), []).append(i)
+    dep = {}
+    for i, d in enumerate(defs):
+        out = set()
+        for n in d["free"] - {d["name"]}:
+            here = [j for j in local.get((d["file"], n), []) if defs[j]["at"] < d["at"]]
+            out |= set(here) if here else set(glob.get(n, []))
+        dep[i] = out - {i}
+    # A definition is seeded by what it MENTIONS, not by what it is called, so
+    # a development that defines its own `monotone2` is not coinductive for
+    # that reason alone.
+    coind = {i for i, d in enumerate(defs)
+             if any(seed.match(t) for t in d["seen"] - {d["name"]})}
+    while True:
+        add = [i for i in range(len(defs)) if i not in coind and (dep[i] & coind)]
+        if not add:
+            break
+        coind |= set(add)
+    return coind
+
+
+# Every tactic name a coinduction library defines, read from the library
+# itself rather than listed here, so the count cannot go stale when either
+# library changes. paco is the installed opam package; the rewritten library
+# is this repository's own theories/.
+def library_tactics(path):
+    out = set()
+    for d, _, fs in os.walk(path):
+        for f in sorted(fs):
+            if not f.endswith(".v"):
+                continue
+            clean = strip_comments(open(os.path.join(d, f), encoding="utf-8",
+                                        errors="replace").read())
+            for a, b in commands(clean):
+                n = tactic_name(clean[a:b])
+                if n:
+                    # A Tactic Notation is typed by its first word.
+                    out.add(n.split()[0])
+    return out
+
+
+LIBTACTICS = {}
+
+
+def library_tactics_for(slot):
+    """Cached. The paco checkpoint is measured against paco, the ports
+    against the rewritten library."""
+    key = "PACO" if slot == "PACO" else "ITREES"
+    if key not in LIBTACTICS:
+        LIBTACTICS[key] = library_tactics(
+            PACOLIB if key == "PACO" else os.path.join(COIND, "theories"))
+    return LIBTACTICS[key]
+
+
+# How many of them appear in this text.
+def lib_tactics_used(clean, names):
+    return {n for n in names
+            if re.search(r"(?<![A-Za-z0-9_'])" + re.escape(n) +
+                         r"(?![A-Za-z0-9_'])", clean)}
+
+
 # Copies one revision of a repository into work, without touching the source.
 def materialise(work, tag, repo, rev, subdirs):
     dest = os.path.join(work, tag)
@@ -488,8 +655,31 @@ def measure_corner(slot, work):
                     for k, v in got.items():
                         per[tree][k] += v
                     names += ns
+    # Distinct library tactics this checkpoint calls. Counted per tree and
+    # then unioned, because "how many different ones" is not a sum.
+    libnames = library_tactics_for(slot)
+    seen_lib = {}
+    for tree in ("theories", "extra"):
+        got = set()
+        for d, _, fs in os.walk(os.path.join(base, tree)):
+            for f in sorted(fs):
+                if f.endswith(".v"):
+                    got |= lib_tactics_used(strip_comments(
+                        open(os.path.join(d, f), encoding="utf-8",
+                             errors="replace").read()), libnames)
+        seen_lib[tree] = got
+
+    # One closure for the whole corner, because a definition's dependencies
+    # cross files, then counted back into the tree each definition sits in.
+    alldefs = read_defs(base, ["theories", "extra"])
+    seed = COIND_SEED["PACO" if slot == "PACO" else "ITREES"]
+    for i in coinductive(alldefs, seed):
+        per[alldefs[i]["tree"]]["coind defs"] += 1
+
     cell = {(m, s): sum(per[t][m] for t in trees)
             for m in MEASURES + COUNTED for s, trees in SCOPES}
+    for s, trees in SCOPES:
+        cell[("lib tactics", s)] = len(set().union(*[seen_lib[t] for t in trees]))
     return {"cell": cell, "names": names,
             "missing": sorted(WANTED[slot] - set(names))}
 
@@ -900,6 +1090,15 @@ STEM = {
     # The paper's tactic measures are the wrapper subset throughout.
     "TACTICTEXT":  lambda r: r["wrapper chars"],
     "TACTICCOUNT": lambda r: r["wrapper defs"],
+    # Definitions built on the coinduction library, directly or through
+    # another such definition. See the closure at the top of this file.
+    "COINDDEFCOUNT": lambda r: r["coind defs"],
+    # Distinct tactics of the coinduction library itself that the checkpoint
+    # calls. Not the wrappers ITrees defines, the library's own interface.
+    "LIBTACTICS": lambda r: r["lib tactics"],
+    # The three kinds of text partition the development, so their sum is
+    # every non-blank comment-free character in it.
+    "TOTALTEXT": lambda r: r["proof chars"] + r["def chars"] + r["wrapper chars"],
 }
 SLOT = {"paco": "PACO", "old-verbose": "OLDV", "new-verbose": "NEWV",
         "old-optimized": "OLDO", "new-optimized": "NEWO"}
@@ -968,6 +1167,12 @@ def emit_numbers():
         # The same count the table shows. It used to be a separate
         # hand-entered figure and disagreed with the table by 388.
         vals["ITREESDEFS"] = f"{cell(paco, 'defs'):,}"
+        # The subset of those definitions that is about coinduction.
+        vals["ITREESCOINDDEFS"] = f"{cell(paco, 'coind defs'):,}"
+        # Proof text, definition text and tactic text together, which is the
+        # whole development once comments and blank lines are gone.
+        vals["ITREESCHARS"] = f"{sum(cell(paco, m) for m in
+            ('proof chars', 'def chars', 'wrapper chars')):,}"
 
     # Counts the prose states one by one. Derived here rather than typed, so
     # that a sentence naming a number cannot drift from the branches.
@@ -1005,7 +1210,13 @@ def emit_numbers():
     # typed as the same number by mistake.
     lib = {r["library"]: r for r in read_csv("libraries.csv")} if os.path.exists(
         os.path.join(HERE, "libraries.csv")) else {}
+    pac = lib.get("paco 4.2.3")
     rel, rew = lib.get("rocq-coinduction"), lib.get("companion-and-tower")
+    if pac:
+        # The size of the interface, as opposed to how much of it gets used.
+        vals["PACOTACTICDEFS"] = f"{int(pac['tactic defs']):,}"
+    if rew:
+        vals["NEWRCTACTICDEFS"] = f"{int(rew['tactic defs']):,}"
     if rel and rew and "tactics.v chars" in rel:
         old_ocaml = int(rel["ocaml chars"])
         old_rocq = int(rel["tactics.v chars"])

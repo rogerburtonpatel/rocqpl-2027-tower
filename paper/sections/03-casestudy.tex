@@ -1,12 +1,20 @@
 % !TEX root = ../main.tex
-\section{Experiment 1: Porting ITrees}
-\label{sec:experiment}
+\section{Case Study 1: Porting Interaction Trees from \paco{} to \rc{}}
+\label{sec:casestudy}
+\textit{Interaction Trees}~\cite{itrees} is a Rocq library providing a
+coinductive data structure for representing interactive and potentially
+non-terminating computations. Because ITrees are infinite structures, reasoning
+about program equivalence---such as comparing two programs while ignoring
+unobservable internal steps---requires extensive use of bisimulation and up-to
+techniques. Consequently, ITrees historically relied heavily on the \paco{}
+framework to manage these proofs, making it an ideal, large-scale candidate for
+a refactoring case study.
 
 \subsection{Setup}
 
-Based on the observation that tower induction provided theoretical
-simplicity over \paco{}, \textbf{we hypothesized that \rc{} (which implements tower
-induction) would enable proofs by coinduction that:
+Based on the observation that tower induction provided theoretical simplicity
+over \paco{}, \textbf{we predicted that \rc{} (which implements tower induction)
+would enable proofs by coinduction that:
 \begin{enumerate}
     \item are shorter
     \item require fewer library tactics, and
@@ -25,9 +33,12 @@ in the following section.
 \input{figures/fig-uniformity}
 
 
-To test our hypothesis above, we ported \itrees{} from \paco{} to \rc{}
-(\Cref{fig:port}). \itrees{} is \ITREESLOC{} across \ITREESFILES{} files, with
-\ITREESCOINDPROOFS{} proofs by coinduction and \ITREESDEFS{} definitions.
+To test our prediction above, we ported \itrees{} from \paco{} to \rc{}
+(\Cref{fig:port}). Before the port, \itrees{} was \ITREESCHARS{} characters
+across \ITREESFILES{} files, with \ITREESDEFS{} and \PROOFCOUNTPACO{}, of which
+\COINDDEFCOUNTPACO and \ITREESCOINDPROOFS{} are coinductive definitions and
+proofs, respectively. 
+
 
 \textbf{We performed this port manually with little to no use of generative AI}
 to ensure a deliberate, idiomatic translation rather than one that awkwardly
@@ -63,11 +74,17 @@ with two measurements across three categories:
 By wrapper tactics, we mean specifically those tactics which wrap functionality
 from the \paco{} or \rc{} library.
 
-As an example, the six metrics at the \paco{} checkpoint are below. We measure
-each other checkpoint in the paper the same way.
+As an example, the six metrics at the \paco{} checkpoint are in
+\Cref{tab:paco}. We measure each other checkpoint in the paper the same way.
 
-\begin{center}
+\begin{tcolorbox}[tightbox]
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{2pt}
+\captionof{table}{Metrics for \itrees{} with \paco{}.}
+\label{tab:paco}
+\centering
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
                 & how many           & characters        \\
@@ -77,12 +94,14 @@ definitions     & \DEFCOUNTPACO{}    & \DEFTEXTPACO{}    \\
 wrapper tactics & \TACTICCOUNTPACO{} & \TACTICTEXTPACO{} \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{tcolorbox}
 
-We opted over number of characters over lines of code (LOC), as we found this
-metric misleading: many proofs were mixed in style, with some having single long
-lines and others having many single-tactic ones (correspondingly definitions and
-tactics). We feel that number of characters gives a more accurate representation
-of the reductions and inflations that took place. We use LOC only as an informal
+We opted to measure the number of characters instead of lines of code (LOC),
+following the examples of Gu et al. and von Hippel et al
+\cite{gu-proofoptimizer,vonhippel-2023} and in line with Pressman's standards
+for software metrics\cite{pressman-software-engineering}. In our study, we found
+measuring LOC confusing, especially for proofs: many proofs were mixed in style,
+with some having single long lines and others having many single-tactic ones
+(correspondingly definitions and tactics). We use LOC only as an informal
 comparative metric for some small examples related to the actual \rc{} library
 in \Cref{sec:brittle}. 

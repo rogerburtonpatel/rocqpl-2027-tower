@@ -19,7 +19,8 @@
 \noindent\textit{Under \paco{}}\par\smallskip\noindent
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-(* A standard reflexivity bisimulation proof. *)
+(* Proof of reflexivity for the bisimulation relation
+   defined as the greatest fixed point of b. *)
 Goal forall x, paco2 b bot2 x x.
   pcofix CIH; pstep.
 
@@ -31,7 +32,8 @@ forall x, b (upaco2 b r) x x
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
 \begin{lstlisting}
-(* A statement of 'up-to f' for some f using \gpaco{}.  *)
+(* A statement of 'up-to f' for some f using gpaco. 
+'ctx f' is the contextual closure of f.  *)
 Goal wcompatible2 b (ctx f).
   econstructor.
 
@@ -74,8 +76,32 @@ forall x y, b (elem c) x y -> b (elem c) (f x) (f y)
 
 \caption{For two comparable pairs of coinductive proof and up-to proof in
 \paco{} and \rc{}, observe each proof's statement, its opening tactic, and the
-goal Rocq then prints. Under \paco{}, the two have nothing obvious in common at
-all. The ordinary goal is about \code{upaco2}, \paco{}'s union of guarded and
+goal Rocq then prints. For a coinductive proof over two arguments, \paco{} takes
+the greatest fix point of a monotone function b using the \paco{}\code{2}
+operator, which requires an extra argument, \code{bot2}, for \paco{}'s machinery
+to function. \rc{} uses the \gfp{} operator to take the greatest fix point of b,
+defined as the infimum of the tower, which functions over any number of
+arguments, For an up-to proof, \paco{} uses the \code{wcompatible2} operator
+along with the \code{ctx} operator to state the soundness principle for a
+function \code{f} with respect to \code{b}. The proof obligations for
+\code{wcompatible2} are to prove that \code{f} is monotone (denoted by
+\code{monotone2 (ctx f)}), and that if two elements \code{x} and \code{y} are
+related by \code{f} applied to a one-step unfolding of \code{b}, they must also
+be related by a one-step unfolding of \code{b} that transitions into the
+generalized \code{paco} relation \code{gupaco2}. That this implies that \code{f}
+is a sound up-to technique is a result proven in the \paco{} paper. Meanwhile,
+\rc{} defines soundness of an up-to technique \code{f} as a universal property
+of the tower (a.k.a. the tower): if an arbitrary element of the chain,
+\code{elem c}, relates two objects \code{x} and \code{y}, then that same element
+relates each of those objects under \code{f}. The statement is proven by tower
+induction, which is the same mechanism used in a proof by coinduction. The proof
+obligation is to show that if the property holds for some element of the chain,
+it holds for \code{b} applied to that element. The \code{tower induction}
+tactic, which is actually a feature our newer implementation of \rc{},
+automatically discharges the second inductive obligation that the proof shape is
+inf-closed. Shifting our focus to the similarity of the two types of proof under
+each framework, we can see that under \paco{} the two have nothing obvious in
+common. The ordinary goal is about \code{upaco2}, \paco{}'s union of guarded and
 unguarded knowledge, with the accumulated \code{r} as a separate hypothesis,
 while the up-to goal is a two-part compatibility obligation about \code{clo},
 quantified over every \code{r}, mentioning a third operator \code{gupaco2}, and
