@@ -4,10 +4,10 @@
 
 Observing that \rc{} was theoretically rich but challenging to use, we
 reimplemented its tactic layer to fix the bugs, export more expressive tactics,
-and give more descriptive error messages. We originally attempted to accomplish
+and give more descriptive error messages. At first, we attempted to accomplish
 these goals using the original OCaml plugin, but we found the challenges above
-to be both fundamental to the design and frustrating to overcome. We also
-observed that accomplishing these goals of this could be accomplished via a
+to be both fundamental to the design\sz{this is the claim that I think would be interesting to back up.  Why are the problems fundamental to the design?  That is something that another Rocq library writer might care about} and frustrating to overcome. We also
+observed that accomplishing these goals \proposecut{this could} be accomplished via a
 reimplementation in Gallina and \Ltac{} with \TACTICIMPLDROP{} less code than
 the previous OCaml-based implementation. For the remainder of this paper, we
 refer to the result as \newrc{}.
@@ -33,7 +33,7 @@ OCaml plugin in the first place. We also observed that the inf-closedeness of a
 predicate could be decided using an automatic procedure, which we call
 \code{icauto}. In practice, \code{icauto} performs at least as well as the
 reification module, gives more informative error messages, and is available to
-the user for use in up-to proofs. 
+the user for use in up-to proofs. \sz{Is \code{icauto} interesting? or interestingly different from what is done in the other version?}
 
 \input{figures/fig-coinduction}
 \Cref{fig:coinduction} shows the two implementations side by side.

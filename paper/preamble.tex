@@ -10,6 +10,7 @@
 \usepackage{cleveref}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage[normalem]{ulem}
 
 %% CPP headers
 \acmConference[CPP '27]{Certified Programs and Proofs}{January 2027}{}
@@ -20,6 +21,18 @@
 %% \draftfalse hides every marker and shows placeholders unhighlighted.
 \newif\ifdraft
 \drafttrue
+
+%% ----------------------------------------------------------------- comments
+%% \commentsfalse hides comments
+\newif\ifcomments\commentstrue
+\ifcomments
+\newcommand{\proposecut}[1]{\ifcomments{\color{gray}\sout{#1}}\fi}
+\newcommand{\sz}[1]{\textcolor{brown!100!black!100}{{[SZ:~#1]}}}
+\else
+\newcommand{\proposecut}[1]{}
+\newcommand{\sz}[1]{}
+\fi
+
 
 \usepackage[most]{tcolorbox}
 \usetikzlibrary{positioning}

@@ -13,7 +13,7 @@ each component of the table in the subsections below.
 \subsubsection{Positive Results}
 
 As predicted, proof text decreased substantially. We saw an \PROOFTEXTPORTMAG{}
-decrease in overall proof text, from \PROOFTEXTPACO{} in the \paco{} version to
+decrease in overall proof text, from \PROOFTEXTPACO{}\sz{what are the units? characters?} in the \paco{} version to
 \PROOFTEXTOLDV{} in the \rc{} port. More importantly, these numbers reflected
 the fact that many individual proofs became shorter, with fewer tactics used. A
 prime example, as shown in \Cref{fig:translate}, is how \rc{}'s \code{step}
@@ -41,9 +41,9 @@ theory, this is the 'up-to context' principle for \itrees{}}. The example is too
 large to fit in the paper, and may be found instead in the supplementary
 material and the appendix(\ref{sec:appendix}). In this proof, 
 we observed a 
-TODO FILL IN 
+TODO FILL IN \sz{TODO!}
 
-Setting up a single technique shrank in much the same way. Under \paco{}, up-to
+Setting up a single \sz{??} technique shrank in much the same way.\sz{I don't understand the previous sentence.} Under \paco{}, up-to
 bind takes \UPTOBINDPACODECLS{} declarations: the closure \code{eqit_bind_clo}
 as an inductive datatype, a hint for its constructors, and \code{eqit_clo_bind},
 whose statement carries three side conditions on the closure it is given. Under
@@ -93,6 +93,8 @@ Goal gfp b 5 6 /\ gfp c 7 8.
 Abort.
 \end{lstlisting}
 
+\sz{That goal is not coinductive, it is a product, so I would hope that coinduction fails in that case.  I don't think that this is a sign of any issue.  I would just point out the real problem with implications that you show later.}
+
 This behavior is generally helpful: it is ambiguous which \gfp{} \coinduction{}
 should pick. But the module's check for this form of goal over-approximated, and
 users were also unable to write proofs of the form
@@ -123,6 +125,7 @@ The same happens when \coinduction{} is used a second time inside the first.
 Once the chain variable is introduced the conclusion is no longer a \gfp{}, so
 there is nothing to start a second proof on. If this happens, the module reports
 
+\sz{Is this section nested in some context that isn't shown?}
 \begin{lstlisting}
 Section Nested.
   Variable A : Type.
@@ -148,7 +151,7 @@ The error message does not name the simple reason for the error: that the
 dumps unification internals, including two metavariables and the library's own
 \code{Chain} type that the user did not write. 
 
-Creating workarounds to the bugs required extra effort due to the confusing
+Creating workarounds to the bugs \sz{Are these bugs or just very bad error messages?} required extra effort due to the confusing
 error messages. The workarounds themselves were ad-hoc unfoldings at the top of
 each file that relied on \rc{}'s \code{coinduction} tactic. 
 
@@ -158,7 +161,7 @@ each file that relied on \rc{}'s \code{coinduction} tactic.
 The tactics exported by the original \rc{} also required their own wrapping for
 reasons besides the bugs: often, they were not as expressive as the \paco{}
 tactics they replaced. Specifically, the \code{step} tactic required a wrapper
-to careful unfold and refold definitions before and after its invocation.
+to careful unfold and refold definitions before and after its invocation.\sz{Could you make this more precise by showing the \code{step} tactic in each case?}
 Furthermore, we observed that this wrapper could be written without knowing the
 names of the definitions that needed to be unfolded. It seemed unintuitive that
 this behavior should have to be written by the client when \paco{} was able to
@@ -202,7 +205,7 @@ port was forced to construct extensive, ad-hoc workarounds.
 
 For example, \itrees{} had to define its own \code{icoinduction} tactic to
 carefully manage the manual unfolding and refolding required to bypass the
-reification bug. The same manual management was required for the \code{step}
+reification bug.\sz{I'm not sure whether I understand precisely what this is at this point in the paper.  If you're giving it a name, it deserves to be called out when it is introduced as such.} The same manual management was required for the \code{step}
 tactic:
 
 \begin{lstlisting}
@@ -228,6 +231,7 @@ Ltac refold :=
 Tactic Notation "step" := iunfold; step; refold.
 \end{lstlisting}
 
+\sz{How does Damien Pous feel about this?  Are the problems with his libarary ``just'' that he didn't invest sufficient engineering time, or is there something difficult about improving it?  An interesting comparison might be to fix the OCaml version and see how hard that is...  I don't get a sense of whether these are ``easy'' or ``hard'' things to improve.  If they are ``easy'' then that weakens the paper, I think.}
 To prevent the OCaml plugin from erroneously flagging a valid goal as invalid,
 \code{iunfold_coind} had to recurse under every binder, manually unfold the
 exact alias \itrees{} defines over \code{eqit}, and then carefully revert each
