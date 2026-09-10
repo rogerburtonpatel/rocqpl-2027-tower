@@ -189,44 +189,44 @@ forall x y, b (elem c) x y -> b (elem c) (f x) (f y)
 % \end{tcolorbox}
 % \end{figure*}
 
-To appreciate the practical friction introduced by \paco{}—and how \rc{}
-resolves it—we compare the goals generated during an ordinary coinductive proof
-against those generated when proving the soundness of an up-to technique
-(\Cref{fig:uniformity}).
+% To appreciate the practical friction introduced by \paco{}—and how \rc{}
+% resolves it—we compare the goals generated during an ordinary coinductive proof
+% against those generated when proving the soundness of an up-to technique
+% (\Cref{fig:uniformity}).
 
-\paragraph{Coinduction and Up-to Techniques under \paco{}.} For a standard
-two-argument coinductive proof, \paco{} requires taking the greatest fixed point
-using an arity-specific operator like \code{paco2} (\Cref{fig:uniformity}a). To
-initiate the proof, the user invokes \code{pcofix} and \code{pstep}, supplying a
-dummy base argument \code{bot2}. The resulting goal is phrased over
-\code{upaco2}, \paco{}'s union of guarded and unguarded knowledge, alongside an
-accumulated coinductive hypothesis \code{r}. 
+% \paragraph{Coinduction and Up-to Techniques under \paco{}.} For a standard
+% two-argument coinductive proof, \paco{} requires taking the greatest fixed point
+% using an arity-specific operator like \code{paco2} (\Cref{fig:uniformity}a). To
+% initiate the proof, the user invokes \code{pcofix} and \code{pstep}, supplying a
+% dummy base argument \code{bot2}. The resulting goal is phrased over
+% \code{upaco2}, \paco{}'s union of guarded and unguarded knowledge, alongside an
+% accumulated coinductive hypothesis \code{r}. 
 
-When proving the soundness of an up-to technique \code{f} with respect to
-\code{b}, however, \paco{} switches to an entirely orthogonal framework
-(\Cref{fig:uniformity}b). Soundness is stated using \code{wcompatible2} over the
-contextual closure \code{ctx f}. This splits into two distinct obligations:
-showing that \code{ctx f} is monotone, and showing that one-step unfoldings
-under \code{f} transition into a third operator, \code{gupaco2}. Crucially, this
-goal carries no coinductive hypothesis, forcing the proof to proceed via a
-different mental model than the coinductive proof itself.
+% When proving the soundness of an up-to technique \code{f} with respect to
+% \code{b}, however, \paco{} switches to an entirely orthogonal framework
+% (\Cref{fig:uniformity}b). Soundness is stated using \code{wcompatible2} over the
+% contextual closure \code{ctx f}. This splits into two distinct obligations:
+% showing that \code{ctx f} is monotone, and showing that one-step unfoldings
+% under \code{f} transition into a third operator, \code{gupaco2}. Crucially, this
+% goal carries no coinductive hypothesis, forcing the proof to proceed via a
+% different mental model than the coinductive proof itself.
 
-\paragraph{Uniformity under \rc{}.} In contrast, \rc{} unifies both proof styles
-under tower induction. An ordinary coinductive proof uses the arity-agnostic
-\code{gfp} operator (\Cref{fig:uniformity}c). Initiating the proof with
-\code{coinduction c CIH} yields a goal where an arbitrary element of the tower
-chain, \code{elem c} (representing the coinductive candidate $R$), must satisfy
-$\b R$.
+% \paragraph{Uniformity under \rc{}.} In contrast, \rc{} unifies both proof styles
+% under tower induction. An ordinary coinductive proof uses the arity-agnostic
+% \code{gfp} operator (\Cref{fig:uniformity}c). Initiating the proof with
+% \code{coinduction c CIH} yields a goal where an arbitrary element of the tower
+% chain, \code{elem c} (representing the coinductive candidate $R$), must satisfy
+% $\b R$.
 
-When establishing the soundness of an up-to technique, \rc{} states soundness
-not as a compatibility property, but as a universal property of the tower
-(\Cref{fig:uniformity}d). By applying \code{tower induction}, the proof shape
-becomes structurally identical to the coinductive proof in
-\Cref{fig:uniformity}c: it generates an explicit hypothesis \code{CIH} over
-\code{elem c} and requires showing that the property holds under \code{b (elem
-c)}. The \code{tower induction} tactic automatically dispatches the secondary
-obligation that the proof shape is infimum-closed. 
+% When establishing the soundness of an up-to technique, \rc{} states soundness
+% not as a compatibility property, but as a universal property of the tower
+% (\Cref{fig:uniformity}d). By applying \code{tower induction}, the proof shape
+% becomes structurally identical to the coinductive proof in
+% \Cref{fig:uniformity}c: it generates an explicit hypothesis \code{CIH} over
+% \code{elem c} and requires showing that the property holds under \code{b (elem
+% c)}. The \code{tower induction} tactic automatically dispatches the secondary
+% obligation that the proof shape is infimum-closed. 
 
-By grounding both ordinary coinduction and up-to soundness in the exact same
-judgment structure, \rc{} eliminates the need for orthogonal tactics and mental
-models.
+% By grounding both ordinary coinduction and up-to soundness in the exact same
+% judgment structure, \rc{} eliminates the need for orthogonal tactics and mental
+% models.
