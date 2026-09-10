@@ -17,9 +17,10 @@ decrease in overall proof text, from \PROOFTEXTPACO{} in the \paco{} version to
 \PROOFTEXTOLDV{} in the \rc{} port. More importantly, these numbers reflected
 the fact that many individual proofs became shorter, with fewer tactics used. A
 prime example, as shown in \Cref{fig:translate}, is how \rc{}'s \code{step}
-tactic subsumes \paco{}'s \code{punfold}, \code{gstep}, and \code{pclearbot}
-tactics. Cascadingly, this brevity enables the \code{eauto with itree} search
-procedure to automatically discharge more obligations in large proofs. In
+tactic, which unfolds a greatest fix point, subsumes \paco{}'s \code{punfold},
+\code{gstep}, and \code{pclearbot} tactics, which do similarly. Cascadingly,
+this brevity enables the \code{eauto with itree} search procedure to
+automatically discharge more obligations in large proofs. In
 \Cref{fig:translate}, 4/5 of the obligations that previously required manual
 \paco{} plumbing can now be immediately discharged in this way. 
 
