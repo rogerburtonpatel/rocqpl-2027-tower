@@ -59,7 +59,7 @@ unification internals when invoking an erroneous second \coinduction{},
 \\\newrc{} reports
 \begin{lstlisting}
 Error: Tactic failure:
-  [coinduction] no greatest fixpoint in the conclusion.
+  [coinduction] no greatest fix point in the conclusion.
 \end{lstlisting}
 
 which names the theoretical rather than mechanical reason for failure.
@@ -67,7 +67,25 @@ which names the theoretical rather than mechanical reason for failure.
 The refactor improved on several other error messages. Comparative tests can be
 found in the supplementary material. 
 
-\subsubsection{}
+\subsubsection{Adding More and More Expressive Tactics}
+While \rc{} originally provided a tactic \code{step} for unfolding a greatest
+fix point in a proof goal, it did not provide one for doing so in a hypothesis,
+nor did it provide one for re-folding a greatest fix point in either. Since
+\paco{} does provide these, it seemed appropriate to add them in \newrc{}. We
+call them \code{step in}, \code{unstep}, and \code{unstep in}. Each has a
+Rocq-\code{Search}-able tactic name as well as a notation. We also provide
+\code{monauto}, a tactic for discharging monotonicity proofs, and \code{icauto},
+a tactic for automatically discharging inf-closedness proofs. We provide a
+wrapper tactic for tower induction that automatically invokes \code{icauto} to
+smoothly begin an up-to proof. 
+
+Furthermore, a small amount of engineering around \code{step} and the other
+tactics meant that the \itrees-side clients no longer had to define extensive
+wrappers. The \coinduction{} tactic is also able to re-use this engineering
+effort, making the overall added business logic small (under 450 characters).
+% WARNING: THIS 450 IS HARDCODED! It is a hand-counted piece of data and can be
+% checked with \NEWRCADDEDBUSINESSFORSTEPANDCOIND. 
+
 \subsubsection{Implementation Shrinkage}
 
 Through this refactoring, the total size of the \rc{} tactic layer decreased by

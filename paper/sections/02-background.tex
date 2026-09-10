@@ -71,7 +71,7 @@ equivalent forever. Written formally:
 
 \textbf{Up-To Techniques.} \textit{Up-to techniques} enable shorter and more
 modular proofs by coinduction. For a function $f$ with certain properties, it
-suffices to show that the candidate relation $R$ is a post-fixpoint of $b \circ
+suffices to show that the candidate relation $R$ is a post-fix point of $b \circ
 f$ rather than $b$:
 \[
 \frac{R \leq (b \circ f) R}{R \leq \nu b}
@@ -103,20 +103,20 @@ widely regarded as difficult to use, and it has no tooling for proving the
 soundness of up-to techniques.
 
 \textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings was
-Parameterized Coinduction (\paco{})~\cite{paco}. At a theoretical level, \paco{}
-formalizes an extended form of Knaster-Tarski coinduction and permits writing
-compositional, incremental proofs. Unlike \code{cofix}, \paco{} relies on
-\textit{semantic} rather than \textit{syntactic} guardedness, allowing it to
-scale to the size of large developments like \itrees{}. The most commonly used
-tactics the library exports are \code{pcofix}{}, which begins a proof by
+\textit{parameterized coinduction} (\paco{})~\cite{paco}. At a theoretical
+level, \paco{} formalizes an extended form of Knaster-Tarski coinduction and
+permits writing compositional, incremental proofs. Unlike \code{cofix}, \paco{}
+relies on \textit{semantic} rather than \textit{syntactic} guardedness, allowing
+it to scale to the size of large developments like \itrees{}. The most commonly
+used tactics the library exports are \code{pcofix}{}, which begins a proof by
 coinduction, and the \code{pfold}, \code{pstep}, \code{pstep_reverse} and
 \code{punfold_reverse} tactics, which fold and unfold a greatest fix point. 
 
-For up-to techniques, the library relies on
-Generalized Parameterized Coinduction (\gpaco{})~\cite{gpaco}. The theoretical
-machinery of \gpaco{} relies on closure operators
-(companions)~\cite{pous-companion} and is too complex to detail fully here, but
-it forms the backbone of advanced coinductive reasoning.
+For up-to techniques, the library relies on \textit{generalized parameterized
+coinduction} (\gpaco{})~\cite{gpaco}. The theoretical machinery of \gpaco{}
+relies on closure operators (companions)~\cite{pous-companion} and is too
+complex to detail fully here, but it forms the backbone of advanced coinductive
+reasoning.
 
 However, \paco{} and \gpaco{} introduce significant friction in practice:
 
@@ -156,29 +156,49 @@ practical goal shapes for a coinductive proof. The original \rc{} library
 handles this automatic dispatch using a reification module written in OCaml; our
 newer approach uses a decision procedure based on \rocq's \code{auto}.
 
-To see proof by coinduction using the tower principle in practice, observe the
-goal state in Rocq before and after applying the \code{coinduction} tactic from
-\rc{}. The tower-induction hypothesis (\code{CIH}) acts seamlessly as the
-coinduction hypothesis:
+\textbf{Side-By-Side of Parameterized Coinduction Versus Tower Induction}
+We offer a thorough comparison of parameterized coinduction and tower induction
+at the scale of a small example. The reader who wishes to see the larger case
+study for their comparison may skip ahead to \Cref{sec:casestudy}.
 
-\begin{lstlisting}
-Goal forall x, gfp b x x.
+For an illustrative example of both proof by coinduction and up-to proof under
+both \paco{} (which implements parameterized coinduction) and \rc{} (which
+implements tower induction), we provide \Cref{fig:uniformity}. The figure's
+caption steps through each part of each statement and proof obligations, and we
+reiterate important concepts here. 
 
-============================
-forall x, gfp b x x
+The principle of induction on the tower functions as on any other inductive
+structure: prove the base case, and prove the one-step case. For the tower, the
+base case is that the predicate in question is inf-closed, which can almost
+always be dispatched automatically. For the step case, since the tower is closed
+under applications of the monotone function \code{b},we assume the predicate
+holds at some element of the tower, called \code{elem c}, and must prove that it
+holds for \code{b (elem c)}.\footnote{In the proof window, the library refers to
+the tower a \code{Chain}. This is true mathematically but not necessary for
+proof.}
 
-  coinduction c CIH.
+TODO: I would like help writing this sentence. I want to say that we get a goal
+that is (elem c) $\to$ b (elem c), which looks like the principle of coinduction
+if we substitute (elem c) for $R$, and that this is neat for simplicity and
+pedagogically. How can I say this? Do I need to? Since \code{elem c} is our
+coinductive candidate $R$, we can now observe a goal shape that looks just like
+the principle of coinduction above. 
 
-c   : Chain b
-CIH : forall x, elem c x x
-============================
-forall x, b (elem c) x x
-\end{lstlisting}
 
-The library calls the tower a \code{Chain}, which is true mathematically but not
-necessary for proof. And look! Since \code{elem c} is our coinductive candidate
-$R$, we can now observe a goal shape that looks just like the principle of
-coinduction above. 
+% \begin{lstlisting}
+% Goal forall x, gfp b x x.
+
+% ============================
+% forall x, gfp b x x
+
+%   coinduction c CIH.
+
+% c   : Chain b
+% CIH : forall x, elem c x x
+% ============================
+% forall x, b (elem c) x x
+% \end{lstlisting}
+
 
 The most commonly used tactics the library exports are \code{coinduction}{},
 which begins a proof by coinduction, and \code{step}, which unfolds a greatest fix
