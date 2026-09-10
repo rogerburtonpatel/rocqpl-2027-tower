@@ -25,10 +25,7 @@ automatically discharge more obligations in large proofs. In
 \paco{} plumbing can now be immediately discharged in this way. 
 
 Further examples of simplified and shortened coinductive proofs under \rc{}
-appear in the Appendix (\Cref{sec:appendix}). \Cref{fig:uniformity} shows the
-difference in proof states that share similar goals in the Parameterized
-Coinduction and the tower induction frameworks for a proof by coinduction and an
-up-to proof. 
+appear in the Appendix (\Cref{sec:appendix}). 
 
 \input{figures/fig-translate}
 
@@ -37,13 +34,21 @@ Also in line with our predictions, coinductive proofs also became more uniform
 with up-to proofs across the board. In \Cref{fig:uniformity}, we dissect an
 example that contrasts the dichotomy of coinductive proof and up-to proof in the
 \paco{} framework with the uniformity of the two in \rc{}. The same increase in
-uniformity was observed across all up-to proofs in the development. 
+uniformity was observed across all up-to proofs in the development. A prime
+example of a simplified, unified, and shortened up-to proof is the up-to
+principle for the \code{bind} operator on \itrees{}\footnote{In bisimulation
+theory, this is the 'up-to context' principle for \itrees{}}. The example is too
+large to fit in the paper, and may be found instead in the supplementary
+material and the appendix(\ref{sec:appendix}). In this proof, 
+we observed a 
+TODO FILL IN 
 
-Setting up a single technique shrank inme the same way. Under \paco{}, up-to bind
-takes \UPTOBINDPACODECLS{} declarations: the closure \code{eqit_bind_clo} as an
-inductive datatype, a hint for its constructors, and \code{eqit_clo_bind}, whose
-statement carries three side conditions on the closure it is given. Under \rc{},
-the full proof requires a single declaration, \code{eqit_bind_chain}, %NOTE: 'single' HARDCODED
+Setting up a single technique shrank in much the same way. Under \paco{}, up-to
+bind takes \UPTOBINDPACODECLS{} declarations: the closure \code{eqit_bind_clo}
+as an inductive datatype, a hint for its constructors, and \code{eqit_clo_bind},
+whose statement carries three side conditions on the closure it is given. Under
+\rc{}, the full proof requires a single declaration, \code{eqit_bind_chain},
+%NOTE: 'single' HARDCODED
 which is \UPTOBINDDROP{} smaller than the previous three. The statement is an
 ordinary lemma about elements of the tower (\code{elem c}), with no side
 conditions and no compatibility obligation. These initial results suggest to us
