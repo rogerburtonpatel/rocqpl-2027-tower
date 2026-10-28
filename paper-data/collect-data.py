@@ -83,6 +83,9 @@ WHAT IS MEASURED
   wrapper chars    characters of tactic definitions written to drive the
                    coinduction library, per the table at the top of this file
   wrapper defs     how many such tactics there are
+  coind proofs     proofs the coinductive-proof classifier accepts, with
+                   their header (statement) and body (Proof..Qed) chars;
+                   each proof is listed in coind-proofs.csv
 
 Each is reported for two scopes: "main" is theories/ alone, "main+extra" adds
 extra/. The paper reports main+extra throughout, because that is the whole
@@ -112,6 +115,7 @@ two measurements in numbers.tex is how wrong numbers get in.
 WHAT IT WRITES, AND WHERE
 
   paper-data/corners.csv       one row per corner, every measure, both scopes
+  paper-data/coind-proofs.csv  one row per coinductive proof per corner
   paper-data/deltas.csv        one row per arrow and path
   paper-data/buildtime.csv     --buildtime only
   paper-data/libraries.csv     --library only
@@ -194,7 +198,14 @@ SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
 # a proof, so the three counts do not add up to the number of commands: a
 # Require or a Hint is a command and is neither.
 MEASURES = ["proof chars", "proofs", "def chars", "defs",
-            "wrapper chars", "wrapper defs", "coind defs", "lib tactics"]
+            "wrapper chars", "wrapper defs", "coind defs", "lib tactics",
+            "coind proofs", "coind header chars", "coind body chars"]
+
+# "coind proofs" counts the proofs the classifier in COINDUCTIVE PROOFS below
+# calls coinductive. Their characters are split the way a proof is split
+# everywhere else: the header is the statement, which is def text, and the
+# body runs from after it to the Qed, which is proof text. So "coind header
+# chars" is a subset of "def chars" and "coind body chars" of "proof chars".
 
 # "coind defs" is the one measure that cannot be counted a file at a time,
 # because a definition's dependencies cross files. measure_corner computes it
@@ -297,6 +308,68 @@ ITREES_TACTICS = {
 WANTED = {slot: {n for ns in (PACO_TACTICS if slot == "PACO" else
                               ITREES_TACTICS).values() for n in ns}
           for slot in NAME}
+
+
+# ===========================================================================
+# COINDUCTIVE PROOFS
+#
+# A proof is coinductive if its statement or its proof contains one of these
+# tokens. paco has its own table and the four ITrees corners share one, as for
+# the tactic list above. The first tier that matches names the proof's tier in
+# coind-proofs.csv; every tier counts.
+#
+#   paco    entry   pcofix, ginit, einit, gcofix, ecofix
+#           helper  the rest of paco's machinery without an entry point
+#           mono    monotonicity lemmas, which paco's entry points require
+#   ports   entry   coinduction, icoinduction, tower (induction), accumulate
+#           step    the step family without an entry point
+#           chain   tower helpers, such as a Proper instance for `elem c`,
+#                   that use none of the words above
+#           mono    monotonicity, by monauto or as a `mon` obligation
+#
+# mono and chain are counted because each is the other end's counterpart of
+# something counted: paco's monotonicity lemmas become monauto obligations,
+# and paco's gpaco/gclo helpers become lemmas about `elem c`. Leaving them out
+# reads -17.8% on characters at the port; counting them reads -16.9%.
+#
+# `step` is also an ordinary identifier twice, a Definition in
+# theories/Interp/Traces.v and a constructor in extra/Dijkstra/IterRel.v. A
+# `step` after such a definition in its own file counts only as `step in`.
+# `by_coinduction` is not a token: it is a local Ltac that applies CIH.
+# ===========================================================================
+
+_W, _E = r"(?<![A-Za-z0-9_'])", r"(?![A-Za-z0-9_'])"
+COIND_TIERS = {
+    "PACO": [("entry", r"pcofix|ginit|einit|gcofix|ecofix"),
+             ("helper", r"gstep|gclo|gfinal|gbase|gu?paco\w*|pstep\w*"
+                        r"|punfold\w*|pclearbot|pinversion|pdestruct"
+                        r"|u?paco\d\w*|pacobot\w*|euttG\w*|estep|ebase"
+                        r"|efinal|ebind|eret|etau|evis|edrop"),
+             ("mono", r"pmonauto\w*|monotone\d")],
+    "ITREES": [("entry", r"i?coinduction|tower(?:[ _]induction)?|accumulate"),
+               ("step", r"(?:un|r|run|simple_)?step(?:_in)?"),
+               ("chain", r"Chain|elem|sub_bChain|gfp"),
+               ("mono", r"p?monauto|mon")],
+}
+COIND_RX = {k: [(t, re.compile(_W + "(" + p + ")" + _E)) for t, p in v]
+            for k, v in COIND_TIERS.items()}
+STEP_SHADOW = re.compile(r"(?:^|\n)\s*(?:Definition\s+step\b|\|\s*step\s*:)")
+
+
+# The tier of the proof whose statement is clean[start:end] and whose proof is
+# clean[end:stop], and the tokens that put it there. ("", "") if none.
+def coind_tier(side, clean, start, stop, shadow_at):
+    found = {}
+    text = clean[start:stop]
+    for tier, rx in COIND_RX[side]:
+        for m in rx.finditer(text):
+            if (tier == "step" and m.group(1) == "step" and shadow_at is not None
+                    and start + m.start() > shadow_at
+                    and not re.match(r"step\s+in\b", text[m.start():])):
+                continue
+            found.setdefault(tier, set()).add(m.group(1))
+    tier = next((t for t, _ in COIND_RX[side] if t in found), "")
+    return tier, " ".join(sorted(set().union(*found.values()))) if found else ""
 
 
 # ===========================================================================
@@ -419,12 +492,17 @@ def defines(cmd):
 # Counts one file. Returns the four measures plus code lines, and the names of
 # every tactic it defines. A line holding both a statement and its proof has
 # its characters split between def and proof.
-def count_file(path, wanted):
+def count_file(path, wanted, side="ITREES", listing=None):
     clean = strip_comments(open(path, encoding="utf-8", errors="replace").read())
     # Two masks over the file, so a character belongs to exactly one kind.
     proof = bytearray(len(clean))
     wrapper = bytearray(len(clean))
-    names, wdefs, nproofs, ndefs = [], 0, 0, 0
+    # And one more, orthogonal to those: 1 over a coinductive proof's header,
+    # 2 over its body.
+    coind = bytearray(len(clean))
+    sh = STEP_SHADOW.search(clean)
+    shadow_at = sh.start() if sh else None
+    names, wdefs, nproofs, ndefs, ncoind = [], 0, 0, 0, 0
     for start, end in commands(clean):
         cmd = clean[start:end]
         name = tactic_name(cmd)
@@ -440,16 +518,36 @@ def count_file(path, wanted):
             # The statement is def text; the proof that follows is proof text.
             nproofs += 1
             m = CLOSER.search(clean, end)
-            for j in range(end, m.end() if m else len(clean)):
+            stop = m.end() if m else len(clean)
+            for j in range(end, stop):
                 proof[j] = 1
+            tier, toks = coind_tier(side, clean, start, stop, shadow_at)
+            # A statement already inside a counted proof is not a second one:
+            # a #[program] Instance and its first Next Obligation share a Qed.
+            if tier and not coind[start]:
+                ncoind += 1
+                for j in range(start, stop):
+                    coind[j] = 1 if j < end else 2
+                if listing is not None:
+                    listing.append({
+                        "line": clean.count("\n", 0, end - len(cmd.lstrip())) + 1,
+                        "statement": re.match(r"\S+(?:\s+[^\s:({\[]+)?",
+                                              head(cmd)).group(0),
+                        "tier": tier, "tokens": toks,
+                        "header chars": size(clean[start:end])[1],
+                        "body chars": size(clean[end:stop])[1]})
         elif defines(cmd):
             ndefs += 1
 
-    dc = pc = wc = cl = pos = 0
+    dc = pc = wc = cl = pos = hc = bc = 0
     for line in clean.split("\n"):
         a, b = len(line) - len(line.lstrip()), len(line.rstrip())
         if b > a:
             for k in range(a, b):
+                if coind[pos + k] == 1:
+                    hc += 1
+                elif coind[pos + k] == 2:
+                    bc += 1
                 if wrapper[pos + k]:
                     wc += 1
                 elif proof[pos + k]:
@@ -461,6 +559,8 @@ def count_file(path, wanted):
     out = {"proof chars": pc, "proofs": nproofs,
            "def chars": dc, "defs": ndefs,
            "wrapper chars": wc, "wrapper defs": wdefs,
+           "coind proofs": ncoind, "coind header chars": hc,
+           "coind body chars": bc,
            "code lines": cl, "files": 1}
     for t, rx in TOKEN_RX.items():
         out[f"token {t}"] = len(rx.findall(clean))
@@ -644,14 +744,20 @@ def materialise(work, tag, repo, rev, subdirs):
 def measure_corner(slot, work):
     repo, rev = REPO[slot]
     base = materialise(work, slot, repo, rev, ["theories", "extra"])
-    per, names = {}, []
+    per, names, listing = {}, [], []
+    side = "PACO" if slot == "PACO" else "ITREES"
     for tree in ("theories", "extra"):
         # Driven off MEASURES so adding a measure needs no edit here.
         per[tree] = dict.fromkeys(MEASURES + COUNTED, 0)
-        for d, _, fs in os.walk(os.path.join(base, tree)):
+        for d, _, fs in sorted(os.walk(os.path.join(base, tree))):
             for f in sorted(fs):
                 if f.endswith(".v"):
-                    got, ns = count_file(os.path.join(d, f), WANTED[slot])
+                    p = os.path.join(d, f)
+                    mine = []
+                    got, ns = count_file(p, WANTED[slot], side, mine)
+                    listing += [{"corner": NAME[slot],
+                                 "file": os.path.relpath(p, base), **r}
+                                for r in mine]
                     for k, v in got.items():
                         per[tree][k] += v
                     names += ns
@@ -680,7 +786,7 @@ def measure_corner(slot, work):
             for m in MEASURES + COUNTED for s, trees in SCOPES}
     for s, trees in SCOPES:
         cell[("lib tactics", s)] = len(set().union(*[seen_lib[t] for t in trees]))
-    return {"cell": cell, "names": names,
+    return {"cell": cell, "names": names, "coind proofs": listing,
             "missing": sorted(WANTED[slot] - set(names))}
 
 
@@ -888,7 +994,14 @@ def write_csv(corners, delta):
         for e, es, _ in PATHS:
             w.writerow([e, NAME[ENDS[es[0]][0]], NAME[ENDS[es[-1]][1]]]
                        + [sum(delta[x][k] for x in es) for k in COLUMNS])
-    print(f"\nwrote corners.csv and deltas.csv in {HERE}")
+    with open(os.path.join(HERE, "coind-proofs.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["corner", "file", "line", "statement",
+                                          "tier", "tokens", "header chars",
+                                          "body chars"])
+        w.writeheader()
+        for slot, _, _, _ in NODES:
+            w.writerows(corners[slot]["coind proofs"])
+    print(f"\nwrote corners.csv, deltas.csv and coind-proofs.csv in {HERE}")
 
 
 def revision(repo, rev):
@@ -1096,6 +1209,12 @@ STEM = {
     # Distinct tactics of the coinduction library itself that the checkpoint
     # calls. Not the wrappers ITrees defines, the library's own interface.
     "LIBTACTICS": lambda r: r["lib tactics"],
+    # Coinductive proofs, per the classifier at the top of this file, and
+    # their statement, proof and combined characters.
+    "COINDPROOFCOUNT": lambda r: r["coind proofs"],
+    "COINDPROOFHEAD":  lambda r: r["coind header chars"],
+    "COINDPROOFBODY":  lambda r: r["coind body chars"],
+    "COINDPROOFTEXT":  lambda r: r["coind header chars"] + r["coind body chars"],
     # The three kinds of text partition the development, so their sum is
     # every non-blank comment-free character in it.
     "TOTALTEXT": lambda r: r["proof chars"] + r["def chars"] + r["wrapper chars"],
@@ -1169,6 +1288,8 @@ def emit_numbers():
         vals["ITREESDEFS"] = f"{cell(paco, 'defs'):,}"
         # The subset of those definitions that is about coinduction.
         vals["ITREESCOINDDEFS"] = f"{cell(paco, 'coind defs'):,}"
+        # The same count as COINDPROOFCOUNTPACO, under the name the prose uses.
+        vals["ITREESCOINDPROOFS"] = f"{cell(paco, 'coind proofs'):,}"
         # Proof text, definition text and tactic text together, which is the
         # whole development once comments and blank lines are gone.
         vals["ITREESCHARS"] = f"{sum(cell(paco, m) for m in

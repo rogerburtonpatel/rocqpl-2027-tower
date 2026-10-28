@@ -108,6 +108,18 @@ fixture: `Axiom` **is** counted although Rocq treats `Axiom` and `Parameter` as
 one command under two names. It appears twice in every corner, so it changes no
 delta.
 
+**Coinductive proofs are counted per proof, with helpers at both ends.**
+Added 2026-09-22. `COIND_TIERS` in `collect-data.py` classifies each proof by
+tokens in its statement or body. paco: entry points (`pcofix`, `ginit`,
+`einit`, `gcofix`, `ecofix`), other paco machinery, and monotonicity lemmas.
+Ports: `coinduction`, `tower`, `accumulate`, the `step` family, tower helpers
+about `Chain`/`elem`, and `monauto`/`mon` monotonicity. The last two tiers on
+each side are one another's counterparts, so both are counted, by Roger's
+decision. Without them the port reads **-17.8%** in characters. With them it
+reads **-16.9%**, 345,965 to 287,613, which is the owned number. Every proof is
+listed in `paper-data/coind-proofs.csv` with its tier. `\ITREESCOINDPROOFS`
+went from a hand-entered 212 to the measured 438.
+
 **Seven convenience tactics were moved from *Port* into *Optimize*.** `taul`,
 `taur`, `taus`, `genret`, `gentau`, `genvis` and `break_observe` call nothing
 library-facing and any development could have written them. They were inlined on
@@ -125,14 +137,15 @@ in `ITraceFacts.v` and `ITraceBind.v` needed `Eqit.` qualification.
 
 ### Output
 
-`--emit` rewrites the **117 macros it owns** in `cpp/paper/data/numbers.tex`.
-**Six stay hand-entered** and `--emit` prints them: `ITREESCOINDPROOFS`,
-`MONAUTOTOTAL`, `PATTERNSITES`, `TESTGROWTH`, `TESTSAFTER`, `TESTSBEFORE`.
+`--emit` rewrites the **213 macros it owns** in `cpp/paper/data/numbers.tex`.
+**Six stay hand-entered** and `--emit` prints them: `MONAUTOTOTAL`,
+`NEWRCADDEDBUSINESSFORSTEPANDCOIND`, `PATTERNSITES`, `TESTGROWTH`,
+`TESTSAFTER`, `TESTSBEFORE`.
 **Never hand-edit a macro `--emit` owns.**
 
-Six CSVs survive the cleanup. Five in `paper-data/` are written by the script
-and read back by its own `--emit`, and nothing else touches them: `corners.csv`,
-`deltas.csv` and `snippets.csv` on every full run, `libraries.csv` on
+Seven CSVs survive the cleanup. Six in `paper-data/` are written by the script,
+and nothing else touches them: `corners.csv`, `deltas.csv`, `snippets.csv` and
+`coind-proofs.csv` on every full run, `libraries.csv` on
 `--library`, `buildtime.csv` on `--buildtime`. One in `paper/data/`,
 `tactic-surface-initial.csv`, is the single chart that needs numeric columns a
 macro cannot supply.
@@ -156,7 +169,7 @@ comment leaves only trailing spaces. A character total is checkable by adding
 the column.
 
 `test_counting.py` is a table of hand counts per region plus whole-file
-invariants. **78 checks.** It sets `sys.dont_write_bytecode`, because a stale
+invariants. **97 checks.** It sets `sys.dont_write_bytecode`, because a stale
 `__pycache__` beside `collect-data.py` silently hid three mutations once.
 
 **Fourteen deliberate breakages of the script were run against the suite and all

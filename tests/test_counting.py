@@ -413,6 +413,81 @@ finally:
     shutil.rmtree(work, ignore_errors=True)
 
 
+# ================================== which proofs are coinductive
+# Hand counts per line. A header is the statement, a body runs from after it
+# to the Qed. Each side has its own token table, so the same text is counted
+# under both.
+def count_side(src, side):
+    with tempfile.NamedTemporaryFile("w", suffix=".v", delete=False) as f:
+        f.write(src)
+        path = f.name
+    try:
+        listing = []
+        got, _ = cd.count_file(path, set(), side, listing)
+        return got, listing
+    finally:
+        os.unlink(path)
+
+PORTED = """
+Lemma a : P.
+Proof. coinduction c CIH. Qed.
+Lemma b : P.
+Proof. unstep. Qed.
+Instance i : Proper (elem c) f.
+Proof. auto. Qed.
+Lemma d : P.
+Proof. monauto. Qed.
+Lemma e : P.
+Proof. auto. Qed.
+Lemma h : P.
+Proof. by_coinduction CIH. Qed.
+Definition step := 1.
+Lemma f : P.
+Proof. apply step. Qed.
+Lemma g : P.
+Proof. step in H. Qed.
+#[program] Instance j : Q.
+Next Obligation. tower induction. Qed.
+"""
+#   a  entry  12 + 30     b  step   12 + 19     i  chain  31 + 17
+#   d  mono   12 + 20     g  step   12 + 22     j  entry  26 + 38
+#   not: e (no token), h (by_coinduction is not a token), f (`step` here is
+#   the Definition above it, and not `step in`), and j's Next Obligation,
+#   which is j's own proof and not a second one.
+got, listing = count_side(PORTED, "ITREES")
+check("six ported proofs are coinductive", got["coind proofs"], 6)
+check("their headers are 105 characters", got["coind header chars"], 105)
+check("their bodies are 146 characters", got["coind body chars"], 146)
+check("each is listed once, with its tier",
+      [(r["statement"], r["tier"]) for r in listing],
+      [("Lemma a", "entry"), ("Lemma b", "step"), ("Instance i", "chain"),
+       ("Lemma d", "mono"), ("Lemma g", "step"), ("Instance j", "entry")])
+check("the listing adds up to the measure",
+      (sum(r["header chars"] for r in listing),
+       sum(r["body chars"] for r in listing)), (105, 146))
+
+PACOSRC = """
+Lemma a : P.
+Proof. pcofix CIH. Qed.
+Lemma b : P.
+Proof. gclo. Qed.
+Lemma c : monotone2 f.
+Proof. pmonauto. Qed.
+Lemma d : P.
+Proof. step. Qed.
+"""
+#   a  entry  12 + 23     b  helper  12 + 17     c  mono  22 + 21
+#   not: d, since step is not a paco token
+got, listing = count_side(PACOSRC, "PACO")
+check("three paco proofs are coinductive", got["coind proofs"], 3)
+check("with 46 header and 61 body characters",
+      (got["coind header chars"], got["coind body chars"]), (46, 61))
+check("and paco's tiers",
+      [r["tier"] for r in listing], ["entry", "helper", "mono"])
+check("the ported text under paco's table finds nothing",
+      count_side(PORTED, "PACO")[0]["coind proofs"], 0)
+
+
 # ==================================================================== done
 print(f"\n{RUN - len(FAILS)}/{RUN} passed")
 for f in FAILS:

@@ -1,0 +1,1981 @@
+corner,file,line,statement,tier,tokens,header chars,body chars
+paco,theories/Simple.v,310,Lemma eutt_vis,entry,efinal einit evis,109,108
+paco,theories/Basics/Utils.v,97,Lemma pacobot1,helper,paco1 paco1_mon pacobot1,97,60
+paco,theories/Basics/Utils.v,103,Lemma pacobot2,helper,paco2 paco2_mon pacobot2,124,64
+paco,theories/Core/KTreeFacts.v,43,Lemma bind_iter,entry,ebind ecofix einit etau,259,352
+paco,theories/Core/KTreeFacts.v,68,Lemma eq_itree_iter',entry,ginit gstep pcofix,343,187
+paco,theories/Core/KTreeFacts.v,85,Lemma eutt_iter',entry,ebind ecofix einit etau,331,171
+paco,theories/Core/KTreeFacts.v,104,Lemma eutt_iter'',entry,ebind ecofix einit etau,359,171
+paco,theories/Core/KTreeFacts.v,196,Instance IterNatural_ktree,entry,ebind ecofix einit etau,69,303
+paco,theories/Core/KTreeFacts.v,210,Lemma iter_dinatural_ktree,entry,ginit gstep pcofix,414,461
+paco,theories/Core/KTreeFacts.v,279,Lemma iter_codiagonal_ktree,entry,ginit gstep pcofix,252,731
+paco,theories/Core/KTreeFacts.v,331,Lemma cat_iter,entry,ebase ebind ecofix einit eret etau euttG,192,764
+paco,theories/Eq/Eqit.v,119,Lemma eqitF_mono,mono,monotone2,170,49
+paco,theories/Eq/Eqit.v,129,Lemma eqit__mono,mono,monotone2,81,55
+paco,theories/Eq/Eqit.v,134,Lemma eqit_idclo_mono,mono,monotone2,74,29
+paco,theories/Eq/Eqit.v,224,Lemma fold_eqitF,helper,upaco2,227,41
+paco,theories/Eq/Eqit.v,279,Instance eqit_Proper_R,entry,pclearbot pcofix pinversion pstep punfold,144,678
+paco,theories/Eq/Eqit.v,321,Lemma eqit_flip,entry,pclearbot pcofix pstep punfold,143,125
+paco,theories/Eq/Eqit.v,329,Lemma eqit_mon,entry,pclearbot pcofix pstep punfold,150,125
+paco,theories/Eq/Eqit.v,385,Lemma eqitC_wcompat,helper,gclo gpaco2_clo monotone2 pclearbot punfold,174,1286
+paco,theories/Eq/Eqit.v,436,Lemma eqit_clo_trans,helper,gclo gupaco2 monotone2,198,67
+paco,theories/Eq/Eqit.v,487,Instance Reflexive_eqit_gen,entry,gpaco2 gstep pcofix,161,92
+paco,theories/Eq/Eqit.v,494,Instance Reflexive_eqit,entry,ginit,91,62
+paco,theories/Eq/Eqit.v,505,Instance eq_sub_euttge,entry,ginit gstep pclearbot pcofix punfold,78,166
+paco,theories/Eq/Eqit.v,513,Instance euttge_sub_eutt,entry,ginit gstep pclearbot pcofix punfold,76,151
+paco,theories/Eq/Eqit.v,561,Instance Reflexive_eqit_gen_eq,helper,gpaco2,148,42
+paco,theories/Eq/Eqit.v,579,Instance eqit_observe,helper,punfold,96,50
+paco,theories/Eq/Eqit.v,585,Instance eqit_tauF,helper,pstep,92,50
+paco,theories/Eq/Eqit.v,591,Instance eqit_VisF,helper,pstep,124,88
+paco,theories/Eq/Eqit.v,597,Instance observing_sub_eqit,helper,pstep,81,126
+paco,theories/Eq/Eqit.v,619,Lemma eqitree_inv_Ret_r,helper,punfold,83,57
+paco,theories/Eq/Eqit.v,625,Lemma eqitree_inv_Vis_r,helper,pclearbot punfold,144,144
+paco,theories/Eq/Eqit.v,633,Lemma eqitree_inv_Tau_r,helper,pclearbot punfold,106,68
+paco,theories/Eq/Eqit.v,639,Lemma eqit_inv_Ret,helper,punfold,98,42
+paco,theories/Eq/Eqit.v,646,Lemma eqit_inv_Vis_weak,helper,pclearbot punfold,220,158
+paco,theories/Eq/Eqit.v,657,Lemma eqit_inv_Vis,helper,pclearbot punfold,193,90
+paco,theories/Eq/Eqit.v,665,Lemma eqit_inv_Tau_l,helper,pclearbot pstep pstep_reverse punfold punfold_reverse,106,327
+paco,theories/Eq/Eqit.v,676,Lemma eqit_inv_Tau_r,helper,pclearbot pstep pstep_reverse punfold punfold_reverse,106,327
+paco,theories/Eq/Eqit.v,687,Lemma eqit_inv_Tau,helper,pclearbot pstep pstep_reverse punfold,109,550
+paco,theories/Eq/Eqit.v,725,Lemma eqit_inv,helper,pclearbot punfold,59,579
+paco,theories/Eq/Eqit.v,753,Lemma eqit_Tau_l,helper,pstep punfold,123,56
+paco,theories/Eq/Eqit.v,759,Lemma eqit_Tau_r,helper,pstep punfold,123,56
+paco,theories/Eq/Eqit.v,778,Lemma simpobs,helper,pstep pstep_reverse,72,95
+paco,theories/Eq/Eqit.v,796,Lemma eqit_trans,entry,pclearbot pcofix pstep pstep_reverse punfold,182,1505
+paco,theories/Eq/Eqit.v,870,Instance geuttgen_cong_eqit,helper,gpaco2,312,161
+paco,theories/Eq/Eqit.v,881,Instance geuttgen_cong_eqit_eq,helper,gpaco2,175,58
+paco,theories/Eq/Eqit.v,888,Instance geuttge_cong_euttge,helper,gpaco2,315,63
+paco,theories/Eq/Eqit.v,897,Instance geuttge_cong_euttge_eq,helper,gpaco2,178,59
+paco,theories/Eq/Eqit.v,904,Instance geutt_cong_euttge,helper,gpaco2,309,63
+paco,theories/Eq/Eqit.v,913,Instance geutt_cong_euttge_eq,helper,gpaco2,172,57
+paco,theories/Eq/Eqit.v,920,Instance eqitgen_cong_eqit,entry,gfinal ginit,271,73
+paco,theories/Eq/Eqit.v,929,Instance eqitgen_cong_eqit_eq,entry,gfinal ginit,134,55
+paco,theories/Eq/Eqit.v,955,Lemma tau_eutt_RR_l,helper,pstep punfold,144,156
+paco,theories/Eq/Eqit.v,965,Lemma tau_eqit_RR_l,helper,pstep punfold,165,59
+paco,theories/Eq/Eqit.v,972,Lemma tau_eutt_RR_r,helper,pstep punfold,144,148
+paco,theories/Eq/Eqit.v,982,Lemma eutt_inv_Ret_l,helper,punfold,82,250
+paco,theories/Eq/Eqit.v,992,Lemma eutt_inv_Ret_r,helper,punfold,82,250
+paco,theories/Eq/Eqit.v,1029,Lemma bind_trigger,helper,pstep,113,89
+paco,theories/Eq/Eqit.v,1061,Lemma eqit_Tau,helper,pclearbot pstep punfold,114,306
+paco,theories/Eq/Eqit.v,1074,Lemma eqit_Vis_gen,helper,pstep,208,75
+paco,theories/Eq/Eqit.v,1090,Lemma eqit_Ret,helper,pstep punfold,94,91
+paco,theories/Eq/Eqit.v,1109,Lemma eqit_clo_bind,entry,gstep gupaco2 monotone2 pclearbot pcofix punfold,210,819
+paco,theories/Eq/Eqit.v,1135,Lemma eutt_clo_bind,entry,gfinal ginit,174,113
+paco,theories/Eq/Eqit.v,1161,Lemma eqit_bind',entry,ginit,239,93
+paco,theories/Eq/Eqit.v,1196,Lemma eqit_map,helper,pstep,224,93
+paco,theories/Eq/Eqit.v,1217,Lemma bind_ret_r,entry,ginit gstep pcofix,79,163
+paco,theories/Eq/Eqit.v,1235,Lemma bind_bind,entry,ginit gstep pcofix,167,306
+paco,theories/Eq/Eqit.v,1336,Lemma eqit_inv_bind_ret,helper,punfold,233,866
+paco,theories/Eq/Eqit.v,1400,Lemma eqit_inv_bind_vis,helper,pclearbot punfold,381,1178
+paco,theories/Eq/Eqit.v,1461,Lemma eqit_inv_bind_tau,helper,pclearbot punfold,325,1256
+paco,theories/Eq/Eqit.v,1517,Lemma eutt_Ret_spin_abs,helper,punfold,117,237
+paco,theories/Eq/Eqit.v,1532,Lemma eutt_spin_Ret_abs,helper,punfold,117,237
+paco,theories/Eq/Eqit.v,1547,Lemma eutt_Vis_spin_abs,helper,punfold,145,239
+paco,theories/Eq/Eqit.v,1562,Lemma eutt_spin_Vis_abs,helper,punfold,145,239
+paco,theories/Eq/EuttExtras.v,13,Lemma paco2_eqit_refl,helper,paco2 paco2_eqit_refl paco2_mon,90,108
+paco,theories/Eq/Paco2.v,13,Lemma paco2_accF,helper,paco2 paco2_acc paco2_accF,342,257
+paco,theories/Eq/Paco2.v,32,Lemma gpaco2_accF,helper,gpaco2 gpaco2_accF gpaco2_cofix monotone2,414,255
+paco,theories/Eq/Rutt.v,76,Lemma rutt_monot,mono,monotone2,35,59
+paco,theories/Eq/Rutt.v,119,Lemma fold_ruttF,helper,upaco2,153,41
+paco,theories/Eq/Rutt.v,155,Lemma rutt_Ret,helper,pstep,106,45
+paco,theories/Eq/Rutt.v,160,Lemma rutt_inv_Ret,helper,punfold,72,42
+paco,theories/Eq/Rutt.v,166,Lemma rutt_inv_Ret_l,helper,punfold,94,363
+paco,theories/Eq/Rutt.v,177,Lemma rutt_inv_Ret_r,helper,punfold,94,363
+paco,theories/Eq/Rutt.v,188,Lemma rutt_inv_Tau_l,helper,pclearbot pstep pstep_reverse punfold punfold_reverse,83,327
+paco,theories/Eq/Rutt.v,199,Lemma rutt_add_Tau_l,helper,pstep_reverse,83,62
+paco,theories/Eq/Rutt.v,205,Lemma rutt_inv_Tau_r,helper,pclearbot pstep pstep_reverse punfold,83,262
+paco,theories/Eq/Rutt.v,215,Lemma rutt_add_Tau_r,helper,pstep_reverse,83,62
+paco,theories/Eq/Rutt.v,227,Lemma rutt_Vis,helper,pstep,226,78
+paco,theories/Eq/Rutt.v,237,Lemma rutt_inv_Vis_l,helper,pclearbot punfold,209,551
+paco,theories/Eq/Rutt.v,256,Lemma rutt_inv_Vis_r,helper,pclearbot punfold,211,551
+paco,theories/Eq/Rutt.v,275,Lemma rutt_inv_Vis,helper,pclearbot punfold,212,122
+paco,theories/Eq/Rutt.v,324,Lemma euttge_trans_clo_wcompat,helper,gclo gpaco2_clo pclearbot punfold,216,1522
+paco,theories/Eq/Rutt.v,363,Instance grutt_cong_eqit,helper,gclo gpaco2,443,103
+paco,theories/Eq/Rutt.v,374,Instance grutt_cong_euttge,helper,gclo gpaco2,438,50
+paco,theories/Eq/Rutt.v,386,Instance grutt_cong_eqit_eq,helper,gpaco2,303,49
+paco,theories/Eq/Rutt.v,394,Instance grutt_cong_euttge_eq,helper,gpaco2,301,51
+paco,theories/Eq/RuttFacts.v,98,Lemma rutt_flip,entry,pclearbot pcofix pstep punfold,158,490
+paco,theories/Eq/RuttFacts.v,115,Instance rutt_Proper_R,entry,pclearbot pcofix pstep punfold,130,962
+paco,theories/Eq/RuttFacts.v,149,Instance rutt_Proper_R2,entry,gclo ginit,149,608
+paco,theories/Eq/RuttFacts.v,175,Lemma rutt_cong_eutt,entry,gcofix gfinal ginit paco2_mon_bot pclearbot pstep punfold,154,2282
+paco,theories/Eq/RuttFacts.v,290,Lemma rutt_clo_bind,entry,gclo gcofix gstep gupaco2 pclearbot punfold,89,724
+paco,theories/Eq/RuttFacts.v,313,Lemma rutt_bind,entry,gfinal ginit gpaco2_uclo,323,153
+paco,theories/Eq/RuttFacts.v,341,Lemma interp_mrec_rutt,entry,gcofix gfinal ginit gstep pclearbot punfold,266,1137
+paco,theories/Eq/SimUpToTaus.v,76,Lemma monotone_suttF,mono,monotone2,51,63
+paco,theories/Eq/SimUpToTaus.v,92,Lemma sutt_inv_vis,helper,pclearbot pstep punfold,175,95
+paco,theories/Eq/SimUpToTaus.v,101,Lemma sutt_tau_right,helper,pstep punfold,135,81
+paco,theories/Eq/SimUpToTaus.v,111,Lemma sutt_tau_left,helper,pstep punfold,134,92
+paco,theories/Eq/SimUpToTaus.v,121,Lemma sutt_elim_tau_right,entry,pclearbot pcofix pstep punfold upaco2_mon_bot,138,176
+paco,theories/Eq/SimUpToTaus.v,133,Lemma suttF_inv_tau_left,helper,pclearbot punfold upaco2,189,150
+paco,theories/Eq/SimUpToTaus.v,144,Lemma sutt_inv_tau_left,helper,pstep punfold,136,87
+paco,theories/Eq/SimUpToTaus.v,154,Theorem sutt_eutt,entry,pclearbot pcofix pstep punfold,151,807
+paco,theories/Eq/SimUpToTaus.v,176,Theorem eutt_sutt,entry,pclearbot pcofix pstep punfold,127,120
+paco,theories/Eq/SimUpToTaus.v,186,Lemma sutt_bind',entry,pclearbot pcofix pstep punfold upaco2_mon_bot,229,344
+paco,theories/Eq/SimUpToTaus.v,205,Instance Proper_sutt,entry,pclearbot pcofix pstep punfold,136,597
+paco,theories/Eq/UpToTaus.v,122,Lemma euttVC_mon,helper,gupaco2_mon monotone2,42,109
+paco,theories/Eq/UpToTaus.v,132,Lemma euttVC_compat,helper,gclo gupaco2_mon,81,193
+paco,theories/Eq/UpToTaus.v,143,Lemma euttVC_id,helper,gbase,36,68
+paco,theories/Eq/UpToTaus.v,159,Instance geuttG_cong_euttge,helper,gpaco2,173,79
+paco,theories/Eq/UpToTaus.v,167,Instance geuttG_cong_eq,helper,gpaco2,173,110
+paco,theories/Eq/UpToTaus.v,176,Lemma eqit_ret_gen,helper,pstep punfold,107,152
+paco,theories/Eq/UpToTaus.v,199,Lemma rclo_flip,mono,monotone2,182,71
+paco,theories/Eq/UpToTaus.v,219,Lemma euttVC_flip,entry,gbase gclo gstep gupaco2_mon pcofix,94,384
+paco,theories/Eq/UpToTaus.v,236,Lemma euttG_flip,entry,euttG_flip gupaco2 pcofix pstep punfold,192,522
+paco,theories/Eq/UpToTaus.v,300,Lemma transL_closed,entry,gbase gclo gfinal gpaco2_dist gstep gupaco2 monotone2 paco2 paco2_mon pclearbot pcofix punfold,328,3476
+paco,theories/Eq/UpToTaus.v,421,Lemma euttG_transU_aux,helper,euttG_flip euttG_transU_aux gupaco2,193,315
+paco,theories/Eq/UpToTaus.v,435,Lemma euttVC_gen,entry,euttG_transU_aux gbase gclo gstep gupaco gupaco2 gupaco2_mon gupaco2_mon_gen pcofix,140,689
+paco,theories/Eq/UpToTaus.v,458,Lemma euttG_gen,helper,euttG euttG_gen gpaco2_gen_guard,96,75
+paco,theories/Eq/UpToTaus.v,465,Lemma euttG_cofix_aux,entry,euttG euttG_cofix_aux euttG_gen gbase gclo gfinal gpaco gpaco2 gpaco2_dist gstep gupaco2_mon paco2_mon pcofix punfold upaco2,115,1076
+paco,theories/Eq/UpToTaus.v,508,Lemma euttG_cofix,helper,euttG euttG_cofix euttG_cofix_aux,178,59
+paco,theories/Eq/UpToTaus.v,516,Lemma euttG_accF,helper,euttG euttG_accF euttG_cofix,283,159
+paco,theories/Eq/UpToTaus.v,527,Lemma euttG_ret,helper,euttG euttG_ret gstep,90,51
+paco,theories/Eq/UpToTaus.v,533,Lemma euttG_bind,helper,euttG euttG_bind,102,105
+paco,theories/Eq/UpToTaus.v,541,Lemma euttG_transD,helper,euttG euttG_transD,108,98
+paco,theories/Eq/UpToTaus.v,551,Lemma euttG_transU,helper,euttG euttG_gen euttG_transU euttG_transU_aux gpaco2_mon gupaco2,100,352
+paco,theories/Eq/UpToTaus.v,563,Lemma euttG_drop,helper,euttG euttG_drop euttG_gen gpaco2_mon,86,132
+paco,theories/Eq/UpToTaus.v,572,Lemma euttG_tau,helper,euttG euttG_gen euttG_tau gpaco2_mon gstep,105,151
+paco,theories/Eq/UpToTaus.v,582,Lemma euttG_vis,helper,euttG euttG_vis gpaco2_clo gpaco2_mon_gen gstep,140,269
+paco,theories/Eq/UpToTaus.v,592,Lemma euttG_vis_gen,helper,euttG euttG_vis_gen gpaco2_clo gpaco2_mon_gen gstep,179,311
+paco,theories/Eq/UpToTaus.v,605,Lemma euttG_base,helper,euttG euttG_base gbase,91,72
+paco,theories/Eq/UpToTaus.v,616,Lemma euttG_le_eutt,entry,euttG euttG_le_eutt euttG_transU_aux gfinal ginit gpaco2_init gpaco2_mon gupaco gupaco2_mon_gen paco2 pclearbot pcofix pstep punfold,58,618
+paco,theories/Eq/UpToTaus.v,639,Lemma eutt_le_euttG,helper,euttG paco2_mon_bot,62,140
+paco,theories/Eq/UpToTaus.v,680,Instance euttG_reflexive,helper,efinal euttG euttG_reflexive,92,43
+paco,theories/Eq/UpToTaus.v,687,Instance euttG_cong_eutt,helper,euttG euttG_cong_eutt euttG_transU,127,81
+paco,theories/Eq/UpToTaus.v,695,Instance euttG_cong_euttge,helper,euttG euttG_cong_euttge euttG_transD,139,81
+paco,theories/Eq/UpToTaus.v,703,Instance euttG_cong_eq,helper,euttG euttG_cong_eq euttG_cong_euttge,139,84
+paco,theories/Eq/UpToTaus.v,711,Instance eutt_cong_eutt,entry,efinal einit,117,48
+paco,theories/Eq/UpToTaus.v,719,Instance eutt_cong_euttge,entry,efinal einit,123,48
+paco,theories/Eq/UpToTaus.v,727,Instance eutt_cong_eq,entry,efinal einit,123,48
+paco,theories/Eq/UpToTaus.v,771,Lemma eutt_conj,entry,ebase ecofix einit estep euttG_vis pclearbot punfold,127,1028
+paco,theories/Eq/UpToTaus.v,859,Lemma eutt_sub_self,entry,gcofix gfinal ginit gstep pclearbot punfold,122,774
+paco,theories/Events/ExceptionFacts.v,53,Instance proper_eqitree_try_catch,entry,gcofix gfinal ginit gstep paco2_mon pinversion,152,620
+paco,theories/Events/ExceptionFacts.v,67,Instance proper_eutt_try_catch,entry,gcofix gfinal ginit gstep paco2_mon pclearbot punfold,137,859
+paco,theories/Events/ExceptionFacts.v,85,Instance proper_eqitree_throw_prefix,entry,gcofix gfinal ginit gstep pclearbot punfold,119,881
+paco,theories/Events/ExceptionFacts.v,128,Lemma try_catch_throw_prefix_nop,entry,gcofix gfinal ginit gstep,151,627
+paco,theories/Events/ExceptionFacts.v,145,Lemma throw_prefix_bind_decomp,entry,gcofix gfinal ginit gstep,222,591
+paco,theories/Events/ExceptionFacts.v,164,Lemma try_catch_to_throw_prefix,entry,gcofix gfinal ginit gstep paco2_mon,248,757
+paco,theories/Events/ExceptionFacts.v,185,Lemma throw_prefix_of_try_catch,entry,gcofix gfinal ginit gstep paco2_mon,260,829
+paco,theories/Events/ExceptionFacts.v,204,Lemma throw_prefix_bind,entry,gcofix gfinal ginit gstep paco2_mon,266,792
+paco,theories/Events/ExceptionFacts.v,225,Lemma throw_prefix_iter,entry,gcofix gfinal ginit gstep,342,1674
+paco,theories/Events/FailFacts.v,148,Instance interp_fail_eq_itree,entry,ginit gstep pclearbot pcofix punfold,171,333
+paco,theories/Events/FailFacts.v,171,Instance interp_fail_eutt,entry,ebase ebind ecofix einit eret estep pclearbot punfold,140,395
+paco,theories/Events/FailFacts.v,247,Lemma interp_fail_bind,entry,ginit gstep pcofix,247,469
+paco,theories/Events/FailFacts.v,272,Lemma interp_failure_bind',entry,ginit gstep pcofix,189,469
+paco,theories/Events/MapDefaultFacts.v,177,Lemma interp_map_id,entry,gbase ginit gstep pcofix,109,638
+paco,theories/Events/MapDefaultFacts.v,201,Instance interp_map_proper,entry,ebase ebind ecofix einit eret estep etau pclearbot pstep punfold,145,640
+paco,theories/Events/StateFacts.v,58,Instance eq_itree_interp_state,entry,ginit gstep pclearbot pcofix punfold,163,352
+paco,theories/Events/StateFacts.v,120,Lemma interp_state_bind,entry,gbase ginit gstep pcofix,253,436
+paco,theories/Events/StateFacts.v,148,Instance eutt_interp_state,entry,ebase ebind ecofix einit eret etau pclearbot punfold,199,347
+paco,theories/Events/StateFacts.v,167,Instance eutt_interp_state_eq,entry,ebase ebind ecofix einit eret etau pclearbot punfold,185,346
+paco,theories/Events/StateFacts.v,187,Lemma eutt_interp_state_aloop,entry,ebind ecofix einit,517,264
+paco,theories/Events/StateFacts.v,232,Lemma eutt_eq_interp_state_iter,entry,gcofix ginit gstep,196,402
+paco,theories/Events/StateFacts.v,251,Lemma eutt_interp_state_loop,helper,pstep,451,570
+paco,theories/Events/StateFacts.v,286,Lemma interp_state_iter,entry,ginit gstep pcofix,275,404
+paco,theories/Events/StateFacts.v,318,Lemma interp_state_iter'_eutt,entry,gcofix ginit gstep,255,403
+paco,theories/Interp/HandlerFacts.v,128,Instance IterNatural_Handler,entry,ebind ecofix einit estep etau,56,1721
+paco,theories/Interp/HandlerFacts.v,222,Theorem interleaved_mrec,entry,ebase ecofix einit estep etau evis,157,1365
+paco,theories/Interp/HandlerFacts.v,300,Instance IterCodiagonal_Handler,entry,ecofix einit estep etau,62,1618
+paco,theories/Interp/InterpFacts.v,114,Instance eq_itree_interp,entry,ginit gstep pclearbot pcofix punfold,129,318
+paco,theories/Interp/InterpFacts.v,140,Instance eutt_interp,entry,ginit gstep pclearbot pcofix punfold,129,408
+paco,theories/Interp/InterpFacts.v,161,Instance euttge_interp,entry,ginit gstep pclearbot pcofix punfold,198,381
+paco,theories/Interp/InterpFacts.v,183,Instance eutt_interp',entry,ebase ebind ecofix einit estep pclearbot punfold,164,294
+paco,theories/Interp/InterpFacts.v,230,Lemma interp_bind,entry,ginit gstep pcofix,161,375
+paco,theories/Interp/InterpFacts.v,251,Lemma interp_id_h,entry,ginit gstep pcofix,62,258
+paco,theories/Interp/InterpFacts.v,262,Lemma interp_trigger_h,entry,ecofix einit estep evis,73,234
+paco,theories/Interp/InterpFacts.v,275,Theorem interp_interp,entry,ginit gstep pcofix,154,360
+paco,theories/Interp/InterpFacts.v,295,Lemma interp_translate,entry,gbase ginit gstep pcofix,145,317
+paco,theories/Interp/InterpFacts.v,311,Lemma translate_to_interp,entry,ecofix einit estep evis,124,232
+paco,theories/Interp/InterpFacts.v,322,Lemma interp_forever,entry,ginit gstep pcofix,130,233
+paco,theories/Interp/InterpFacts.v,336,Lemma interp_iter',entry,ginit gstep pcofix,211,260
+paco,theories/Interp/InterpFacts.v,363,Lemma interp_iter'_eutt,entry,gcofix ginit gstep,198,256
+paco,theories/Interp/RecursionFacts.v,58,Lemma unfold_interp_mrec,helper,pstep,96,280
+paco,theories/Interp/RecursionFacts.v,83,Instance eq_itree_mrec,entry,gbase ginit gstep pclearbot pcofix punfold,97,324
+paco,theories/Interp/RecursionFacts.v,95,Theorem interp_mrec_bind,entry,ginit gstep pcofix,167,397
+paco,theories/Interp/RecursionFacts.v,112,Theorem interp_mrec_trigger,helper,pstep,104,211
+paco,theories/Interp/RecursionFacts.v,124,Theorem interp_mrec_as_interp,entry,ginit gstep pcofix,97,566
+paco,theories/Interp/RecursionFacts.v,156,Theorem unfold_interp_mrec_h,entry,ginit gstep pcofix,128,765
+paco,theories/Interp/RecursionFacts.v,186,Instance Proper_interp_mrec,entry,gfinal ginit gstep pclearbot pcofix punfold,220,393
+paco,theories/Interp/RecursionFacts.v,230,Instance euttge_interp_mrec,entry,gfinal ginit gstep pclearbot pcofix punfold,228,373
+paco,theories/Interp/Traces.v,82,Lemma sutt_trace_incl,helper,pclearbot punfold,91,998
+paco,theories/Interp/Traces.v,133,Lemma trace_incl_sutt,entry,pcofix pstep,91,1429
+paco,theories/Interp/Traces.v,178,Lemma trace_eq_eutt,entry,pclearbot pcofix pstep punfold,81,325
+paco,theories/Interp/TranslateFacts.v,69,Instance eq_itree_translate',entry,ginit gstep pclearbot pcofix punfold,97,268
+paco,theories/Interp/TranslateFacts.v,93,Lemma translate_bind,entry,ginit gstep pcofix,164,309
+paco,theories/Interp/TranslateFacts.v,110,Lemma translate_id,entry,gbase ginit gstep pcofix,73,276
+paco,theories/Interp/TranslateFacts.v,128,Lemma translate_cmpE,entry,gbase ginit gstep pcofix,136,237
+paco,theories/Interp/TranslateFacts.v,170,Instance eq_itree_translate,entry,ginit gstep pclearbot pcofix punfold,125,302
+paco,theories/Interp/TranslateFacts.v,186,Instance eutt_translate,entry,ginit gstep pclearbot pcofix punfold,117,391
+paco,theories/Interp/TranslateFacts.v,214,Lemma eutt_translate_gen,entry,ebase ecofix einit estep pclearbot punfold,164,317
+paco,theories/Interp/TranslateFacts.v,242,Lemma translate_Vis_inv,helper,punfold,189,400
+paco,theories/Props/Cofinite.v,11,Theorem not_all_infinite_any_finite,helper,pclearbot punfold,99,180
+paco,theories/Props/Cofinite.v,19,Theorem not_any_infinite_all_finite,helper,pclearbot punfold,99,215
+paco,theories/Props/EuttNoRet.v,28,Lemma euttNoRet_spin,entry,pcofix,102,72
+paco,theories/Props/EuttNoRet.v,34,Lemma noret_bind_nop,entry,ecofix einit etau evis pinversion,139,355
+paco,theories/Props/EuttNoRet.v,54,Lemma all_infinite_euttNoRet,entry,pclearbot pcofix pinversion pstep punfold,175,1004
+paco,theories/Props/EuttNoRet.v,85,Lemma euttNoRet_all_infinite,entry,pclearbot pcofix punfold,139,366
+paco,theories/Props/EuttNoRet.v,100,Lemma euttNoRet_sym,entry,pclearbot pcofix punfold,130,346
+paco,theories/Props/Finite.v,178,Lemma all_finite_eutt_l,helper,pclearbot punfold,114,695
+paco,theories/Props/Finite.v,221,Lemma any_finite_eutt_l,helper,pclearbot punfold,114,701
+paco,theories/Props/HasPost.v,234,Lemma eutt_eq_itree,entry,pclearbot pcofix punfold,101,471
+paco,theories/Props/Infinite.v,46,Lemma any_infiniteF__mono,mono,monotone1,64,61
+paco,theories/Props/Infinite.v,56,Instance any_infinite_proper_eutt,entry,pclearbot pcofix punfold,97,942
+paco,theories/Props/Infinite.v,88,Theorem spin_infinite,entry,pcofix,59,87
+paco,theories/Props/Infinite.v,109,Lemma all_infiniteF_mono',mono,monotone1,65,77
+paco,theories/Props/Infinite.v,142,Instance eutt_proper_all_infinite,entry,pclearbot pcofix punfold,97,969
+paco,theories/Props/Infinite.v,171,Lemma not_converge_to_all_infinite,entry,pcofix,139,434
+paco,theories/Props/Infinite.v,194,Lemma all_infinite_not_converge,helper,pinversion,132,152
+paco,theories/Props/Infinite.v,215,Lemma no_infinite_ret,helper,pinversion,113,63
+paco,theories/Props/Leaf.v,107,Lemma Leaf_eutt_l,helper,pclearbot punfold,121,1021
+paco,theories/Props/Leaf.v,223,Lemma eqit_Leaf_clo_bind,entry,gbase gcofix gstep gupaco2 monotone2 pclearbot punfold,243,941
+paco,theories/Props/Leaf.v,266,Lemma eqit_clo_bind_gen,entry,gfinal ginit,351,129
+paco,theories/Props/Leaf.v,335,Lemma has_post_Leaf_equiv,entry,pcofix pstep,91,340
+paco,theories/Props/Leaf.v,445,Lemma Leaf_interp_subtree_inv,entry,gcofix gfinal ginit gstep,131,434
+paco,theories/Props/Leaf.v,459,Lemma Leaf_interp_state_subtree_inv,entry,gcofix gfinal ginit gstep,171,453
+paco,extra/IForest.v,156,Lemma interp_iforest__mono,mono,monotone2,89,63
+paco,extra/IForest.v,168,Lemma interp_iforest_ret,helper,pinversion pstep,132,508
+paco,extra/IForest.v,208,Instance interp_iforest_Proper,entry,pclearbot pcofix pstep punfold,159,686
+paco,extra/IForest.v,237,Instance interp_iforest_Proper2,entry,pclearbot pcofix pstep punfold,156,686
+paco,extra/IForest.v,282,Instance interp_iforest_Proper3,entry,pclearbot pcofix pstep punfold,144,1579
+paco,extra/IForest.v,339,Lemma interp_iforest_correct_exec,entry,pcofix pstep,206,713
+paco,extra/IForest.v,373,Instance interp_iforest_Proper_eq,entry,pclearbot pcofix pinversion pstep punfold,228,779
+paco,extra/IForest.v,426,Lemma eutt_Leaf_,entry,gcofix gfinal ginit gstep,151,371
+paco,extra/IForest.v,452,Lemma interp_iforest_trigger,helper,pclearbot pinversion pstep,205,1203
+paco,extra/IForest.v,504,Lemma interp_iforest_spin_accepts_anything,entry,pcofix pstep,142,76
+paco,extra/IForest.v,514,Lemma interp_iforest_tau,helper,pinversion pstep,180,196
+paco,extra/IForest.v,531,Lemma interp_iforest_ret_inv,helper,punfold,173,73
+paco,extra/IForest.v,544,Lemma interp_iforest_vis_inv,helper,punfold,237,140
+paco,extra/IForest.v,562,Lemma interp_iforest_tau_inv,helper,pclearbot punfold,175,75
+paco,extra/IForest.v,637,Lemma eqit_Leaf_clo_bind,entry,gbase gcofix gstep gupaco2 monotone2 pclearbot punfold,243,1223
+paco,extra/IForest.v,688,Lemma eqit_Leaf_bind',entry,ginit,219,110
+paco,extra/IForest.v,698,Lemma eqit_Leaf_bind'',entry,ginit,263,110
+paco,extra/IForest.v,708,Lemma eutt_ret_vis_abs,helper,punfold,83,34
+paco,extra/IForest.v,1026,Lemma eutt_EQ_REL_Reflexive_,entry,gbase gcofix ginit gstep,98,561
+paco,extra/Dijkstra/DelaySpecMonad.v,113,Instance DelaySpecMonadLaws,helper,pinversion,69,128
+paco,extra/Dijkstra/DelaySpecMonad.v,206,Lemma iter_inl_spin,entry,ecofix einit etau pinversion,140,246
+paco,extra/Dijkstra/ITreeDijkstra.v,198,Lemma is_inf_monot,mono,monotone1,48,69
+paco,extra/Dijkstra/ITreeDijkstra.v,226,Lemma bisim_monot,mono,monotone2,46,69
+paco,extra/Dijkstra/ITreeDijkstra.v,233,Instance bisim_equiv,entry,pcofix pinversion,50,403
+paco,extra/Dijkstra/ITreeDijkstra.v,248,Instance proper_bisim_app,entry,pacobot2 pcofix pinversion,74,270
+paco,extra/Dijkstra/ITreeDijkstra.v,257,Instance proper_bisim_inf_imp,entry,pclearbot pcofix punfold,70,295
+paco,extra/Dijkstra/ITreeDijkstra.v,274,Lemma app_inf,entry,pcofix pinversion,88,145
+paco,extra/Dijkstra/ITreeDijkstra.v,290,Lemma forall_stream_monot,mono,monotone1,84,68
+paco,extra/Dijkstra/ITreeDijkstra.v,309,Lemma inf_many_monot,mono,monotone1,74,69
+paco,extra/Dijkstra/ITreeDijkstra.v,318,Lemma inf_many_inf,entry,pclearbot pcofix punfold,95,141
+paco,extra/Dijkstra/ITreeDijkstra.v,327,Lemma inf_and_forall,entry,pclearbot pcofix punfold,118,277
+paco,extra/Dijkstra/ITreeDijkstra.v,367,Lemma eqitE_monot,mono,monotone2,73,98
+paco,extra/Dijkstra/ITreeDijkstra.v,391,Lemma eventless_monot,mono,monotone1,60,69
+paco,extra/Dijkstra/ITreeDijkstra.v,398,Instance proper_eventless_imp,entry,pclearbot pcofix punfold,84,672
+paco,extra/Dijkstra/ITreeDijkstra.v,425,Lemma eutt_eventless,entry,pclearbot pcofix pinversion punfold,174,802
+paco,extra/Dijkstra/ITreeDijkstra.v,451,Lemma eventless_div,entry,pclearbot pcofix pinversion punfold,104,375
+paco,extra/Dijkstra/ITreeDijkstra.v,467,Lemma eventless_ret,helper,pinversion,109,80
+paco,extra/Dijkstra/ITreeDijkstra.v,475,Lemma eqitE_imp_eutt,entry,pclearbot pcofix punfold,155,173
+paco,extra/Dijkstra/ITreeDijkstra.v,485,Lemma eqitE_imp_eventlessl,entry,pclearbot pcofix punfold,165,165
+paco,extra/Dijkstra/ITreeDijkstra.v,497,Lemma eqitE_imp_eventlessr,entry,pclearbot pcofix punfold,165,165
+paco,extra/Dijkstra/ITreeDijkstra.v,509,Lemma eventless_spin,entry,pcofix,90,76
+paco,extra/Dijkstra/ITreeDijkstra.v,526,Lemma remove_events_eventless_equivE,entry,pcofix pinversion,147,214
+paco,extra/Dijkstra/ITreeDijkstra.v,537,Lemma remove_events_eventless,entry,pacobot1 pcofix,125,223
+paco,extra/Dijkstra/ITreeDijkstra.v,548,Lemma delay_eventless,entry,pcofix,68,100
+paco,extra/Dijkstra/ITreeDijkstra.v,557,Lemma eqitE_inv_Tau,entry,paco2_mon pclearbot pcofix punfold,173,420
+paco,extra/Dijkstra/ITreeDijkstra.v,573,Lemma inv_remove_events,entry,pclearbot pcofix pinversion punfold,203,1961
+paco,extra/Dijkstra/ITreeDijkstra.v,629,Lemma remove_events_eqitE,entry,pclearbot pcofix punfold,224,196
+paco,extra/Dijkstra/ITreeDijkstra.v,663,Lemma equivE_sym,entry,pclearbot pcofix punfold,124,157
+paco,extra/Dijkstra/ITreeDijkstra.v,760,Lemma bind_ret_failure,helper,pinversion punfold,104,351
+paco,extra/Dijkstra/IterRel.v,27,Lemma not_wf_F_mono',mono,monotone1,42,51
+paco,extra/Dijkstra/IterRel.v,41,Lemma neg_wf_from_not_wf_from_l,entry,pcofix,79,401
+paco,extra/Dijkstra/IterRel.v,56,Lemma neg_wf_from_not_wf_from_r,helper,pclearbot punfold,80,238
+paco,extra/Dijkstra/IterRel.v,78,Lemma intro_not_wf,entry,pcofix,161,151
+paco,extra/Dijkstra/PureITreeBasics.v,27,Lemma spin_bind,entry,pcofix,104,91
+paco,extra/Dijkstra/PureITreeBasics.v,50,Lemma div_spin_eutt,entry,pcofix pinversion,88,354
+paco,extra/Dijkstra/PureITreeBasics.v,62,Lemma eutt_reta_or_div_aux,entry,pcofix,100,392
+paco,extra/Dijkstra/PureITreeBasics.v,80,Lemma ret_not_div,helper,pinversion,96,52
+paco,extra/Dijkstra/PureITreeBasics.v,91,Lemma eutt_ret_euttge,entry,pcofix pinversion,108,388
+paco,extra/Dijkstra/PureITreeBasics.v,104,Lemma unfold_spin,entry,pcofix,81,122
+paco,extra/Dijkstra/PureITreeDijkstra.v,244,Lemma iterF_monotone',mono,monotone1,92,57
+paco,extra/Dijkstra/PureITreeDijkstra.v,257,Lemma iter_monot,entry,pclearbot pcofix punfold,97,327
+paco,extra/Dijkstra/StateIOTrace.v,177,Lemma print_mults_sats_spec,entry,paco2 pclearbot pcofix pinversion punfold,125,3704
+paco,extra/Dijkstra/StateSpecT.v,167,Lemma iter_inl_spin_state,entry,pcofix pinversion,190,351
+paco,extra/Dijkstra/TracesIT.v,329,Lemma decide_ex_satisfies_spec,entry,paco1 pclearbot pcofix pinversion punfold,108,2279
+paco,extra/ITrace/ITraceBind.v,90,Lemma refine_ret_vis_contra,helper,pinversion,125,52
+paco,extra/ITrace/ITraceBind.v,102,Lemma peel_t_ret,helper,pinversion,100,259
+paco,extra/ITrace/ITraceBind.v,116,Lemma peel_refine_t,entry,paco2 pclearbot pcofix pinversion punfold,155,3400
+paco,extra/ITrace/ITraceBind.v,209,Lemma not_spin_eutt_ret,helper,pinversion,74,115
+paco,extra/ITrace/ITraceBind.v,216,Lemma proper_peel_eutt_l,entry,pacobot2 pclearbot pcofix punfold,135,3867
+paco,extra/ITrace/ITraceBind.v,325,Lemma proper_peel_eutt_r,entry,paco2_eqit_refl pclearbot pcofix punfold,134,4902
+paco,extra/ITrace/ITraceBind.v,444,Lemma not_peel_vis_ret,helper,punfold,167,938
+paco,extra/ITrace/ITraceBind.v,470,Lemma peel_ret_inv,helper,punfold,142,1783
+paco,extra/ITrace/ITraceBind.v,517,Lemma eqitF_r_refl,helper,pacobot2 upaco2,136,129
+paco,extra/ITrace/ITraceBind.v,528,Lemma eqitF_mon,helper,pacobot2 pclearbot upaco2,288,156
+paco,extra/ITrace/ITraceBind.v,540,Lemma eqitF_observe_peel_cont_vis,helper,pclearbot upaco2,626,304
+paco,extra/ITrace/ITraceBind.v,563,Lemma proper_peel_cont_eutt_l,entry,pacobot2 pclearbot pcofix punfold,162,2296
+paco,extra/ITrace/ITraceBind.v,615,Lemma peel_cont_ret_inv,entry,pcofix punfold,134,618
+paco,extra/ITrace/ITraceBind.v,633,Lemma proper_peel_cont_eutt_r,entry,pacobot2 pclearbot pcofix punfold,161,1991
+paco,extra/ITrace/ITraceBind.v,693,Lemma vis_refine_peel,helper,pclearbot punfold,251,560
+paco,extra/ITrace/ITraceBind.v,712,Lemma vis_refine_peel_cont,helper,punfold,259,442
+paco,extra/ITrace/ITraceBind.v,727,Lemma spin_not_vis,helper,punfold,113,130
+paco,extra/ITrace/ITraceBind.v,736,Lemma peel_vis_empty_contra,helper,upaco2,370,262
+paco,extra/ITrace/ITraceBind.v,751,Lemma vis_peel_l,helper,punfold,251,2391
+paco,extra/ITrace/ITraceBind.v,805,Lemma vis_peel_r,helper,punfold,239,1274
+paco,extra/ITrace/ITraceBind.v,845,Lemma peel_cont_refine_t,helper,pclearbot punfold,206,957
+paco,extra/ITrace/ITraceBind.v,882,Lemma trace_prefix_tau_ret,helper,punfold upaco2,341,1133
+paco,extra/ITrace/ITraceBind.v,916,Lemma trace_prefix_vis_evans,helper,pclearbot punfold upaco2,629,569
+paco,extra/ITrace/ITraceBind.v,944,Lemma trace_prefix_vis_evempty,helper,upaco2,459,183
+paco,extra/ITrace/ITraceBind.v,965,Lemma trace_prefix_peel_ret_vis,helper,punfold upaco2,334,326
+paco,extra/ITrace/ITraceBind.v,985,Lemma trace_prefix_peel_ret_vis_empty,helper,punfold upaco2,360,334
+paco,extra/ITrace/ITraceBind.v,1005,Lemma trace_prefix_peel,entry,pclearbot pcofix pinversion punfold,165,3121
+paco,extra/ITrace/ITraceBind.v,1089,Lemma bind_peel_ret_tau_aux,helper,punfold,166,559
+paco,extra/ITrace/ITraceBind.v,1116,Lemma bind_trigger_refine,helper,pclearbot punfold,269,445
+paco,extra/ITrace/ITraceFacts.v,46,Lemma may_converge_trace,helper,pinversion,142,605
+paco,extra/ITrace/ITraceFacts.v,175,Lemma inv_append_eutt,helper,pinversion,201,385
+paco,extra/ITrace/ITraceFacts.v,194,Lemma trace_refine_proper_left',entry,pclearbot pcofix pstep_reverse punfold,195,1711
+paco,extra/ITrace/ITraceFacts.v,241,Lemma trace_refine_proper_right',entry,pclearbot pcofix pstep_reverse punfold,194,1598
+paco,extra/ITrace/ITraceFacts.v,298,Lemma trace_refine_ret_inv_r,helper,punfold,114,157
+paco,extra/ITrace/ITraceFacts.v,308,Lemma trace_refine_ret_inv_l,helper,punfold,123,157
+paco,extra/ITrace/ITraceFacts.v,318,Lemma trace_refine_vis_inv,helper,pclearbot punfold,203,200
+paco,extra/ITrace/ITraceFacts.v,368,Lemma itree_refine_nonempty,entry,pcofix,112,440
+paco,extra/ITrace/ITraceFacts.v,383,Lemma refine_set_eq_to_eutt_vis_aux,helper,pinversion upaco2,465,1244
+paco,extra/ITrace/ITraceFacts.v,430,Lemma trace_refine_vis,helper,punfold,192,455
+paco,extra/ITrace/ITraceFacts.v,450,Lemma trace_refine_vis_l,helper,punfold,202,333
+paco,extra/ITrace/ITraceFacts.v,480,Lemma trace_refine_may_converge,helper,pclearbot pinversion,157,595
+paco,extra/ITrace/ITraceFacts.v,498,Lemma trace_refine_all_infinite,entry,pclearbot pcofix punfold,145,713
+paco,extra/ITrace/ITraceFacts.v,518,Lemma trace_refine_converge_bind,helper,pclearbot punfold,231,629
+paco,extra/ITrace/ITraceFacts.v,537,Lemma trace_refine_diverge_bind,entry,pclearbot pcofix pstep_reverse punfold,207,780
+paco,extra/ITrace/ITraceFacts.v,560,Lemma refine_set_eq_to_eutt,entry,pcofix pinversion punfold,128,4038
+paco,extra/ITrace/ITraceFacts.v,684,Lemma trace_refine_bind_cont_inv,entry,pacobot2 pclearbot pcofix punfold,230,1004
+paco,extra/ITrace/ITraceFacts.v,711,Lemma may_converge_two_list,helper,pinversion,213,607
+paco,extra/ITrace/ITraceFacts.v,732,Lemma all_infinite_bind_append,helper,pinversion,173,237
+paco,extra/ITrace/ITracePreds.v,37,Lemma trace_forall_monot,mono,monotone1,76,70
+paco,extra/ITrace/ITracePreds.v,46,Lemma trace_forall_proper_aux,entry,pclearbot pcofix punfold,214,488
+paco,extra/ITrace/ITracePreds.v,68,Lemma forall_spin,entry,pcofix,83,71
+paco,extra/ITrace/ITracePreds.v,89,Lemma trace_inf_often_monot,mono,monotone1,76,70
+paco,extra/ITrace/ITracePreds.v,148,Lemma monotone_state_machine,mono,monotone3,56,69
+paco,extra/ITrace/ITracePreds.v,155,Lemma state_machine_proper_aux,entry,pclearbot pcofix pstep_reverse punfold,138,629
+paco,extra/ITrace/ITracePrefix.v,46,Lemma trace_prefix_monot,mono,monotone2,68,71
+paco,extra/ITrace/ITracePrefix.v,55,Lemma prefix_vis,helper,punfold,186,326
+paco,extra/ITrace/ITracePrefix.v,73,Lemma trace_prefix_proper_aux_vis,helper,pclearbot punfold upaco2,519,668
+paco,extra/ITrace/ITracePrefix.v,106,Lemma trace_prefix_tau_inv,helper,pclearbot punfold upaco2,195,422
+paco,extra/ITrace/ITracePrefix.v,126,Lemma trace_prefix_proper_l,entry,pclearbot pcofix pstep_reverse punfold,133,2705
+paco,extra/ITrace/ITracePrefix.v,192,Lemma trace_prefixF_tau_inv_r,helper,pclearbot punfold upaco2,241,203
+paco,extra/ITrace/ITracePrefix.v,208,Lemma trace_prefixF_vis_l,helper,paco2 pclearbot punfold upaco2,453,524
+paco,extra/ITrace/ITracePrefix.v,239,Lemma trace_prefix_proper_r,entry,pacobot2 pclearbot pcofix punfold,133,1012
+paco,extra/ITrace/ITracePrefix.v,312,Lemma converge_trace_prefix,helper,pclearbot punfold,153,391
+paco,extra/ITrace/ITracePrefix.v,325,Lemma trace_prefix_div,entry,pclearbot pcofix pstep_reverse punfold,131,457
+paco,extra/Secure/SecureEqBind.v,17,Lemma eqit_bind_shalt_aux1,entry,paco2 pclearbot pcofix pstep pstep_reverse punfold,542,554
+paco,extra/Secure/SecureEqBind.v,43,Lemma eqit_bind_shalt_aux2,entry,paco2 pclearbot pcofix pstep pstep_reverse punfold,535,535
+paco,extra/Secure/SecureEqBind.v,67,Lemma secure_eqit_bind',entry,paco2 paco2_mon pclearbot pcofix pstep pstep_reverse punfold,421,2231
+paco,extra/Secure/SecureEqBind.v,133,Lemma iter_bind_shalt_aux1,entry,paco2 pclearbot pcofix pstep punfold,796,359
+paco,extra/Secure/SecureEqBind.v,168,Lemma iter_bind_shalt_aux2,entry,paco2 pclearbot pcofix pstep punfold,796,366
+paco,extra/Secure/SecureEqBind.v,203,Lemma iter_bind_aux,entry,paco2 pclearbot pcofix pstep punfold,792,823
+paco,extra/Secure/SecureEqBind.v,242,Lemma secure_eqit_iter,entry,pclearbot pcofix punfold,412,1041
+paco,extra/Secure/SecureEqEuttHalt.v,19,Lemma tau_eqit_secure,helper,pclearbot pstep pstep_reverse punfold,188,299
+paco,extra/Secure/SecureEqEuttHalt.v,30,Lemma unpriv_e_eqit_secure,helper,pclearbot pstep_reverse punfold,241,513
+paco,extra/Secure/SecureEqEuttHalt.v,50,Lemma eses_aux1,helper,pclearbot pstep_reverse punfold upaco2,643,789
+paco,extra/Secure/SecureEqEuttHalt.v,82,Lemma eses_aux2,helper,pclearbot pstep_reverse punfold upaco2,462,606
+paco,extra/Secure/SecureEqEuttHalt.v,111,Lemma eutt_secure_eqit_secure,entry,pclearbot pcofix pstep pstep_reverse punfold,205,3565
+paco,extra/Secure/SecureEqEuttHalt.v,197,Lemma eqit_secure_TauLR,helper,pclearbot pstep pstep_reverse punfold,307,1020
+paco,extra/Secure/SecureEqEuttHalt.v,231,Lemma eqit_secure_TauLVisR,helper,pclearbot pstep_reverse punfold,377,970
+paco,extra/Secure/SecureEqEuttHalt.v,261,Lemma eqit_secure_TauRVisL,helper,pclearbot pstep_reverse punfold,355,980
+paco,extra/Secure/SecureEqEuttHalt.v,291,Lemma eqit_secure_VisLR,helper,pclearbot pstep_reverse punfold,442,1189
+paco,extra/Secure/SecureEqEuttHalt.v,346,Lemma eqit_secure_private_VisL,helper,pstep_reverse,383,71
+paco,extra/Secure/SecureEqEuttHalt.v,359,Lemma eqit_secure_private_VisR,helper,pstep_reverse,382,71
+paco,extra/Secure/SecureEqEuttHalt.v,372,Lemma eqit_secure_public_Vis,helper,pinversion,376,133
+paco,extra/Secure/SecureEqEuttHalt.v,384,Lemma eqit_secure_trans_aux1,helper,paco2 pclearbot pstep_reverse punfold upaco2,619,906
+paco,extra/Secure/SecureEqEuttHalt.v,421,Lemma eqit_secure_trans_aux2,helper,paco2 pclearbot pstep_reverse punfold upaco2,841,1149
+paco,extra/Secure/SecureEqEuttHalt.v,466,Lemma secret_halt_trans_1,entry,pclearbot pcofix punfold,333,2349
+paco,extra/Secure/SecureEqEuttHalt.v,531,Lemma secret_halt_trans_2,entry,pclearbot pcofix pstep_reverse punfold,334,1735
+paco,extra/Secure/SecureEqEuttHalt.v,580,Lemma eqit_secure_RR_imp,entry,pclearbot pcofix punfold,223,484
+paco,extra/Secure/SecureEqEuttHalt.v,611,Lemma eqit_secure_trans,entry,paco2_mon pclearbot pcofix pstep pstep_reverse punfold,317,10323
+paco,extra/Secure/SecureEqEuttHalt.v,850,Lemma eqit_itree_eqit_secure,entry,paco2_mon pclearbot pcofix pstep pstep_reverse punfold,208,1610
+paco,extra/Secure/SecureEqEuttTrans.v,18,Lemma eses_aux3,helper,paco2 pclearbot pstep_reverse punfold upaco2,587,503
+paco,extra/Secure/SecureEqEuttTrans.v,43,Lemma eses_aux4,helper,paco2 pclearbot pstep_reverse punfold upaco2,782,921
+paco,extra/Secure/SecureEqEuttTrans.v,80,Lemma eutt_secure_eqit_secure,entry,pclearbot pcofix pstep_reverse punfold,291,3216
+paco,extra/Secure/SecureEqHalt.v,74,Lemma secure_eqitF_mono,mono,monotone2,197,49
+paco,extra/Secure/SecureEqHalt.v,84,Lemma secure_eqit_mono,mono,monotone2,98,60
+paco,extra/Secure/SecureEqHalt.v,173,Lemma eqit_secure_sym,entry,pclearbot pcofix punfold,187,1164
+paco,extra/Secure/SecureEqHalt.v,204,Lemma secure_eqit_mon,entry,pclearbot pcofix pstep punfold,245,357
+paco,extra/Secure/SecureEqHaltProgInsens.v,66,Lemma secure_eqitF_mono,mono,monotone2,197,49
+paco,extra/Secure/SecureEqHaltProgInsens.v,76,Lemma secure_eqit_mono,mono,monotone2,98,60
+paco,extra/Secure/SecureEqHaltProgInsens.v,271,Lemma eqit_secure_sym,entry,pclearbot pcofix punfold,187,1145
+paco,extra/Secure/SecureEqHaltProgInsens.v,300,Lemma secure_eqit_mon,entry,pclearbot pcofix pstep punfold,245,365
+paco,extra/Secure/SecureEqProgInsens.v,65,Lemma pi_secure_eqitF_mono,mono,monotone2,206,49
+paco,extra/Secure/SecureEqProgInsens.v,75,Lemma pi_secure_eqit_mono,mono,monotone2,104,74
+paco,extra/Secure/SecureEqProgInsens.v,106,Lemma eqit_secure_imp_pi_eqit_scure,entry,pclearbot pcofix punfold,197,895
+paco,extra/Secure/SecureEqProgInsens.v,128,Lemma pi_eqit_secure_sym,entry,pclearbot pcofix punfold,196,210
+paco,extra/Secure/SecureEqProgInsens.v,138,Lemma pi_secure_eqit_mon,entry,pclearbot pcofix pstep punfold,254,282
+paco,extra/Secure/SecureEqProgInsens.v,152,Lemma pi_eqit_secure_spin,entry,pcofix,154,65
+paco,extra/Secure/SecureEqProgInsens.v,165,Lemma pi_eqit_secure_mixed_trans_aux1,entry,paco2 paco2_mon pclearbot pcofix pstep_reverse punfold,310,525
+paco,extra/Secure/SecureEqProgInsens.v,183,Lemma pi_eqit_secure_mixed_trans,entry,pclearbot pcofix pstep_reverse punfold,274,1869
+paco,extra/Secure/SecureEqProgInsens.v,227,Lemma pi_eqit_secure_RR_imp,entry,pclearbot pcofix punfold,281,218
+paco,extra/Secure/SecureEqProgInsens.v,240,Lemma pi_eqit_secureC_wcompat_id,helper,gclo gfinal gpaco2_clo gstep pclearbot pmonauto_itree punfold,177,4245
+paco,extra/Secure/SecureEqProgInsens.v,331,Instance geuttgen_cong_secure_eqit,helper,gclo gpaco2,461,147
+paco,extra/Secure/SecureEqProgInsens.v,343,Instance geuttgen_cong_eq_secure_eqit,helper,gpaco2,260,71
+paco,extra/Secure/SecureEqProgInsens.v,365,Instance pi_eqit_secure_eutt_proper,entry,gfinal ginit,215,60
+paco,extra/Secure/SecureEqProgInsens.v,378,Lemma pi_eqit_secure_bind,entry,gcofix gfinal ginit gstep paco2_mon pinversion pstep_reverse,375,1699
+paco,extra/Secure/SecureEqProgInsens.v,416,Lemma pi_eqit_secure_iter_bind_aux,entry,gcofix gfinal gpaco2 gstep paco2 pinversion,840,1284
+paco,extra/Secure/SecureEqProgInsens.v,467,Lemma secure_eqit_iter,entry,gcofix gfinal ginit gstep pinversion,418,1479
+paco,extra/Secure/SecureEqProgInsensFacts.v,21,Lemma pi_eqit_secure_iter_ret,entry,gcofix gfinal ginit gstep pinversion,316,1323
+paco,extra/Secure/SecureEqProgInsensFacts.v,65,Lemma pi_eqit_secure_trans_ret,entry,gcofix gfinal ginit gstep pinversion,316,756
+paco,extra/Secure/SecureEqProgInsensFacts.v,123,Lemma pi_secure_eqit_bind',entry,gcofix gfinal gpaco2 gstep paco2 paco2_mon pinversion,547,1381
+paco,extra/Secure/SecureEqWcompat.v,19,Lemma eqit_secureC_wcompat_id,helper,gclo gfinal gpaco2_clo pclearbot pmonauto_itree pstep_reverse punfold,171,4170
+paco,extra/Secure/SecureEqWcompat.v,179,Lemma eqit_secureC_wcompat_id',helper,gclo gfinal pclearbot pstep_reverse punfold,191,8607
+paco,extra/Secure/SecureEqWcompat.v,355,Instance geuttgen_cong_secure_eqit,helper,gclo gpaco2,461,136
+paco,extra/Secure/SecureEqWcompat.v,367,Instance geuttgen_cong_secure_eqit',helper,gclo gpaco2,537,166
+paco,extra/Secure/SecureEqWcompat.v,380,Instance geutt_cong_euttge,helper,gclo gpaco2,522,50
+paco,extra/Secure/SecureEqWcompat.v,392,Instance geutt_eq_cong_euttge,helper,gpaco2,250,77
+paco,extra/Secure/SecureStateHandler.v,78,Lemma mono_diverges_with,mono,monotone1,84,58
+paco,extra/Secure/SecureStateHandler.v,90,Instance proper_diverges_with_r,helper,paco1,146,92
+paco,extra/Secure/SecureStateHandler.v,101,Lemma diverges_with_bind,entry,pcofix pinversion,169,182
+paco,extra/Secure/SecureStateHandler.v,117,Lemma diverges_secure_equiv_halt_r,entry,pclearbot pcofix punfold,241,665
+paco,extra/Secure/SecureStateHandler.v,135,Lemma diverges_secure_equiv_halt_l,entry,pclearbot pcofix punfold,241,676
+paco,extra/Secure/SecureStateHandler.v,153,Lemma diverges_with_spin,entry,pcofix,74,71
+paco,extra/Secure/SecureStateHandler.v,160,Lemma eqit_secure_silent_diverge,entry,pclearbot pcofix pinversion pstep_reverse punfold,234,1867
+paco,extra/Secure/SecureStateHandler.v,201,Lemma silent_diverges_eqit_secure_spin,entry,paco2_mon pclearbot pcofix pstep_reverse punfold,198,1184
+paco,extra/Secure/SecureStateHandler.v,226,Lemma silent_terminates_eqit_secure_ret,helper,pstep_reverse punfold,235,824
+paco,extra/Secure/SecureStateHandler.v,265,Lemma diverge_with_respectful_handler,entry,paco1_mon pcofix pinversion,211,785
+paco,extra/Secure/SecureStateHandler.v,285,Lemma interp_eqit_secure_state,entry,paco2_mon pclearbot pcofix pstep pstep_reverse punfold,247,6320
+paco,extra/Secure/SecureStateHandlerPi.v,54,Lemma diverges_with_spin,entry,pcofix,74,71
+paco,extra/Secure/SecureStateHandlerPi.v,61,Lemma pi_eqit_secure_silent_divergel,entry,paco2_mon pclearbot pcofix punfold,189,464
+paco,extra/Secure/SecureStateHandlerPi.v,126,Lemma diverges_with_bind,entry,pclearbot pcofix punfold,133,244
+paco,extra/Secure/SecureStateHandlerPi.v,136,Lemma interp_pi_eqit_secure_state,entry,gcofix gfinal ginit gstep pclearbot pinversion pstep punfold,256,4901
+paco,extra/Secure/StrongBisimProper.v,15,Instance strong_bisim_proper_paco,helper,paco2,137,98
+old-verbose,theories/Basics/Utils.v,129,Lemma pfp_gfp,chain,gfp mon,76,26
+old-verbose,theories/Core/KTreeFacts.v,54,Lemma bind_iter,entry,coinduction step,259,325
+old-verbose,theories/Core/KTreeFacts.v,88,Lemma eq_itree_iter',entry,coinduction step,343,180
+old-verbose,theories/Core/KTreeFacts.v,106,Lemma eutt_iter',entry,coinduction step,331,153
+old-verbose,theories/Core/KTreeFacts.v,124,Lemma eutt_iter'',entry,coinduction step,358,174
+old-verbose,theories/Core/KTreeFacts.v,215,Instance IterNatural_ktree,entry,coinduction,69,284
+old-verbose,theories/Core/KTreeFacts.v,229,Lemma iter_dinatural_ktree,entry,coinduction,414,209
+old-verbose,theories/Core/KTreeFacts.v,290,Lemma iter_codiagonal_ktree,entry,accumulate coinduction,252,588
+old-verbose,theories/Core/KTreeFacts.v,343,Lemma cat_iter,entry,coinduction step,192,540
+old-verbose,theories/Eq/Eqit.v,130,Lemma eqitF_mono,mono,monauto,60,20
+old-verbose,theories/Eq/Eqit.v,445,Goal eutt,step,elem step unstep,17,320
+old-verbose,theories/Eq/Eqit.v,564,Instance eqit_Proper_R,entry,icoinduction step,143,351
+old-verbose,theories/Eq/Eqit.v,610,Lemma eqit_flip,entry,icoinduction step,143,91
+old-verbose,theories/Eq/Eqit.v,633,Lemma eqit_mono,entry,icoinduction step,149,131
+old-verbose,theories/Eq/Eqit.v,691,Instance Reflexive_eqit,entry,icoinduction,91,91
+old-verbose,theories/Eq/Eqit.v,705,Instance Reflexive_elem,chain,Chain elem,125,55
+old-verbose,theories/Eq/Eqit.v,721,Instance Symmetric_elem,entry,Chain elem tower,119,110
+old-verbose,theories/Eq/Eqit.v,751,Lemma eqit_inv_Tau_l,step,step,90,187
+old-verbose,theories/Eq/Eqit.v,764,Lemma eqit_inv_Tau_r,step,step,90,187
+old-verbose,theories/Eq/Eqit.v,777,Lemma eqitF_inv_Tau,step,gfp step unstep,178,448
+old-verbose,theories/Eq/Eqit.v,797,Lemma eqit_inv_Tau,step,step,90,57
+old-verbose,theories/Eq/Eqit.v,805,Lemma eqit_inv,step,step,59,534
+old-verbose,theories/Eq/Eqit.v,822,Lemma euttge_tau_r_inv,step,step,125,65
+old-verbose,theories/Eq/Eqit.v,829,Lemma euttge_tau_inv,step,step unstep,158,281
+old-verbose,theories/Eq/Eqit.v,851,Instance euttge_proper_euttChain,entry,elem step tower induction unstep,164,1905
+old-verbose,theories/Eq/Eqit.v,924,Instance euttge_proper_euttChain_mon,chain,elem,194,70
+old-verbose,theories/Eq/Eqit.v,933,Instance euttge_proper_eutt,chain,Chain,177,93
+old-verbose,theories/Eq/Eqit.v,965,Instance eq_proper_euttChain,chain,elem,158,181
+old-verbose,theories/Eq/Eqit.v,977,Instance eq_proper_eqit,entry,icoinduction step,143,1053
+old-verbose,theories/Eq/Eqit.v,1015,Lemma not_euttge_proper_euttgeChain,step,elem step,170,310
+old-verbose,theories/Eq/Eqit.v,1031,Lemma euttge_proper_flip_euttgeChain,chain,elem,168,6
+old-verbose,theories/Eq/Eqit.v,1042,Instance euttge_eq_proper_euttgeChain,entry,elem step tower induction unstep,173,1581
+old-verbose,theories/Eq/Eqit.v,1100,Instance eq_proper_euttgeChain,chain,elem,162,223
+old-verbose,theories/Eq/Eqit.v,1117,Instance eq_proper_eq_itreeChain,entry,elem step tower induction,166,352
+old-verbose,theories/Eq/Eqit.v,1150,Lemma eqit_trans,entry,icoinduction step unstep,182,1410
+old-verbose,theories/Eq/Eqit.v,1243,Instance Transitive_elem,entry,Chain elem tower,129,342
+old-verbose,theories/Eq/Eqit.v,1253,Instance Equivalence_elem,chain,Chain elem,132,41
+old-verbose,theories/Eq/Eqit.v,1329,Goal eutt,step,step unstep,17,189
+old-verbose,theories/Eq/Eqit.v,1370,Goal eutt,step,step unstep,40,93
+old-verbose,theories/Eq/Eqit.v,1399,Goal u,entry,icoinduction step,20,57
+old-verbose,theories/Eq/Eqit.v,1447,Instance eqit_observe,step,step,96,56
+old-verbose,theories/Eq/Eqit.v,1453,Instance eqit_tauF,step,step,92,49
+old-verbose,theories/Eq/Eqit.v,1459,Instance eqit_VisF,step,step,124,69
+old-verbose,theories/Eq/Eqit.v,1465,Instance observing_sub_eqit,step,step,81,95
+old-verbose,theories/Eq/Eqit.v,1472,Instance observing_sub_elem,step,Chain elem step,142,73
+old-verbose,theories/Eq/Eqit.v,1512,Lemma eqitree_inv_Vis_r,step,step,144,133
+old-verbose,theories/Eq/Eqit.v,1526,Lemma eqit_inv_Ret,step,step,98,41
+old-verbose,theories/Eq/Eqit.v,1533,Lemma eqit_inv_Vis_weak,step,step,220,105
+old-verbose,theories/Eq/Eqit.v,1543,Lemma eqit_inv_Vis,step,step,193,79
+old-verbose,theories/Eq/Eqit.v,1563,Lemma eqit_Tau_l,step,step,123,59
+old-verbose,theories/Eq/Eqit.v,1569,Lemma eqit_Tau_r,step,step,123,59
+old-verbose,theories/Eq/Eqit.v,1588,Lemma simpobs,step,step unstep,72,87
+old-verbose,theories/Eq/Eqit.v,1666,Lemma tau_eutt_RR_l,step,step,144,145
+old-verbose,theories/Eq/Eqit.v,1676,Lemma tau_eutt_RR_r,step,step,144,141
+old-verbose,theories/Eq/Eqit.v,1686,Lemma eutt_inv_Ret_l,step,step,82,248
+old-verbose,theories/Eq/Eqit.v,1701,Lemma eutt_inv_Ret_r,step,step,82,249
+old-verbose,theories/Eq/Eqit.v,1739,Lemma bind_trigger,step,step,113,77
+old-verbose,theories/Eq/Eqit.v,1771,Lemma eqit_Tau,step,step unstep,114,492
+old-verbose,theories/Eq/Eqit.v,1794,Lemma eqit_Vis_gen,step,step,208,68
+old-verbose,theories/Eq/Eqit.v,1810,Lemma eqit_Ret,step,step,94,71
+old-verbose,theories/Eq/Eqit.v,1825,Lemma eqit_bind_chain,entry,Chain elem step tower induction,305,483
+old-verbose,theories/Eq/Eqit.v,1873,Lemma eutt_bind_b,step,elem step,214,86
+old-verbose,theories/Eq/Eqit.v,1940,Lemma eqit_map,step,step,224,92
+old-verbose,theories/Eq/Eqit.v,1961,Instance eqitF_cong_eqit,step,gfp step unstep,157,58
+old-verbose,theories/Eq/Eqit.v,1970,Instance trans_elem_eq_itree_mon,chain,Chain elem,115,51
+old-verbose,theories/Eq/Eqit.v,1982,Instance elem_observing_proper,chain,Chain elem,155,171
+old-verbose,theories/Eq/Eqit.v,1993,Lemma bind_ret_r,entry,icoinduction,79,293
+old-verbose,theories/Eq/Eqit.v,2036,Lemma bind_bind,entry,icoinduction step,167,453
+old-verbose,theories/Eq/Eqit.v,2145,Lemma eqit_inv_bind_ret,step,step,233,868
+old-verbose,theories/Eq/Eqit.v,2209,Lemma eqit_inv_bind_vis,step,step,381,1238
+old-verbose,theories/Eq/Eqit.v,2274,Lemma eqit_inv_bind_tau,step,step,325,1235
+old-verbose,theories/Eq/Eqit.v,2331,Lemma eutt_Ret_spin_abs,step,step,117,220
+old-verbose,theories/Eq/Eqit.v,2344,Lemma eutt_spin_Ret_abs,step,step,117,220
+old-verbose,theories/Eq/Eqit.v,2357,Lemma eutt_Vis_spin_abs,step,step,145,222
+old-verbose,theories/Eq/Eqit.v,2370,Lemma eutt_spin_Vis_abs,step,step,145,222
+old-verbose,theories/Eq/Eqit.v,2389,Lemma Equivalence_elem_ff,chain,Chain elem,116,41
+old-verbose,theories/Eq/Eqit.v,2395,Lemma Reflexive_elem_eutt,chain,Chain elem,110,30
+old-verbose,theories/Eq/Eqit.v,2399,Lemma Symmetric_elem_eutt,chain,Chain elem,110,30
+old-verbose,theories/Eq/Eqit.v,2404,Lemma Proper_elem_bind,step,Chain elem step,223,63
+old-verbose,theories/Eq/Eqit.v,2510,Lemma eutt_conj,entry,icoinduction step unstep,132,525
+old-verbose,theories/Eq/Eqit.v,2577,Lemma eutt_sub_self,entry,icoinduction step,122,685
+old-verbose,theories/Eq/Eqit.v,2604,Instance observing_eq_chain,step,Chain elem step,159,47
+old-verbose,theories/Eq/Rutt.v,69,Lemma rutt_mono,mono,monauto,45,20
+old-verbose,theories/Eq/Rutt.v,186,Lemma rutt_Ret,step,rstep,106,45
+old-verbose,theories/Eq/Rutt.v,191,Lemma rutt_inv_Ret,step,rstep,72,48
+old-verbose,theories/Eq/Rutt.v,197,Lemma rutt_inv_Ret_l,step,rstep,94,360
+old-verbose,theories/Eq/Rutt.v,208,Lemma rutt_inv_Ret_r,step,rstep,94,360
+old-verbose,theories/Eq/Rutt.v,220,Lemma rutt_inv_Tau_l,step,rstep,83,196
+old-verbose,theories/Eq/Rutt.v,232,Lemma rutt_inv_Tau_r,step,rstep,83,196
+old-verbose,theories/Eq/Rutt.v,243,Lemma rutt_add_Tau_l,step,rstep,83,58
+old-verbose,theories/Eq/Rutt.v,249,Lemma rutt_add_Tau_r,step,rstep,83,58
+old-verbose,theories/Eq/Rutt.v,261,Lemma rutt_Vis,step,rstep,226,49
+old-verbose,theories/Eq/Rutt.v,270,Lemma rutt_inv_Vis_l,step,rstep,209,476
+old-verbose,theories/Eq/Rutt.v,288,Lemma rutt_inv_Vis_r,step,rstep,211,476
+old-verbose,theories/Eq/Rutt.v,306,Lemma rutt_inv_Vis,step,rstep,212,96
+old-verbose,theories/Eq/RuttFacts.v,100,Lemma rutt_flip,entry,coinduction step,158,405
+old-verbose,theories/Eq/RuttFacts.v,117,Instance rutt_Proper_R,entry,coinduction step,130,636
+old-verbose,theories/Eq/RuttFacts.v,142,Instance eq_proper_ruttChain,entry,Chain elem step tower induction unstep,187,1081
+old-verbose,theories/Eq/RuttFacts.v,191,Instance euttge_proper_ruttChain,entry,Chain elem step tower induction unstep,193,1989
+old-verbose,theories/Eq/RuttFacts.v,263,Lemma rutt_cong_eutt,entry,coinduction rstep step unstep,154,2581
+old-verbose,theories/Eq/RuttFacts.v,383,Lemma rutt_bind,entry,coinduction step,323,533
+old-verbose,theories/Eq/RuttFacts.v,426,Lemma interp_mrec_rutt,entry,coinduction step,266,1018
+old-verbose,theories/Eq/SimUpToTaus.v,50,Lemma suttF_mono,mono,monauto,46,20
+old-verbose,theories/Eq/SimUpToTaus.v,90,Lemma sutt_inv_vis,step,step,175,80
+old-verbose,theories/Eq/SimUpToTaus.v,99,Lemma sutt_tau_right,step,step,135,52
+old-verbose,theories/Eq/SimUpToTaus.v,108,Lemma sutt_tau_left,step,step,134,44
+old-verbose,theories/Eq/SimUpToTaus.v,117,Lemma sutt_elim_tau_right,entry,icoinduction step,138,194
+old-verbose,theories/Eq/SimUpToTaus.v,129,Lemma suttF_inv_tau_left,step,gfp step,197,153
+old-verbose,theories/Eq/SimUpToTaus.v,140,Lemma sutt_inv_tau_left,step,step,136,65
+old-verbose,theories/Eq/SimUpToTaus.v,149,Theorem sutt_eutt,entry,icoinduction step,151,829
+old-verbose,theories/Eq/SimUpToTaus.v,177,Theorem eutt_sutt,entry,coinduction step,127,242
+old-verbose,theories/Eq/SimUpToTaus.v,192,Lemma sutt_bind',entry,coinduction elem step,229,395
+old-verbose,theories/Eq/SimUpToTaus.v,213,Instance Proper_sutt,entry,coinduction step,136,623
+old-verbose,theories/Events/ExceptionFacts.v,53,Instance proper_eqitree_try_catch,entry,coinduction step,152,327
+old-verbose,theories/Events/ExceptionFacts.v,69,Instance proper_eutt_try_catch,entry,coinduction step,137,442
+old-verbose,theories/Events/ExceptionFacts.v,87,Instance proper_eqitree_throw_prefix_false,entry,coinduction step,139,259
+old-verbose,theories/Events/ExceptionFacts.v,101,Instance proper_eutt_throw_prefix,entry,coinduction step,106,362
+old-verbose,theories/Events/ExceptionFacts.v,145,Lemma try_catch_throw_prefix_nop,entry,coinduction,151,499
+old-verbose,theories/Events/ExceptionFacts.v,158,Lemma throw_prefix_bind_decomp,entry,coinduction,222,449
+old-verbose,theories/Events/ExceptionFacts.v,176,Lemma try_catch_to_throw_prefix,entry,coinduction,248,529
+old-verbose,theories/Events/ExceptionFacts.v,196,Lemma throw_prefix_of_try_catch,entry,coinduction,260,567
+old-verbose,theories/Events/ExceptionFacts.v,214,Lemma throw_prefix_bind,entry,coinduction step,266,569
+old-verbose,theories/Events/ExceptionFacts.v,233,Lemma throw_prefix_iter,entry,coinduction step,342,1361
+old-verbose,theories/Events/FailFacts.v,146,Instance interp_fail_eq_itree,entry,coinduction step,171,200
+old-verbose,theories/Events/FailFacts.v,168,Instance interp_fail_eutt,entry,coinduction step,140,317
+old-verbose,theories/Events/FailFacts.v,242,Lemma interp_fail_bind,entry,coinduction,247,325
+old-verbose,theories/Events/FailFacts.v,263,Lemma interp_failure_bind',entry,coinduction,189,308
+old-verbose,theories/Events/MapDefaultFacts.v,176,Lemma interp_map_id,entry,coinduction step,109,369
+old-verbose,theories/Events/MapDefaultFacts.v,197,Instance interp_map_proper,entry,coinduction step,145,542
+old-verbose,theories/Events/StateFacts.v,58,Instance eq_itree_interp_state,entry,coinduction step,163,249
+old-verbose,theories/Events/StateFacts.v,119,Lemma interp_state_bind,entry,coinduction,253,309
+old-verbose,theories/Events/StateFacts.v,142,Instance eutt_interp_state,entry,coinduction step,199,310
+old-verbose,theories/Events/StateFacts.v,159,Instance eutt_interp_state_eq,entry,coinduction step,185,290
+old-verbose,theories/Events/StateFacts.v,177,Lemma eutt_interp_state_aloop,entry,coinduction step,517,231
+old-verbose,theories/Events/StateFacts.v,222,Lemma eutt_eq_interp_state_iter,entry,coinduction,196,257
+old-verbose,theories/Events/StateFacts.v,239,Lemma eutt_interp_state_loop,step,step,451,501
+old-verbose,theories/Events/StateFacts.v,272,Lemma interp_state_iter,entry,coinduction step,275,283
+old-verbose,theories/Events/StateFacts.v,302,Lemma interp_state_iter'_eutt,entry,coinduction step,255,282
+old-verbose,theories/Interp/HandlerFacts.v,126,Instance IterNatural_Handler,entry,coinduction step,56,1732
+old-verbose,theories/Interp/HandlerFacts.v,225,Theorem interleaved_mrec,entry,coinduction,157,1423
+old-verbose,theories/Interp/HandlerFacts.v,303,Instance IterCodiagonal_Handler,entry,coinduction step,62,1717
+old-verbose,theories/Interp/InterpFacts.v,112,Instance eq_itree_interp,entry,coinduction step,129,233
+old-verbose,theories/Interp/InterpFacts.v,139,Instance eutt_interp,entry,coinduction step,129,390
+old-verbose,theories/Interp/InterpFacts.v,157,Instance euttge_interp,entry,coinduction step,198,336
+old-verbose,theories/Interp/InterpFacts.v,175,Instance eutt_interp',entry,coinduction step,164,299
+old-verbose,theories/Interp/InterpFacts.v,217,Lemma interp_bind,entry,coinduction,161,288
+old-verbose,theories/Interp/InterpFacts.v,236,Lemma interp_id_h,entry,coinduction,62,216
+old-verbose,theories/Interp/InterpFacts.v,248,Lemma interp_trigger_h,entry,coinduction,73,208
+old-verbose,theories/Interp/InterpFacts.v,261,Theorem interp_interp,entry,coinduction,154,197
+old-verbose,theories/Interp/InterpFacts.v,273,Lemma interp_translate,entry,coinduction,145,250
+old-verbose,theories/Interp/InterpFacts.v,287,Lemma translate_to_interp,entry,coinduction,124,206
+old-verbose,theories/Interp/InterpFacts.v,298,Lemma interp_forever,entry,coinduction,130,170
+old-verbose,theories/Interp/InterpFacts.v,312,Lemma interp_iter',entry,coinduction step,211,173
+old-verbose,theories/Interp/InterpFacts.v,339,Lemma interp_iter'_eutt,entry,coinduction step,198,160
+old-verbose,theories/Interp/RecursionFacts.v,56,Lemma unfold_interp_mrec,step,step,96,273
+old-verbose,theories/Interp/RecursionFacts.v,81,Instance eq_itree_mrec,entry,coinduction step,97,293
+old-verbose,theories/Interp/RecursionFacts.v,99,Theorem interp_mrec_bind,entry,coinduction step,167,359
+old-verbose,theories/Interp/RecursionFacts.v,118,Theorem interp_mrec_trigger,step,step,104,204
+old-verbose,theories/Interp/RecursionFacts.v,130,Theorem interp_mrec_as_interp,entry,coinduction,97,454
+old-verbose,theories/Interp/RecursionFacts.v,160,Theorem unfold_interp_mrec_h,entry,coinduction step,128,665
+old-verbose,theories/Interp/RecursionFacts.v,190,Instance Proper_interp_mrec,entry,coinduction step,220,338
+old-verbose,theories/Interp/RecursionFacts.v,233,Instance euttge_interp_mrec,entry,coinduction step,228,356
+old-verbose,theories/Interp/Traces.v,79,Lemma sutt_trace_incl,step,step,91,987
+old-verbose,theories/Interp/Traces.v,130,Lemma trace_incl_sutt,entry,coinduction,91,1406
+old-verbose,theories/Interp/Traces.v,175,Lemma trace_eq_eutt,entry,coinduction step,81,297
+old-verbose,theories/Interp/TranslateFacts.v,67,Instance eq_itree_translate',entry,icoinduction step,97,149
+old-verbose,theories/Interp/TranslateFacts.v,90,Lemma translate_bind,entry,icoinduction,164,234
+old-verbose,theories/Interp/TranslateFacts.v,104,Lemma translate_id,entry,coinduction,73,191
+old-verbose,theories/Interp/TranslateFacts.v,120,Lemma translate_cmpE,entry,coinduction,136,152
+old-verbose,theories/Interp/TranslateFacts.v,156,Instance eq_itree_translate,entry,coinduction step,125,159
+old-verbose,theories/Interp/TranslateFacts.v,169,Instance eutt_translate,entry,coinduction step,117,189
+old-verbose,theories/Interp/TranslateFacts.v,193,Lemma eutt_translate_gen,entry,coinduction step,164,145
+old-verbose,theories/Interp/TranslateFacts.v,214,Lemma translate_Vis_inv,step,step,189,261
+old-verbose,theories/Props/EuttNoRet.v,30,Lemma euttNoRet_spin,entry,icoinduction,102,84
+old-verbose,theories/Props/EuttNoRet.v,35,Lemma noret_bind_nop,entry,icoinduction,139,410
+old-verbose,theories/Props/EuttNoRet.v,60,Lemma all_infinite_euttNoRet,entry,icoinduction step,175,872
+old-verbose,theories/Props/EuttNoRet.v,84,Lemma euttNoRet_all_infinite,entry,coinduction step,139,564
+old-verbose,theories/Props/EuttNoRet.v,100,Lemma euttNoRet_sym,entry,icoinduction step,130,400
+old-verbose,theories/Props/Finite.v,177,Lemma all_finite_eutt_l,step,step,114,575
+old-verbose,theories/Props/Finite.v,219,Lemma any_finite_eutt_l,step,step,114,582
+old-verbose,theories/Props/HasPost.v,236,Lemma eutt_eq_itree,entry,coinduction step,101,436
+old-verbose,theories/Props/Infinite.v,39,Lemma any_infinite__mono,mono,monauto,74,20
+old-verbose,theories/Props/Infinite.v,49,Instance any_infinite_proper_eutt,entry,coinduction step,97,1488
+old-verbose,theories/Props/Infinite.v,85,Theorem spin_infinite,entry,coinduction,59,126
+old-verbose,theories/Props/Infinite.v,107,Lemma all_infinite__mono,mono,monauto,75,20
+old-verbose,theories/Props/Infinite.v,139,Instance eutt_proper_all_infinite,entry,coinduction step,97,1514
+old-verbose,theories/Props/Infinite.v,175,Lemma not_converge_to_all_infinite,entry,coinduction,139,493
+old-verbose,theories/Props/Leaf.v,107,Lemma Leaf_eutt_l,step,step,121,968
+old-verbose,theories/Props/Leaf.v,201,Lemma eqit_clo_bind_gen,entry,Chain elem step tower induction,384,830
+old-verbose,theories/Props/Leaf.v,302,Lemma has_post_of_Leaf,entry,icoinduction,120,284
+old-verbose,theories/Props/Leaf.v,421,Lemma Leaf_interp_subtree_inv,entry,coinduction,131,382
+old-verbose,theories/Props/Leaf.v,435,Lemma Leaf_interp_state_subtree_inv,entry,coinduction,171,401
+old-verbose,extra/IForest.v,157,Definition interp_iforest_mon,mono,mon,135,158
+old-verbose,extra/IForest.v,235,Lemma interp_iforest_ret,step,step,132,402
+old-verbose,extra/IForest.v,273,Instance interp_iforest_Proper,entry,Chain elem tower induction,181,417
+old-verbose,extra/IForest.v,302,Instance interp_iforest_Proper2,entry,Chain elem tower induction,178,417
+old-verbose,extra/IForest.v,343,Instance interp_iforest_Proper3,entry,Chain elem step tower induction,171,701
+old-verbose,extra/IForest.v,374,Lemma interp_iforest_correct_exec,entry,icoinduction,206,617
+old-verbose,extra/IForest.v,400,Instance interp_iforest_Proper_eq,entry,icoinduction step unstep,228,638
+old-verbose,extra/IForest.v,443,Lemma eutt_Leaf_,entry,icoinduction,151,312
+old-verbose,extra/IForest.v,464,Lemma interp_iforest_trigger,step,step,205,1129
+old-verbose,extra/IForest.v,516,Lemma interp_iforest_spin_accepts_anything,entry,icoinduction,142,66
+old-verbose,extra/IForest.v,525,Lemma interp_iforest_tau,step,step,180,171
+old-verbose,extra/IForest.v,541,Lemma interp_iforest_ret_inv,step,step,173,51
+old-verbose,extra/IForest.v,960,Lemma eutt_EQ_REL_Reflexive_,entry,icoinduction,97,380
+old-verbose,extra/Dijkstra/DelaySpecMonad.v,111,Instance DelaySpecMonadLaws,step,step,69,149
+old-verbose,extra/Dijkstra/DelaySpecMonad.v,204,Lemma iter_inl_spin,entry,coinduction,140,243
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,200,Lemma is_inf_mono,mono,monauto,58,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,226,Lemma bisim_mono,mono,monauto,56,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,234,Instance bisim_equiv,entry,coinduction,50,432
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,255,Instance proper_bisim_app,entry,coinduction step,74,230
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,268,Instance proper_bisim_inf_imp,entry,coinduction step,77,197
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,285,Lemma app_inf,entry,coinduction,88,119
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,301,Lemma forall_stream_mono,mono,monauto,94,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,318,Lemma inf_many_mono,mono,monauto,84,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,325,Lemma inf_many_inf,entry,coinduction step,95,136
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,334,Lemma inf_and_forall,entry,coinduction step,118,207
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,371,Lemma eqitE_mono,mono,monauto,83,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,391,Lemma eventless_mono,mono,monauto,70,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,399,Instance proper_eventless_imp,entry,coinduction step unstep,91,407
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,423,Lemma eutt_eventless,entry,coinduction step,174,636
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,448,Lemma eventless_div,entry,coinduction step,104,204
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,469,Lemma eqitE_imp_eutt,entry,coinduction step,155,115
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,478,Lemma eqitE_imp_eventlessl,entry,coinduction step,165,168
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,489,Lemma eqitE_imp_eventlessr,entry,coinduction step,165,168
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,500,Lemma eventless_spin,entry,coinduction,90,70
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,517,Lemma remove_events_eventless_equivE,entry,coinduction,147,202
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,528,Lemma remove_events_eventless,entry,coinduction step,125,212
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,539,Lemma delay_eventless,entry,coinduction,68,101
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,547,Lemma eqitE_inv_Tau,entry,coinduction step,173,498
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,572,Lemma inv_remove_events,entry,coinduction step,203,1853
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,628,Lemma remove_events_eqitE,entry,coinduction step,224,166
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,662,Lemma equivE_sym,entry,coinduction step,124,98
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,715,Lemma itree_includes_mono,mono,monauto,74,20
+old-verbose,extra/Dijkstra/ITreeDijkstra.v,765,Lemma bind_ret_failure,step,step,104,339
+old-verbose,extra/Dijkstra/IterRel.v,23,Lemma not_wf_F_mono,mono,monauto,52,20
+old-verbose,extra/Dijkstra/IterRel.v,37,Lemma neg_wf_from_not_wf_from_l,entry,coinduction,79,402
+old-verbose,extra/Dijkstra/IterRel.v,52,Lemma neg_wf_from_not_wf_from_r,step,step,80,232
+old-verbose,extra/Dijkstra/IterRel.v,74,Lemma intro_not_wf,entry,coinduction,161,162
+old-verbose,extra/Dijkstra/PureITreeBasics.v,29,Lemma spin_bind,entry,coinduction,104,53
+old-verbose,extra/Dijkstra/PureITreeBasics.v,52,Lemma div_spin_eutt,entry,coinduction,88,346
+old-verbose,extra/Dijkstra/PureITreeBasics.v,64,Lemma eutt_reta_or_div_aux,entry,coinduction,100,425
+old-verbose,extra/Dijkstra/PureITreeBasics.v,95,Lemma eutt_ret_euttge,entry,icoinduction,108,226
+old-verbose,extra/Dijkstra/PureITreeBasics.v,108,Lemma unfold_spin,step,step,81,41
+old-verbose,extra/Dijkstra/PureITreeDijkstra.v,250,Lemma iter_monot,entry,coinduction step,97,237
+old-verbose,extra/Dijkstra/StateIOTrace.v,177,Lemma print_mults_sats_spec,entry,coinduction gfp step,125,3615
+old-verbose,extra/Dijkstra/StateSpecT.v,167,Lemma iter_inl_spin_state,entry,coinduction,190,358
+old-verbose,extra/Dijkstra/TracesIT.v,329,Lemma decide_ex_satisfies_spec,entry,coinduction step,108,2074
+old-verbose,extra/ITrace/ITraceBind.v,103,Lemma peel_t_ret,step,step,100,227
+old-verbose,extra/ITrace/ITraceBind.v,118,Lemma peel_refine_t,entry,icoinduction step,155,3156
+old-verbose,extra/ITrace/ITraceBind.v,215,Lemma proper_peel_eutt_l,entry,icoinduction step,135,3114
+old-verbose,extra/ITrace/ITraceBind.v,317,Lemma proper_peel_eutt_r,entry,coinduction step,134,4178
+old-verbose,extra/ITrace/ITraceBind.v,434,Lemma not_peel_vis_ret,step,step,167,922
+old-verbose,extra/ITrace/ITraceBind.v,460,Lemma peel_ret_inv,step,step,142,1762
+old-verbose,extra/ITrace/ITraceBind.v,507,Lemma eqitF_observe_peel_cont_vis,chain,Chain elem,547,304
+old-verbose,extra/ITrace/ITraceBind.v,530,Lemma proper_peel_cont_eutt_l,entry,icoinduction step,162,1587
+old-verbose,extra/ITrace/ITraceBind.v,577,Lemma peel_cont_ret_inv,entry,coinduction step,134,506
+old-verbose,extra/ITrace/ITraceBind.v,593,Lemma proper_peel_cont_eutt_r,entry,coinduction step unstep,161,1681
+old-verbose,extra/ITrace/ITraceBind.v,654,Lemma vis_refine_peel,step,step,251,528
+old-verbose,extra/ITrace/ITraceBind.v,673,Lemma vis_refine_peel_cont,step,step,259,423
+old-verbose,extra/ITrace/ITraceBind.v,688,Lemma spin_not_vis,step,step,113,114
+old-verbose,extra/ITrace/ITraceBind.v,712,Lemma vis_peel_l,step,step,251,2348
+old-verbose,extra/ITrace/ITraceBind.v,766,Lemma vis_peel_r,step,step,239,1246
+old-verbose,extra/ITrace/ITraceBind.v,794,Lemma peel_cont_vis_eutt,step,step,242,264
+old-verbose,extra/ITrace/ITraceBind.v,805,Lemma peel_cont_refine_t,step,step,206,933
+old-verbose,extra/ITrace/ITraceBind.v,840,Lemma trace_prefix_tau_ret,step,step,318,1022
+old-verbose,extra/ITrace/ITraceBind.v,874,Lemma trace_prefix_vis_evans,step,step,587,530
+old-verbose,extra/ITrace/ITraceBind.v,922,Lemma trace_prefix_peel_ret_vis,step,step,311,281
+old-verbose,extra/ITrace/ITraceBind.v,942,Lemma trace_prefix_peel_ret_vis_empty,step,step,337,289
+old-verbose,extra/ITrace/ITraceBind.v,962,Lemma trace_prefix_peel,entry,coinduction step,165,3072
+old-verbose,extra/ITrace/ITraceBind.v,1047,Lemma bind_peel_ret_tau_aux,step,step,166,533
+old-verbose,extra/ITrace/ITraceBind.v,1074,Lemma bind_trigger_refine,step,step,269,413
+old-verbose,extra/ITrace/ITraceFacts.v,100,Lemma append_vis,step,step,158,60
+old-verbose,extra/ITrace/ITraceFacts.v,126,Lemma converge_itrace_ev_list,step,step,171,274
+old-verbose,extra/ITrace/ITraceFacts.v,166,Lemma append_div,step,step,152,148
+old-verbose,extra/ITrace/ITraceFacts.v,193,Lemma trace_refine_proper_left',entry,icoinduction step unstep,195,1590
+old-verbose,extra/ITrace/ITraceFacts.v,239,Lemma trace_refine_proper_right',entry,icoinduction step unstep,194,1472
+old-verbose,extra/ITrace/ITraceFacts.v,290,Lemma trace_refine_ret,step,step,104,42
+old-verbose,extra/ITrace/ITraceFacts.v,296,Lemma trace_refine_ret_inv_r,step,step,114,148
+old-verbose,extra/ITrace/ITraceFacts.v,306,Lemma trace_refine_ret_inv_l,step,step,123,148
+old-verbose,extra/ITrace/ITraceFacts.v,316,Lemma trace_refine_vis_inv,step,step,203,169
+old-verbose,extra/ITrace/ITraceFacts.v,326,Lemma trace_refine_vis_add,step,step,173,95
+old-verbose,extra/ITrace/ITraceFacts.v,365,Lemma itree_refine_nonempty,entry,icoinduction,112,400
+old-verbose,extra/ITrace/ITraceFacts.v,381,Lemma refine_set_eq_to_eutt_vis_aux,step,step,429,1198
+old-verbose,extra/ITrace/ITraceFacts.v,428,Lemma trace_refine_vis,step,step,192,452
+old-verbose,extra/ITrace/ITraceFacts.v,448,Lemma trace_refine_vis_l,step,step,202,330
+old-verbose,extra/ITrace/ITraceFacts.v,496,Lemma trace_refine_all_infinite,entry,coinduction step,145,661
+old-verbose,extra/ITrace/ITraceFacts.v,518,Lemma trace_refine_converge_bind,step,step,231,560
+old-verbose,extra/ITrace/ITraceFacts.v,537,Lemma trace_refine_diverge_bind,entry,icoinduction step unstep,207,692
+old-verbose,extra/ITrace/ITraceFacts.v,560,Lemma refine_set_eq_to_eutt,entry,icoinduction step,128,3024
+old-verbose,extra/ITrace/ITraceFacts.v,667,Lemma trace_refine_bind_cont_inv,entry,coinduction step,230,995
+old-verbose,extra/ITrace/ITracePreds.v,36,Lemma trace_forall_mono,mono,monauto,86,20
+old-verbose,extra/ITrace/ITracePreds.v,44,Lemma trace_forall_proper_aux,entry,icoinduction step,214,397
+old-verbose,extra/ITrace/ITracePreds.v,68,Lemma forall_spin,entry,icoinduction,83,60
+old-verbose,extra/ITrace/ITracePreds.v,89,Lemma trace_inf_often_mono,mono,monauto,86,20
+old-verbose,extra/ITrace/ITracePreds.v,145,Lemma state_machine_mono,mono,monauto,63,20
+old-verbose,extra/ITrace/ITracePreds.v,152,Lemma state_machine_proper_aux,entry,icoinduction step unstep,138,572
+old-verbose,extra/ITrace/ITracePrefix.v,45,Lemma trace_prefix_mono,mono,monauto,78,20
+old-verbose,extra/ITrace/ITracePrefix.v,52,Lemma prefix_vis,step,step,186,314
+old-verbose,extra/ITrace/ITracePrefix.v,70,Lemma trace_prefix_proper_aux_vis,step,gfp step,460,630
+old-verbose,extra/ITrace/ITracePrefix.v,103,Lemma trace_prefix_tau_inv,step,step,182,364
+old-verbose,extra/ITrace/ITracePrefix.v,123,Lemma trace_prefix_proper_l,entry,icoinduction step unstep,133,2574
+old-verbose,extra/ITrace/ITracePrefix.v,191,Lemma trace_prefixF_tau_inv_r,step,step,215,187
+old-verbose,extra/ITrace/ITracePrefix.v,207,Lemma trace_prefixF_vis_l,step,step,390,499
+old-verbose,extra/ITrace/ITracePrefix.v,238,Lemma trace_prefix_proper_r,entry,icoinduction step,133,825
+old-verbose,extra/ITrace/ITracePrefix.v,277,Lemma ind_comb_bind,step,step,148,184
+old-verbose,extra/ITrace/ITracePrefix.v,311,Lemma converge_trace_prefix,step,step,153,368
+old-verbose,extra/ITrace/ITracePrefix.v,324,Lemma trace_prefix_div,entry,icoinduction step unstep,123,351
+old-verbose,extra/Secure/SecureEqBind.v,19,Lemma eqit_bind_shalt_aux1,entry,coinduction step unstep,508,531
+old-verbose,extra/Secure/SecureEqBind.v,46,Lemma eqit_bind_shalt_aux2,entry,coinduction step unstep,501,498
+old-verbose,extra/Secure/SecureEqBind.v,78,Lemma secure_eqit_bind_chain,entry,Chain elem step tower induction,428,2111
+old-verbose,extra/Secure/SecureEqBind.v,120,Lemma iter_bind_shalt_aux1,entry,coinduction step,726,337
+old-verbose,extra/Secure/SecureEqBind.v,158,Lemma iter_bind_shalt_aux2,entry,coinduction step,726,336
+old-verbose,extra/Secure/SecureEqBind.v,197,Lemma iter_bind_aux,entry,Chain elem step tower induction,751,1328
+old-verbose,extra/Secure/SecureEqBind.v,252,Lemma secure_eqit_iter,entry,icoinduction step,412,903
+old-verbose,extra/Secure/SecureEqBind.v,289,Lemma secure_eqit_ret,step,step,201,42
+old-verbose,extra/Secure/SecureEqEuttHalt.v,23,Instance eq_itree_proper_secureChain,entry,Chain elem step tower induction unstep,215,2981
+old-verbose,extra/Secure/SecureEqEuttHalt.v,108,Instance eq_itree_proper_secureChain_mon,chain,Chain elem,278,88
+old-verbose,extra/Secure/SecureEqEuttHalt.v,116,Lemma tau_eqit_secure,step,step unstep,188,256
+old-verbose,extra/Secure/SecureEqEuttHalt.v,127,Lemma unpriv_e_eqit_secure,step,step unstep,241,459
+old-verbose,extra/Secure/SecureEqEuttHalt.v,146,Lemma eses_au_vis_r,step,step unstep,572,731
+old-verbose,extra/Secure/SecureEqEuttHalt.v,177,Lemma eses_au_vis_l,step,step unstep,572,731
+old-verbose,extra/Secure/SecureEqEuttHalt.v,208,Lemma eses_aux_ret_r,step,step unstep,393,580
+old-verbose,extra/Secure/SecureEqEuttHalt.v,252,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,205,3194
+old-verbose,extra/Secure/SecureEqEuttHalt.v,337,Lemma eqit_secure_TauLR,step,step unstep,307,883
+old-verbose,extra/Secure/SecureEqEuttHalt.v,371,Lemma eqit_secure_TauLVisR,step,step unstep,377,884
+old-verbose,extra/Secure/SecureEqEuttHalt.v,401,Lemma eqit_secure_TauRVisL,step,step unstep,355,896
+old-verbose,extra/Secure/SecureEqEuttHalt.v,431,Lemma eqit_secure_VisLR,step,step unstep,442,1127
+old-verbose,extra/Secure/SecureEqEuttHalt.v,469,Lemma eqit_secure_private_VisLR,step,step,469,39
+old-verbose,extra/Secure/SecureEqEuttHalt.v,485,Lemma eqit_secure_private_VisL,step,step unstep,383,58
+old-verbose,extra/Secure/SecureEqEuttHalt.v,498,Lemma eqit_secure_private_VisR,step,step unstep,382,58
+old-verbose,extra/Secure/SecureEqEuttHalt.v,511,Lemma eqit_secure_public_Vis,step,step,376,110
+old-verbose,extra/Secure/SecureEqEuttHalt.v,523,Lemma eqit_secure_trans_aux1,step,step unstep,511,806
+old-verbose,extra/Secure/SecureEqEuttHalt.v,560,Lemma eqit_secure_trans_aux2,step,step unstep,733,1016
+old-verbose,extra/Secure/SecureEqEuttHalt.v,604,Lemma secret_halt_trans_1,entry,icoinduction step,333,1971
+old-verbose,extra/Secure/SecureEqEuttHalt.v,668,Lemma secret_halt_trans_2,entry,icoinduction step unstep,334,1531
+old-verbose,extra/Secure/SecureEqEuttHalt.v,716,Lemma eqit_secure_RR_imp,entry,icoinduction step,253,415
+old-verbose,extra/Secure/SecureEqEuttHalt.v,747,Lemma eqit_secure_trans,entry,icoinduction step unstep,317,9103
+old-verbose,extra/Secure/SecureEqEuttHalt.v,986,Lemma eqit_itree_eqit_secure,entry,coinduction step,208,1282
+old-verbose,extra/Secure/SecureEqEuttTrans.v,17,Lemma eses_aux3,step,step unstep,467,469
+old-verbose,extra/Secure/SecureEqEuttTrans.v,42,Lemma eses_aux4,step,step unstep,662,841
+old-verbose,extra/Secure/SecureEqEuttTrans.v,77,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,291,2975
+old-verbose,extra/Secure/SecureEqHalt.v,168,Lemma eqit_secure_sym,entry,icoinduction step,194,307
+old-verbose,extra/Secure/SecureEqHalt.v,181,Lemma secure_eqit_mono,entry,coinduction step,245,362
+old-verbose,extra/Secure/SecureEqHaltProgInsens.v,263,Lemma eqit_secure_sym,entry,icoinduction step,194,185
+old-verbose,extra/Secure/SecureEqHaltProgInsens.v,272,Lemma secure_eqit_mono,entry,coinduction step,245,246
+old-verbose,extra/Secure/SecureEqProgInsens.v,94,Lemma eqit_secure_imp_pi_eqit_scure,entry,icoinduction step,197,726
+old-verbose,extra/Secure/SecureEqProgInsens.v,116,Lemma pi_eqit_secure_sym,entry,icoinduction step,196,203
+old-verbose,extra/Secure/SecureEqProgInsens.v,126,Lemma pi_secure_eqit_mono,entry,coinduction step,254,294
+old-verbose,extra/Secure/SecureEqProgInsens.v,142,Lemma pi_eqit_secure_spin,entry,icoinduction,154,61
+old-verbose,extra/Secure/SecureEqProgInsens.v,148,Lemma pi_eqit_secure_private_halt,step,step,204,73
+old-verbose,extra/Secure/SecureEqProgInsens.v,155,Lemma pi_eqit_secure_mixed_trans_aux1,entry,coinduction step,293,426
+old-verbose,extra/Secure/SecureEqProgInsens.v,172,Lemma pi_eqit_secure_mixed_trans,entry,coinduction step,274,1557
+old-verbose,extra/Secure/SecureEqProgInsens.v,203,Lemma pi_eqit_secure_RR_imp,entry,icoinduction step,281,291
+old-verbose,extra/Secure/SecureEqProgInsens.v,334,Instance pi_eqit_secure_proper_secureChain,entry,Chain elem step tower induction,230,717
+old-verbose,extra/Secure/SecureEqProgInsens.v,379,Lemma pi_eqit_secure_ret,step,step,159,42
+old-verbose,extra/Secure/SecureEqProgInsens.v,385,Lemma pi_eqit_secure_bind,entry,Chain elem step tower induction,369,1100
+old-verbose,extra/Secure/SecureEqProgInsens.v,420,Lemma pi_eqit_secure_iter_bind_aux,entry,Chain elem step tower induction,780,838
+old-verbose,extra/Secure/SecureEqProgInsens.v,463,Lemma secure_eqit_iter,entry,icoinduction step,418,1542
+old-verbose,extra/Secure/SecureEqProgInsens.v,502,Lemma secure_eqit_ret,step,step,201,42
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,24,Lemma pi_eqit_secure_pub_vis,step,step,261,42
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,33,Lemma pi_eqit_secure_priv_vislr,step,step,308,42
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,42,Lemma pi_eqit_secure_priv_visl,step,step,252,42
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,51,Lemma pi_eqit_secure_priv_visr,step,step,252,42
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,91,Instance pi_eqit_secure_chain_proper_iff,chain,Chain elem,221,272
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,107,Lemma pi_eqit_secure_trans_ret,entry,coinduction icoinduction step,316,667
+old-verbose,extra/Secure/SecureEqProgInsensFacts.v,132,Lemma pi_eqit_secure_iter_ret,entry,coinduction step,316,1258
+old-verbose,extra/Secure/SecureEqProper.v,31,Lemma eqit_secure_shalt_refl,step,step,197,54
+old-verbose,extra/Secure/SecureEqProper.v,200,Instance eqit_secure_proper_chain,entry,Chain elem step tower induction unstep,280,2964
+old-verbose,extra/Secure/SecureStateHandler.v,98,Instance proper_diverges_with_elem,chain,Chain elem,156,92
+old-verbose,extra/Secure/SecureStateHandler.v,111,Lemma diverges_with_bind,entry,coinduction step,169,303
+old-verbose,extra/Secure/SecureStateHandler.v,126,Lemma diverges_with_halt,step,step,154,63
+old-verbose,extra/Secure/SecureStateHandler.v,132,Lemma diverges_secure_equiv_halt_r,entry,coinduction step,241,409
+old-verbose,extra/Secure/SecureStateHandler.v,151,Lemma diverges_secure_equiv_halt_l,entry,icoinduction step,241,412
+old-verbose,extra/Secure/SecureStateHandler.v,169,Lemma diverges_with_spin,entry,icoinduction,74,65
+old-verbose,extra/Secure/SecureStateHandler.v,177,Lemma eqit_secure_silent_diverge,entry,coinduction gfp step unstep,234,2555
+old-verbose,extra/Secure/SecureStateHandler.v,232,Lemma silent_diverges_eqit_secure_spin,entry,coinduction step unstep,198,849
+old-verbose,extra/Secure/SecureStateHandler.v,254,Lemma silent_terminates_eqit_secure_ret,step,step unstep,235,788
+old-verbose,extra/Secure/SecureStateHandler.v,293,Lemma diverge_with_respectful_handler,entry,coinduction step,211,667
+old-verbose,extra/Secure/SecureStateHandler.v,310,Lemma interp_eqit_secure_state,entry,coinduction step unstep,247,5855
+old-verbose,extra/Secure/SecureStateHandlerPi.v,53,Lemma diverges_with_spin,entry,icoinduction,74,48
+old-verbose,extra/Secure/SecureStateHandlerPi.v,59,Lemma pi_eqit_secure_silent_divergel,entry,coinduction step,189,305
+old-verbose,extra/Secure/SecureStateHandlerPi.v,82,Lemma silent_terminates_eqit_secure_ret,step,step,245,254
+old-verbose,extra/Secure/SecureStateHandlerPi.v,103,Lemma diverges_with_bind,entry,icoinduction step,133,153
+old-verbose,extra/Secure/SecureStateHandlerPi.v,113,Lemma interp_pi_eqit_secure_state,entry,accumulate coinduction step unstep,256,5495
+old-verbose,extra/Secure/StrongBisimProper.v,11,Instance strong_bisim_proper_chain,chain,Chain elem,141,98
+new-verbose,theories/Core/KTreeFacts.v,43,Lemma bind_iter,entry,coinduction step,259,339
+new-verbose,theories/Core/KTreeFacts.v,76,Lemma eq_itree_iter',entry,coinduction step,343,180
+new-verbose,theories/Core/KTreeFacts.v,94,Lemma eutt_iter',entry,coinduction step,331,153
+new-verbose,theories/Core/KTreeFacts.v,112,Lemma eutt_iter'',entry,coinduction step,358,174
+new-verbose,theories/Core/KTreeFacts.v,203,Instance IterNatural_ktree,entry,coinduction,69,284
+new-verbose,theories/Core/KTreeFacts.v,217,Lemma iter_dinatural_ktree,entry,coinduction,414,209
+new-verbose,theories/Core/KTreeFacts.v,278,Lemma iter_codiagonal_ktree,entry,accumulate coinduction,252,588
+new-verbose,theories/Core/KTreeFacts.v,331,Lemma cat_iter,entry,coinduction step,192,540
+new-verbose,theories/Eq/Eqit.v,130,Lemma eqitF_mono,mono,monauto,60,20
+new-verbose,theories/Eq/Eqit.v,341,Goal eutt,step,elem step unstep,17,320
+new-verbose,theories/Eq/Eqit.v,460,Instance eqit_Proper_R,entry,icoinduction step,143,351
+new-verbose,theories/Eq/Eqit.v,506,Lemma eqit_flip,entry,icoinduction step,143,91
+new-verbose,theories/Eq/Eqit.v,529,Lemma eqit_mono,entry,icoinduction step,149,131
+new-verbose,theories/Eq/Eqit.v,587,Instance Reflexive_eqit,entry,icoinduction,91,91
+new-verbose,theories/Eq/Eqit.v,601,Instance Reflexive_elem,chain,Chain elem,125,55
+new-verbose,theories/Eq/Eqit.v,609,Instance Symmetric_elem,entry,Chain elem tower induction,119,76
+new-verbose,theories/Eq/Eqit.v,639,Lemma eqit_inv_Tau_l,step,step,90,187
+new-verbose,theories/Eq/Eqit.v,652,Lemma eqit_inv_Tau_r,step,step,90,187
+new-verbose,theories/Eq/Eqit.v,665,Lemma eqitF_inv_Tau,step,gfp step unstep,178,448
+new-verbose,theories/Eq/Eqit.v,685,Lemma eqit_inv_Tau,step,step,90,57
+new-verbose,theories/Eq/Eqit.v,693,Lemma eqit_inv,step,step,59,534
+new-verbose,theories/Eq/Eqit.v,710,Lemma euttge_tau_r_inv,step,step,125,65
+new-verbose,theories/Eq/Eqit.v,717,Lemma euttge_tau_inv,step,step unstep,158,281
+new-verbose,theories/Eq/Eqit.v,739,Instance euttge_proper_euttChain,entry,elem step tower induction unstep,164,1905
+new-verbose,theories/Eq/Eqit.v,812,Instance euttge_proper_euttChain_mon,chain,elem,194,70
+new-verbose,theories/Eq/Eqit.v,821,Instance euttge_proper_eutt,chain,Chain,177,93
+new-verbose,theories/Eq/Eqit.v,853,Instance eq_proper_euttChain,chain,elem,158,181
+new-verbose,theories/Eq/Eqit.v,865,Instance eq_proper_eqit,entry,icoinduction step,143,1053
+new-verbose,theories/Eq/Eqit.v,903,Lemma not_euttge_proper_euttgeChain,step,elem step,170,310
+new-verbose,theories/Eq/Eqit.v,919,Lemma euttge_proper_flip_euttgeChain,chain,elem,168,6
+new-verbose,theories/Eq/Eqit.v,930,Instance euttge_eq_proper_euttgeChain,entry,elem step tower induction unstep,173,1581
+new-verbose,theories/Eq/Eqit.v,988,Instance eq_proper_euttgeChain,chain,elem,162,223
+new-verbose,theories/Eq/Eqit.v,1005,Instance eq_proper_eq_itreeChain,entry,elem step tower induction,166,352
+new-verbose,theories/Eq/Eqit.v,1038,Lemma eqit_trans,entry,icoinduction step unstep,182,1410
+new-verbose,theories/Eq/Eqit.v,1131,Instance Transitive_elem,entry,Chain elem tower induction,129,91
+new-verbose,theories/Eq/Eqit.v,1139,Instance Equivalence_elem,chain,Chain elem,132,41
+new-verbose,theories/Eq/Eqit.v,1215,Goal eutt,step,step unstep,17,189
+new-verbose,theories/Eq/Eqit.v,1256,Goal eutt,step,step unstep,40,93
+new-verbose,theories/Eq/Eqit.v,1285,Goal u,entry,icoinduction step,20,57
+new-verbose,theories/Eq/Eqit.v,1333,Instance eqit_observe,step,step,96,56
+new-verbose,theories/Eq/Eqit.v,1339,Instance eqit_tauF,step,step,92,49
+new-verbose,theories/Eq/Eqit.v,1345,Instance eqit_VisF,step,step,124,69
+new-verbose,theories/Eq/Eqit.v,1351,Instance observing_sub_eqit,step,step,81,95
+new-verbose,theories/Eq/Eqit.v,1358,Instance observing_sub_elem,step,Chain elem step,142,73
+new-verbose,theories/Eq/Eqit.v,1398,Lemma eqitree_inv_Vis_r,step,step,144,133
+new-verbose,theories/Eq/Eqit.v,1412,Lemma eqit_inv_Ret,step,step,98,41
+new-verbose,theories/Eq/Eqit.v,1419,Lemma eqit_inv_Vis_weak,step,step,220,105
+new-verbose,theories/Eq/Eqit.v,1429,Lemma eqit_inv_Vis,step,step,193,79
+new-verbose,theories/Eq/Eqit.v,1449,Lemma eqit_Tau_l,step,step,123,59
+new-verbose,theories/Eq/Eqit.v,1455,Lemma eqit_Tau_r,step,step,123,59
+new-verbose,theories/Eq/Eqit.v,1474,Lemma simpobs,step,step unstep,72,87
+new-verbose,theories/Eq/Eqit.v,1551,Lemma tau_eutt_RR_l,step,step,144,145
+new-verbose,theories/Eq/Eqit.v,1561,Lemma tau_eutt_RR_r,step,step,144,141
+new-verbose,theories/Eq/Eqit.v,1571,Lemma eutt_inv_Ret_l,step,step,82,248
+new-verbose,theories/Eq/Eqit.v,1586,Lemma eutt_inv_Ret_r,step,step,82,249
+new-verbose,theories/Eq/Eqit.v,1624,Lemma bind_trigger,step,step,113,77
+new-verbose,theories/Eq/Eqit.v,1652,Lemma eqit_Tau,step,step unstep,114,492
+new-verbose,theories/Eq/Eqit.v,1675,Lemma eqit_Vis_gen,step,step,208,68
+new-verbose,theories/Eq/Eqit.v,1691,Lemma eqit_Ret,step,step,94,71
+new-verbose,theories/Eq/Eqit.v,1706,Lemma eqit_bind_chain,entry,Chain elem step tower induction,305,483
+new-verbose,theories/Eq/Eqit.v,1754,Lemma eutt_bind_b,step,elem step,214,86
+new-verbose,theories/Eq/Eqit.v,1821,Lemma eqit_map,step,step,224,92
+new-verbose,theories/Eq/Eqit.v,1842,Instance eqitF_cong_eqit,step,gfp step unstep,157,58
+new-verbose,theories/Eq/Eqit.v,1851,Instance trans_elem_eq_itree_mon,chain,Chain elem,115,51
+new-verbose,theories/Eq/Eqit.v,1863,Instance elem_observing_proper,chain,Chain elem,155,171
+new-verbose,theories/Eq/Eqit.v,1874,Lemma bind_ret_r,entry,icoinduction,79,293
+new-verbose,theories/Eq/Eqit.v,1917,Lemma bind_bind,entry,icoinduction step,167,453
+new-verbose,theories/Eq/Eqit.v,2026,Lemma eqit_inv_bind_ret,step,step,233,868
+new-verbose,theories/Eq/Eqit.v,2090,Lemma eqit_inv_bind_vis,step,step,381,1238
+new-verbose,theories/Eq/Eqit.v,2155,Lemma eqit_inv_bind_tau,step,step,325,1235
+new-verbose,theories/Eq/Eqit.v,2212,Lemma eutt_Ret_spin_abs,step,step,117,220
+new-verbose,theories/Eq/Eqit.v,2225,Lemma eutt_spin_Ret_abs,step,step,117,220
+new-verbose,theories/Eq/Eqit.v,2238,Lemma eutt_Vis_spin_abs,step,step,145,222
+new-verbose,theories/Eq/Eqit.v,2251,Lemma eutt_spin_Vis_abs,step,step,145,222
+new-verbose,theories/Eq/Eqit.v,2268,Lemma Equivalence_elem_ff,chain,Chain elem,116,41
+new-verbose,theories/Eq/Eqit.v,2274,Lemma Reflexive_elem_eutt,chain,Chain elem,110,30
+new-verbose,theories/Eq/Eqit.v,2278,Lemma Symmetric_elem_eutt,chain,Chain elem,110,30
+new-verbose,theories/Eq/Eqit.v,2283,Lemma Proper_elem_bind,step,Chain elem step,223,63
+new-verbose,theories/Eq/Eqit.v,2389,Lemma eutt_conj,entry,icoinduction step unstep,132,525
+new-verbose,theories/Eq/Eqit.v,2456,Lemma eutt_sub_self,entry,icoinduction step,122,685
+new-verbose,theories/Eq/Eqit.v,2483,Instance observing_eq_chain,step,Chain elem step,159,47
+new-verbose,theories/Eq/Rutt.v,69,Lemma rutt_mono,mono,monauto,45,20
+new-verbose,theories/Eq/Rutt.v,139,Lemma rutt_Ret,step,step,106,44
+new-verbose,theories/Eq/Rutt.v,144,Lemma rutt_inv_Ret,step,step,72,47
+new-verbose,theories/Eq/Rutt.v,150,Lemma rutt_inv_Ret_l,step,step,94,344
+new-verbose,theories/Eq/Rutt.v,161,Lemma rutt_inv_Ret_r,step,step,94,344
+new-verbose,theories/Eq/Rutt.v,173,Lemma rutt_inv_Tau_l,step,step,83,193
+new-verbose,theories/Eq/Rutt.v,185,Lemma rutt_inv_Tau_r,step,step,83,193
+new-verbose,theories/Eq/Rutt.v,196,Lemma rutt_add_Tau_l,step,step,83,56
+new-verbose,theories/Eq/Rutt.v,202,Lemma rutt_add_Tau_r,step,step,83,56
+new-verbose,theories/Eq/Rutt.v,214,Lemma rutt_Vis,step,step,226,48
+new-verbose,theories/Eq/Rutt.v,223,Lemma rutt_inv_Vis_l,step,step,209,460
+new-verbose,theories/Eq/Rutt.v,241,Lemma rutt_inv_Vis_r,step,step,211,460
+new-verbose,theories/Eq/Rutt.v,259,Lemma rutt_inv_Vis,step,step,212,95
+new-verbose,theories/Eq/RuttFacts.v,100,Lemma rutt_flip,entry,coinduction step,158,405
+new-verbose,theories/Eq/RuttFacts.v,117,Instance rutt_Proper_R,entry,coinduction step,130,636
+new-verbose,theories/Eq/RuttFacts.v,142,Instance eq_proper_ruttChain,entry,Chain elem step tower induction unstep,187,1081
+new-verbose,theories/Eq/RuttFacts.v,191,Instance euttge_proper_ruttChain,entry,Chain elem step tower induction unstep,193,2032
+new-verbose,theories/Eq/RuttFacts.v,263,Lemma rutt_cong_eutt,entry,coinduction step unstep,154,2580
+new-verbose,theories/Eq/RuttFacts.v,383,Lemma rutt_bind,entry,coinduction step,323,533
+new-verbose,theories/Eq/RuttFacts.v,426,Lemma interp_mrec_rutt,entry,coinduction step,266,1017
+new-verbose,theories/Eq/SimUpToTaus.v,50,Lemma suttF_mono,mono,monauto,46,20
+new-verbose,theories/Eq/SimUpToTaus.v,90,Lemma sutt_inv_vis,step,step,175,80
+new-verbose,theories/Eq/SimUpToTaus.v,99,Lemma sutt_tau_right,step,step,135,52
+new-verbose,theories/Eq/SimUpToTaus.v,108,Lemma sutt_tau_left,step,step,134,44
+new-verbose,theories/Eq/SimUpToTaus.v,117,Lemma sutt_elim_tau_right,entry,icoinduction step,138,175
+new-verbose,theories/Eq/SimUpToTaus.v,129,Lemma suttF_inv_tau_left,step,gfp step,197,153
+new-verbose,theories/Eq/SimUpToTaus.v,140,Lemma sutt_inv_tau_left,step,step,136,65
+new-verbose,theories/Eq/SimUpToTaus.v,149,Theorem sutt_eutt,entry,icoinduction step,151,829
+new-verbose,theories/Eq/SimUpToTaus.v,177,Theorem eutt_sutt,entry,coinduction step,127,242
+new-verbose,theories/Eq/SimUpToTaus.v,192,Lemma sutt_bind',entry,coinduction elem step,229,395
+new-verbose,theories/Eq/SimUpToTaus.v,213,Instance Proper_sutt,entry,coinduction step,136,611
+new-verbose,theories/Events/ExceptionFacts.v,53,Instance proper_eqitree_try_catch,entry,coinduction step,152,327
+new-verbose,theories/Events/ExceptionFacts.v,69,Instance proper_eutt_try_catch,entry,coinduction step,137,442
+new-verbose,theories/Events/ExceptionFacts.v,87,Instance proper_eqitree_throw_prefix_false,entry,coinduction step,139,259
+new-verbose,theories/Events/ExceptionFacts.v,101,Instance proper_eutt_throw_prefix,entry,coinduction step,106,362
+new-verbose,theories/Events/ExceptionFacts.v,145,Lemma try_catch_throw_prefix_nop,entry,coinduction,151,499
+new-verbose,theories/Events/ExceptionFacts.v,158,Lemma throw_prefix_bind_decomp,entry,coinduction,222,449
+new-verbose,theories/Events/ExceptionFacts.v,176,Lemma try_catch_to_throw_prefix,entry,coinduction,248,529
+new-verbose,theories/Events/ExceptionFacts.v,196,Lemma throw_prefix_of_try_catch,entry,coinduction,260,567
+new-verbose,theories/Events/ExceptionFacts.v,214,Lemma throw_prefix_bind,entry,coinduction step,266,569
+new-verbose,theories/Events/ExceptionFacts.v,233,Lemma throw_prefix_iter,entry,coinduction step,342,1361
+new-verbose,theories/Events/FailFacts.v,146,Instance interp_fail_eq_itree,entry,coinduction step,171,200
+new-verbose,theories/Events/FailFacts.v,168,Instance interp_fail_eutt,entry,coinduction step,140,317
+new-verbose,theories/Events/FailFacts.v,242,Lemma interp_fail_bind,entry,coinduction,247,325
+new-verbose,theories/Events/FailFacts.v,263,Lemma interp_failure_bind',entry,coinduction,189,308
+new-verbose,theories/Events/MapDefaultFacts.v,176,Lemma interp_map_id,entry,coinduction step,109,369
+new-verbose,theories/Events/MapDefaultFacts.v,197,Instance interp_map_proper,entry,coinduction step,145,542
+new-verbose,theories/Events/StateFacts.v,58,Instance eq_itree_interp_state,entry,coinduction step,163,249
+new-verbose,theories/Events/StateFacts.v,119,Lemma interp_state_bind,entry,coinduction,253,309
+new-verbose,theories/Events/StateFacts.v,142,Instance eutt_interp_state,entry,coinduction step,199,310
+new-verbose,theories/Events/StateFacts.v,159,Instance eutt_interp_state_eq,entry,coinduction step,185,290
+new-verbose,theories/Events/StateFacts.v,177,Lemma eutt_interp_state_aloop,entry,coinduction step,517,231
+new-verbose,theories/Events/StateFacts.v,222,Lemma eutt_eq_interp_state_iter,entry,coinduction,196,257
+new-verbose,theories/Events/StateFacts.v,239,Lemma eutt_interp_state_loop,step,step,451,501
+new-verbose,theories/Events/StateFacts.v,272,Lemma interp_state_iter,entry,coinduction step,275,283
+new-verbose,theories/Events/StateFacts.v,302,Lemma interp_state_iter'_eutt,entry,coinduction step,255,282
+new-verbose,theories/Interp/HandlerFacts.v,126,Instance IterNatural_Handler,entry,coinduction step,56,1732
+new-verbose,theories/Interp/HandlerFacts.v,225,Theorem interleaved_mrec,entry,coinduction,157,1423
+new-verbose,theories/Interp/HandlerFacts.v,303,Instance IterCodiagonal_Handler,entry,coinduction step,62,1717
+new-verbose,theories/Interp/InterpFacts.v,112,Instance eq_itree_interp,entry,coinduction step,129,233
+new-verbose,theories/Interp/InterpFacts.v,139,Instance eutt_interp,entry,coinduction step,129,392
+new-verbose,theories/Interp/InterpFacts.v,157,Instance euttge_interp,entry,coinduction step,198,336
+new-verbose,theories/Interp/InterpFacts.v,175,Instance eutt_interp',entry,coinduction step,164,299
+new-verbose,theories/Interp/InterpFacts.v,217,Lemma interp_bind,entry,coinduction,161,288
+new-verbose,theories/Interp/InterpFacts.v,236,Lemma interp_id_h,entry,coinduction,62,216
+new-verbose,theories/Interp/InterpFacts.v,248,Lemma interp_trigger_h,entry,coinduction,73,208
+new-verbose,theories/Interp/InterpFacts.v,261,Theorem interp_interp,entry,coinduction,154,197
+new-verbose,theories/Interp/InterpFacts.v,273,Lemma interp_translate,entry,coinduction,145,250
+new-verbose,theories/Interp/InterpFacts.v,287,Lemma translate_to_interp,entry,coinduction,124,206
+new-verbose,theories/Interp/InterpFacts.v,298,Lemma interp_forever,entry,coinduction,130,170
+new-verbose,theories/Interp/InterpFacts.v,312,Lemma interp_iter',entry,coinduction step,211,173
+new-verbose,theories/Interp/InterpFacts.v,339,Lemma interp_iter'_eutt,entry,coinduction step,198,160
+new-verbose,theories/Interp/RecursionFacts.v,56,Lemma unfold_interp_mrec,step,step,96,273
+new-verbose,theories/Interp/RecursionFacts.v,81,Instance eq_itree_mrec,entry,coinduction step,97,293
+new-verbose,theories/Interp/RecursionFacts.v,99,Theorem interp_mrec_bind,entry,coinduction step,167,359
+new-verbose,theories/Interp/RecursionFacts.v,118,Theorem interp_mrec_trigger,step,step,104,204
+new-verbose,theories/Interp/RecursionFacts.v,130,Theorem interp_mrec_as_interp,entry,coinduction,97,454
+new-verbose,theories/Interp/RecursionFacts.v,160,Theorem unfold_interp_mrec_h,entry,coinduction step,128,665
+new-verbose,theories/Interp/RecursionFacts.v,190,Instance Proper_interp_mrec,entry,coinduction step,220,338
+new-verbose,theories/Interp/RecursionFacts.v,233,Instance euttge_interp_mrec,entry,coinduction step,228,356
+new-verbose,theories/Interp/Traces.v,79,Lemma sutt_trace_incl,step,step,91,987
+new-verbose,theories/Interp/Traces.v,130,Lemma trace_incl_sutt,entry,coinduction,91,1406
+new-verbose,theories/Interp/Traces.v,175,Lemma trace_eq_eutt,entry,coinduction step,81,297
+new-verbose,theories/Interp/TranslateFacts.v,67,Instance eq_itree_translate',entry,icoinduction step,97,149
+new-verbose,theories/Interp/TranslateFacts.v,90,Lemma translate_bind,entry,icoinduction,164,234
+new-verbose,theories/Interp/TranslateFacts.v,104,Lemma translate_id,entry,coinduction,73,191
+new-verbose,theories/Interp/TranslateFacts.v,120,Lemma translate_cmpE,entry,coinduction,136,152
+new-verbose,theories/Interp/TranslateFacts.v,156,Instance eq_itree_translate,entry,coinduction step,125,159
+new-verbose,theories/Interp/TranslateFacts.v,169,Instance eutt_translate,entry,coinduction step,117,189
+new-verbose,theories/Interp/TranslateFacts.v,193,Lemma eutt_translate_gen,entry,coinduction step,164,145
+new-verbose,theories/Interp/TranslateFacts.v,214,Lemma translate_Vis_inv,step,step,189,261
+new-verbose,theories/Props/EuttNoRet.v,30,Lemma euttNoRet_spin,entry,icoinduction,102,66
+new-verbose,theories/Props/EuttNoRet.v,35,Lemma noret_bind_nop,entry,icoinduction,139,392
+new-verbose,theories/Props/EuttNoRet.v,60,Lemma all_infinite_euttNoRet,entry,icoinduction step,175,854
+new-verbose,theories/Props/EuttNoRet.v,84,Lemma euttNoRet_all_infinite,entry,coinduction step,139,543
+new-verbose,theories/Props/EuttNoRet.v,100,Lemma euttNoRet_sym,entry,icoinduction step,130,382
+new-verbose,theories/Props/Finite.v,177,Lemma all_finite_eutt_l,step,step,114,575
+new-verbose,theories/Props/Finite.v,219,Lemma any_finite_eutt_l,step,step,114,582
+new-verbose,theories/Props/HasPost.v,236,Lemma eutt_eq_itree,entry,coinduction step,101,436
+new-verbose,theories/Props/Infinite.v,39,Lemma any_infinite__mono,mono,monauto,74,20
+new-verbose,theories/Props/Infinite.v,49,Instance any_infinite_proper_eutt,entry,coinduction step,97,1436
+new-verbose,theories/Props/Infinite.v,85,Theorem spin_infinite,entry,coinduction,59,105
+new-verbose,theories/Props/Infinite.v,107,Lemma all_infinite__mono,mono,monauto,75,20
+new-verbose,theories/Props/Infinite.v,139,Instance eutt_proper_all_infinite,entry,coinduction step,97,1462
+new-verbose,theories/Props/Infinite.v,175,Lemma not_converge_to_all_infinite,entry,coinduction,139,472
+new-verbose,theories/Props/Leaf.v,107,Lemma Leaf_eutt_l,step,step,121,968
+new-verbose,theories/Props/Leaf.v,201,Lemma eqit_clo_bind_gen,entry,Chain elem step tower induction,384,830
+new-verbose,theories/Props/Leaf.v,302,Lemma has_post_of_Leaf,entry,icoinduction,120,284
+new-verbose,theories/Props/Leaf.v,421,Lemma Leaf_interp_subtree_inv,entry,coinduction,131,365
+new-verbose,theories/Props/Leaf.v,435,Lemma Leaf_interp_state_subtree_inv,entry,coinduction,171,384
+new-verbose,extra/IForest.v,157,Definition interp_iforest_mon,mono,mon,135,158
+new-verbose,extra/IForest.v,193,Lemma interp_iforest_ret,step,step,132,402
+new-verbose,extra/IForest.v,231,Instance interp_iforest_Proper,entry,Chain elem tower induction,181,417
+new-verbose,extra/IForest.v,260,Instance interp_iforest_Proper2,entry,Chain elem tower induction,178,417
+new-verbose,extra/IForest.v,301,Instance interp_iforest_Proper3,entry,Chain elem step tower induction,171,689
+new-verbose,extra/IForest.v,332,Lemma interp_iforest_correct_exec,entry,icoinduction,206,617
+new-verbose,extra/IForest.v,358,Instance interp_iforest_Proper_eq,entry,icoinduction step unstep,228,638
+new-verbose,extra/IForest.v,401,Lemma eutt_Leaf_,entry,icoinduction,151,312
+new-verbose,extra/IForest.v,422,Lemma interp_iforest_trigger,step,step,205,1129
+new-verbose,extra/IForest.v,474,Lemma interp_iforest_spin_accepts_anything,entry,icoinduction,142,66
+new-verbose,extra/IForest.v,483,Lemma interp_iforest_tau,step,step,180,171
+new-verbose,extra/IForest.v,499,Lemma interp_iforest_ret_inv,step,step,173,51
+new-verbose,extra/IForest.v,918,Lemma eutt_EQ_REL_Reflexive_,entry,icoinduction,97,380
+new-verbose,extra/Dijkstra/DelaySpecMonad.v,111,Instance DelaySpecMonadLaws,step,step,69,149
+new-verbose,extra/Dijkstra/DelaySpecMonad.v,204,Lemma iter_inl_spin,entry,coinduction,140,243
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,200,Lemma is_inf_mono,mono,monauto,58,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,226,Lemma bisim_mono,mono,monauto,56,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,234,Instance bisim_equiv,entry,coinduction,50,413
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,255,Instance proper_bisim_app,entry,coinduction step,74,230
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,267,Instance proper_bisim_inf_imp,entry,coinduction step,77,197
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,284,Lemma app_inf,entry,coinduction,88,119
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,300,Lemma forall_stream_mono,mono,monauto,94,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,317,Lemma inf_many_mono,mono,monauto,84,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,324,Lemma inf_many_inf,entry,coinduction step,95,136
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,333,Lemma inf_and_forall,entry,coinduction step,118,207
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,370,Lemma eqitE_mono,mono,monauto,83,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,390,Lemma eventless_mono,mono,monauto,70,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,398,Instance proper_eventless_imp,entry,coinduction step unstep,91,395
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,422,Lemma eutt_eventless,entry,coinduction step,174,636
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,447,Lemma eventless_div,entry,coinduction step,104,186
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,467,Lemma eqitE_imp_eutt,entry,coinduction step,155,115
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,476,Lemma eqitE_imp_eventlessl,entry,coinduction step,165,168
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,487,Lemma eqitE_imp_eventlessr,entry,coinduction step,165,168
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,498,Lemma eventless_spin,entry,coinduction,90,70
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,515,Lemma remove_events_eventless_equivE,entry,coinduction,147,202
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,526,Lemma remove_events_eventless,entry,coinduction step,125,212
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,537,Lemma delay_eventless,entry,coinduction,68,101
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,545,Lemma eqitE_inv_Tau,entry,coinduction step,173,498
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,570,Lemma inv_remove_events,entry,coinduction step,203,1853
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,626,Lemma remove_events_eqitE,entry,coinduction step,224,166
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,660,Lemma equivE_sym,entry,coinduction step,124,98
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,713,Lemma itree_includes_mono,mono,monauto,74,20
+new-verbose,extra/Dijkstra/ITreeDijkstra.v,763,Lemma bind_ret_failure,step,step,104,339
+new-verbose,extra/Dijkstra/IterRel.v,23,Lemma not_wf_F_mono,mono,monauto,52,20
+new-verbose,extra/Dijkstra/IterRel.v,37,Lemma neg_wf_from_not_wf_from_l,entry,coinduction,79,402
+new-verbose,extra/Dijkstra/IterRel.v,52,Lemma neg_wf_from_not_wf_from_r,step,step,80,232
+new-verbose,extra/Dijkstra/IterRel.v,74,Lemma intro_not_wf,entry,coinduction,161,162
+new-verbose,extra/Dijkstra/PureITreeBasics.v,27,Lemma spin_bind,entry,coinduction,104,53
+new-verbose,extra/Dijkstra/PureITreeBasics.v,50,Lemma div_spin_eutt,entry,coinduction,88,346
+new-verbose,extra/Dijkstra/PureITreeBasics.v,62,Lemma eutt_reta_or_div_aux,entry,coinduction,100,419
+new-verbose,extra/Dijkstra/PureITreeBasics.v,93,Lemma eutt_ret_euttge,entry,icoinduction,108,226
+new-verbose,extra/Dijkstra/PureITreeBasics.v,106,Lemma unfold_spin,step,step,81,41
+new-verbose,extra/Dijkstra/PureITreeDijkstra.v,250,Lemma iter_monot,entry,coinduction step,97,237
+new-verbose,extra/Dijkstra/StateIOTrace.v,177,Lemma print_mults_sats_spec,entry,coinduction gfp step,125,3615
+new-verbose,extra/Dijkstra/StateSpecT.v,167,Lemma iter_inl_spin_state,entry,coinduction,190,352
+new-verbose,extra/Dijkstra/TracesIT.v,329,Lemma decide_ex_satisfies_spec,entry,coinduction step,108,2076
+new-verbose,extra/ITrace/ITraceBind.v,102,Lemma peel_t_ret,step,step,100,227
+new-verbose,extra/ITrace/ITraceBind.v,117,Lemma peel_refine_t,entry,icoinduction step,155,3156
+new-verbose,extra/ITrace/ITraceBind.v,214,Lemma proper_peel_eutt_l,entry,icoinduction step,135,3114
+new-verbose,extra/ITrace/ITraceBind.v,316,Lemma proper_peel_eutt_r,entry,coinduction step,134,4178
+new-verbose,extra/ITrace/ITraceBind.v,433,Lemma not_peel_vis_ret,step,step,167,922
+new-verbose,extra/ITrace/ITraceBind.v,459,Lemma peel_ret_inv,step,step,142,1762
+new-verbose,extra/ITrace/ITraceBind.v,506,Lemma eqitF_observe_peel_cont_vis,chain,Chain elem,547,304
+new-verbose,extra/ITrace/ITraceBind.v,529,Lemma proper_peel_cont_eutt_l,entry,icoinduction step,162,1549
+new-verbose,extra/ITrace/ITraceBind.v,575,Lemma peel_cont_ret_inv,entry,coinduction step,134,506
+new-verbose,extra/ITrace/ITraceBind.v,591,Lemma proper_peel_cont_eutt_r,entry,coinduction step unstep,161,1685
+new-verbose,extra/ITrace/ITraceBind.v,652,Lemma vis_refine_peel,step,step,251,528
+new-verbose,extra/ITrace/ITraceBind.v,671,Lemma vis_refine_peel_cont,step,step,259,423
+new-verbose,extra/ITrace/ITraceBind.v,686,Lemma spin_not_vis,step,step,113,114
+new-verbose,extra/ITrace/ITraceBind.v,710,Lemma vis_peel_l,step,step,251,2348
+new-verbose,extra/ITrace/ITraceBind.v,764,Lemma vis_peel_r,step,step,239,1246
+new-verbose,extra/ITrace/ITraceBind.v,792,Lemma peel_cont_vis_eutt,step,step,242,264
+new-verbose,extra/ITrace/ITraceBind.v,803,Lemma peel_cont_refine_t,step,step,206,933
+new-verbose,extra/ITrace/ITraceBind.v,838,Lemma trace_prefix_tau_ret,step,step,318,1022
+new-verbose,extra/ITrace/ITraceBind.v,872,Lemma trace_prefix_vis_evans,step,step,587,530
+new-verbose,extra/ITrace/ITraceBind.v,920,Lemma trace_prefix_peel_ret_vis,step,step,311,281
+new-verbose,extra/ITrace/ITraceBind.v,940,Lemma trace_prefix_peel_ret_vis_empty,step,step,337,289
+new-verbose,extra/ITrace/ITraceBind.v,960,Lemma trace_prefix_peel,entry,coinduction step,165,3072
+new-verbose,extra/ITrace/ITraceBind.v,1045,Lemma bind_peel_ret_tau_aux,step,step,166,533
+new-verbose,extra/ITrace/ITraceBind.v,1072,Lemma bind_trigger_refine,step,step,269,413
+new-verbose,extra/ITrace/ITraceFacts.v,96,Lemma append_vis,step,step,158,60
+new-verbose,extra/ITrace/ITraceFacts.v,122,Lemma converge_itrace_ev_list,step,step,171,274
+new-verbose,extra/ITrace/ITraceFacts.v,162,Lemma append_div,step,step,152,148
+new-verbose,extra/ITrace/ITraceFacts.v,189,Lemma trace_refine_proper_left',entry,icoinduction step unstep,195,1590
+new-verbose,extra/ITrace/ITraceFacts.v,235,Lemma trace_refine_proper_right',entry,icoinduction step unstep,194,1472
+new-verbose,extra/ITrace/ITraceFacts.v,286,Lemma trace_refine_ret,step,step,104,42
+new-verbose,extra/ITrace/ITraceFacts.v,292,Lemma trace_refine_ret_inv_r,step,step,114,148
+new-verbose,extra/ITrace/ITraceFacts.v,302,Lemma trace_refine_ret_inv_l,step,step,123,148
+new-verbose,extra/ITrace/ITraceFacts.v,312,Lemma trace_refine_vis_inv,step,step,203,169
+new-verbose,extra/ITrace/ITraceFacts.v,322,Lemma trace_refine_vis_add,step,step,173,95
+new-verbose,extra/ITrace/ITraceFacts.v,361,Lemma itree_refine_nonempty,entry,icoinduction,112,400
+new-verbose,extra/ITrace/ITraceFacts.v,377,Lemma refine_set_eq_to_eutt_vis_aux,step,step,429,1198
+new-verbose,extra/ITrace/ITraceFacts.v,424,Lemma trace_refine_vis,step,step,192,452
+new-verbose,extra/ITrace/ITraceFacts.v,444,Lemma trace_refine_vis_l,step,step,202,330
+new-verbose,extra/ITrace/ITraceFacts.v,492,Lemma trace_refine_all_infinite,entry,coinduction step,145,634
+new-verbose,extra/ITrace/ITraceFacts.v,514,Lemma trace_refine_converge_bind,step,step,231,560
+new-verbose,extra/ITrace/ITraceFacts.v,533,Lemma trace_refine_diverge_bind,entry,icoinduction step unstep,207,687
+new-verbose,extra/ITrace/ITraceFacts.v,556,Lemma refine_set_eq_to_eutt,entry,icoinduction step,128,3024
+new-verbose,extra/ITrace/ITraceFacts.v,663,Lemma trace_refine_bind_cont_inv,entry,coinduction step,230,990
+new-verbose,extra/ITrace/ITracePreds.v,36,Lemma trace_forall_mono,mono,monauto,86,20
+new-verbose,extra/ITrace/ITracePreds.v,44,Lemma trace_forall_proper_aux,entry,icoinduction step,214,399
+new-verbose,extra/ITrace/ITracePreds.v,68,Lemma forall_spin,entry,icoinduction,83,60
+new-verbose,extra/ITrace/ITracePreds.v,89,Lemma trace_inf_often_mono,mono,monauto,86,20
+new-verbose,extra/ITrace/ITracePreds.v,145,Lemma state_machine_mono,mono,monauto,63,20
+new-verbose,extra/ITrace/ITracePreds.v,152,Lemma state_machine_proper_aux,entry,icoinduction step unstep,138,572
+new-verbose,extra/ITrace/ITracePrefix.v,45,Lemma trace_prefix_mono,mono,monauto,78,20
+new-verbose,extra/ITrace/ITracePrefix.v,52,Lemma prefix_vis,step,step,186,314
+new-verbose,extra/ITrace/ITracePrefix.v,70,Lemma trace_prefix_proper_aux_vis,step,gfp step,460,630
+new-verbose,extra/ITrace/ITracePrefix.v,103,Lemma trace_prefix_tau_inv,step,step,182,364
+new-verbose,extra/ITrace/ITracePrefix.v,123,Lemma trace_prefix_proper_l,entry,icoinduction step unstep,133,2574
+new-verbose,extra/ITrace/ITracePrefix.v,191,Lemma trace_prefixF_tau_inv_r,step,step,215,187
+new-verbose,extra/ITrace/ITracePrefix.v,207,Lemma trace_prefixF_vis_l,step,step,390,499
+new-verbose,extra/ITrace/ITracePrefix.v,238,Lemma trace_prefix_proper_r,entry,icoinduction step,133,814
+new-verbose,extra/ITrace/ITracePrefix.v,277,Lemma ind_comb_bind,step,step,148,184
+new-verbose,extra/ITrace/ITracePrefix.v,311,Lemma converge_trace_prefix,step,step,153,368
+new-verbose,extra/ITrace/ITracePrefix.v,324,Lemma trace_prefix_div,entry,icoinduction step unstep,123,351
+new-verbose,extra/Secure/SecureEqBind.v,19,Lemma eqit_bind_shalt_aux1,entry,coinduction step unstep,508,531
+new-verbose,extra/Secure/SecureEqBind.v,46,Lemma eqit_bind_shalt_aux2,entry,coinduction step unstep,501,498
+new-verbose,extra/Secure/SecureEqBind.v,75,Lemma secure_eqit_bind_chain,entry,Chain elem step tower induction,428,2111
+new-verbose,extra/Secure/SecureEqBind.v,117,Lemma iter_bind_shalt_aux1,entry,coinduction step,726,337
+new-verbose,extra/Secure/SecureEqBind.v,155,Lemma iter_bind_shalt_aux2,entry,coinduction step,726,336
+new-verbose,extra/Secure/SecureEqBind.v,194,Lemma iter_bind_aux,entry,Chain elem step tower induction,751,1328
+new-verbose,extra/Secure/SecureEqBind.v,249,Lemma secure_eqit_iter,entry,icoinduction step,412,903
+new-verbose,extra/Secure/SecureEqBind.v,286,Lemma secure_eqit_ret,step,step,201,42
+new-verbose,extra/Secure/SecureEqEuttHalt.v,23,Instance eq_itree_proper_secureChain,entry,Chain elem step tower induction unstep,215,2981
+new-verbose,extra/Secure/SecureEqEuttHalt.v,108,Instance eq_itree_proper_secureChain_mon,chain,Chain elem,278,88
+new-verbose,extra/Secure/SecureEqEuttHalt.v,116,Lemma tau_eqit_secure,step,step unstep,188,256
+new-verbose,extra/Secure/SecureEqEuttHalt.v,127,Lemma unpriv_e_eqit_secure,step,step unstep,241,459
+new-verbose,extra/Secure/SecureEqEuttHalt.v,146,Lemma eses_au_vis_r,step,step unstep,572,731
+new-verbose,extra/Secure/SecureEqEuttHalt.v,177,Lemma eses_au_vis_l,step,step unstep,572,731
+new-verbose,extra/Secure/SecureEqEuttHalt.v,208,Lemma eses_aux_ret_r,step,step unstep,393,580
+new-verbose,extra/Secure/SecureEqEuttHalt.v,252,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,205,3194
+new-verbose,extra/Secure/SecureEqEuttHalt.v,337,Lemma eqit_secure_TauLR,step,step unstep,307,883
+new-verbose,extra/Secure/SecureEqEuttHalt.v,371,Lemma eqit_secure_TauLVisR,step,step unstep,377,884
+new-verbose,extra/Secure/SecureEqEuttHalt.v,401,Lemma eqit_secure_TauRVisL,step,step unstep,355,896
+new-verbose,extra/Secure/SecureEqEuttHalt.v,431,Lemma eqit_secure_VisLR,step,step unstep,442,1127
+new-verbose,extra/Secure/SecureEqEuttHalt.v,469,Lemma eqit_secure_private_VisLR,step,step,469,39
+new-verbose,extra/Secure/SecureEqEuttHalt.v,485,Lemma eqit_secure_private_VisL,step,step unstep,383,58
+new-verbose,extra/Secure/SecureEqEuttHalt.v,498,Lemma eqit_secure_private_VisR,step,step unstep,382,58
+new-verbose,extra/Secure/SecureEqEuttHalt.v,511,Lemma eqit_secure_public_Vis,step,step,376,110
+new-verbose,extra/Secure/SecureEqEuttHalt.v,523,Lemma eqit_secure_trans_aux1,step,step unstep,511,806
+new-verbose,extra/Secure/SecureEqEuttHalt.v,560,Lemma eqit_secure_trans_aux2,step,step unstep,733,1016
+new-verbose,extra/Secure/SecureEqEuttHalt.v,604,Lemma secret_halt_trans_1,entry,icoinduction step,333,1971
+new-verbose,extra/Secure/SecureEqEuttHalt.v,668,Lemma secret_halt_trans_2,entry,icoinduction step unstep,334,1531
+new-verbose,extra/Secure/SecureEqEuttHalt.v,716,Lemma eqit_secure_RR_imp,entry,icoinduction step,253,415
+new-verbose,extra/Secure/SecureEqEuttHalt.v,747,Lemma eqit_secure_trans,entry,icoinduction step unstep,317,9103
+new-verbose,extra/Secure/SecureEqEuttHalt.v,986,Lemma eqit_itree_eqit_secure,entry,coinduction step,208,1282
+new-verbose,extra/Secure/SecureEqEuttTrans.v,17,Lemma eses_aux3,step,step unstep,467,469
+new-verbose,extra/Secure/SecureEqEuttTrans.v,42,Lemma eses_aux4,step,step unstep,662,841
+new-verbose,extra/Secure/SecureEqEuttTrans.v,77,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,291,2975
+new-verbose,extra/Secure/SecureEqHalt.v,168,Lemma eqit_secure_sym,entry,icoinduction step,194,307
+new-verbose,extra/Secure/SecureEqHalt.v,181,Lemma secure_eqit_mono,entry,coinduction step,245,362
+new-verbose,extra/Secure/SecureEqHaltProgInsens.v,263,Lemma eqit_secure_sym,entry,icoinduction step,194,185
+new-verbose,extra/Secure/SecureEqHaltProgInsens.v,272,Lemma secure_eqit_mono,entry,coinduction step,245,246
+new-verbose,extra/Secure/SecureEqProgInsens.v,94,Lemma eqit_secure_imp_pi_eqit_scure,entry,icoinduction step,197,726
+new-verbose,extra/Secure/SecureEqProgInsens.v,116,Lemma pi_eqit_secure_sym,entry,icoinduction step,196,203
+new-verbose,extra/Secure/SecureEqProgInsens.v,126,Lemma pi_secure_eqit_mono,entry,coinduction step,254,294
+new-verbose,extra/Secure/SecureEqProgInsens.v,142,Lemma pi_eqit_secure_spin,entry,icoinduction,154,61
+new-verbose,extra/Secure/SecureEqProgInsens.v,148,Lemma pi_eqit_secure_private_halt,step,step,204,73
+new-verbose,extra/Secure/SecureEqProgInsens.v,155,Lemma pi_eqit_secure_mixed_trans_aux1,entry,coinduction step,293,426
+new-verbose,extra/Secure/SecureEqProgInsens.v,172,Lemma pi_eqit_secure_mixed_trans,entry,coinduction step,274,1557
+new-verbose,extra/Secure/SecureEqProgInsens.v,203,Lemma pi_eqit_secure_RR_imp,entry,icoinduction step,281,291
+new-verbose,extra/Secure/SecureEqProgInsens.v,334,Instance pi_eqit_secure_proper_secureChain,entry,Chain elem step tower induction,230,760
+new-verbose,extra/Secure/SecureEqProgInsens.v,379,Lemma pi_eqit_secure_ret,step,step,159,42
+new-verbose,extra/Secure/SecureEqProgInsens.v,385,Lemma pi_eqit_secure_bind,entry,Chain elem step tower induction,369,1100
+new-verbose,extra/Secure/SecureEqProgInsens.v,420,Lemma pi_eqit_secure_iter_bind_aux,entry,Chain elem step tower induction,780,838
+new-verbose,extra/Secure/SecureEqProgInsens.v,463,Lemma secure_eqit_iter,entry,icoinduction step,418,1542
+new-verbose,extra/Secure/SecureEqProgInsens.v,502,Lemma secure_eqit_ret,step,step,201,42
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,24,Lemma pi_eqit_secure_pub_vis,step,step,261,42
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,33,Lemma pi_eqit_secure_priv_vislr,step,step,308,42
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,42,Lemma pi_eqit_secure_priv_visl,step,step,252,42
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,51,Lemma pi_eqit_secure_priv_visr,step,step,252,42
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,91,Instance pi_eqit_secure_chain_proper_iff,chain,Chain elem,221,272
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,107,Lemma pi_eqit_secure_trans_ret,entry,coinduction icoinduction step,316,667
+new-verbose,extra/Secure/SecureEqProgInsensFacts.v,132,Lemma pi_eqit_secure_iter_ret,entry,coinduction step,316,1258
+new-verbose,extra/Secure/SecureEqProper.v,31,Lemma eqit_secure_shalt_refl,step,step,197,54
+new-verbose,extra/Secure/SecureEqProper.v,200,Instance eqit_secure_proper_chain,entry,Chain elem step tower induction unstep,280,2964
+new-verbose,extra/Secure/SecureStateHandler.v,98,Instance proper_diverges_with_elem,chain,Chain elem,156,92
+new-verbose,extra/Secure/SecureStateHandler.v,111,Lemma diverges_with_bind,entry,coinduction step,169,303
+new-verbose,extra/Secure/SecureStateHandler.v,126,Lemma diverges_with_halt,step,step,154,63
+new-verbose,extra/Secure/SecureStateHandler.v,132,Lemma diverges_secure_equiv_halt_r,entry,coinduction step,241,409
+new-verbose,extra/Secure/SecureStateHandler.v,151,Lemma diverges_secure_equiv_halt_l,entry,icoinduction step,241,412
+new-verbose,extra/Secure/SecureStateHandler.v,169,Lemma diverges_with_spin,entry,icoinduction,74,65
+new-verbose,extra/Secure/SecureStateHandler.v,177,Lemma eqit_secure_silent_diverge,entry,coinduction step unstep,234,1704
+new-verbose,extra/Secure/SecureStateHandler.v,221,Lemma silent_diverges_eqit_secure_spin,entry,coinduction step unstep,198,849
+new-verbose,extra/Secure/SecureStateHandler.v,243,Lemma silent_terminates_eqit_secure_ret,step,step unstep,235,788
+new-verbose,extra/Secure/SecureStateHandler.v,282,Lemma diverge_with_respectful_handler,entry,coinduction step,211,667
+new-verbose,extra/Secure/SecureStateHandler.v,299,Lemma interp_eqit_secure_state,entry,coinduction step unstep,247,5855
+new-verbose,extra/Secure/SecureStateHandlerPi.v,53,Lemma diverges_with_spin,entry,icoinduction,74,48
+new-verbose,extra/Secure/SecureStateHandlerPi.v,59,Lemma pi_eqit_secure_silent_divergel,entry,coinduction step,189,305
+new-verbose,extra/Secure/SecureStateHandlerPi.v,82,Lemma silent_terminates_eqit_secure_ret,step,step,245,254
+new-verbose,extra/Secure/SecureStateHandlerPi.v,103,Lemma diverges_with_bind,entry,icoinduction step,133,153
+new-verbose,extra/Secure/SecureStateHandlerPi.v,113,Lemma interp_pi_eqit_secure_state,entry,accumulate coinduction step unstep,256,5495
+new-verbose,extra/Secure/StrongBisimProper.v,11,Instance strong_bisim_proper_chain,chain,Chain elem,141,98
+old-optimized,theories/Basics/Utils.v,68,Lemma pfp_gfp,chain,gfp mon,76,26
+old-optimized,theories/Core/KTreeFacts.v,54,Lemma bind_iter,entry,coinduction step,259,311
+old-optimized,theories/Core/KTreeFacts.v,88,Lemma eq_itree_iter',entry,coinduction step,343,180
+old-optimized,theories/Core/KTreeFacts.v,106,Lemma eutt_iter',entry,coinduction step,331,153
+old-optimized,theories/Core/KTreeFacts.v,124,Lemma eutt_iter'',entry,coinduction step,358,174
+old-optimized,theories/Core/KTreeFacts.v,215,Instance IterNatural_ktree,entry,coinduction,69,277
+old-optimized,theories/Core/KTreeFacts.v,229,Lemma iter_dinatural_ktree,entry,coinduction,414,202
+old-optimized,theories/Core/KTreeFacts.v,290,Lemma iter_codiagonal_ktree,entry,accumulate coinduction,252,560
+old-optimized,theories/Core/KTreeFacts.v,343,Lemma cat_iter,entry,coinduction step,192,526
+old-optimized,theories/Eq/Eqit.v,130,Lemma eqitF_mono,mono,monauto,60,20
+old-optimized,theories/Eq/Eqit.v,448,Goal eutt,step,elem step unstep,17,320
+old-optimized,theories/Eq/Eqit.v,567,Instance eqit_Proper_R,entry,icoinduction step,143,351
+old-optimized,theories/Eq/Eqit.v,613,Lemma eqit_flip,entry,icoinduction step,143,91
+old-optimized,theories/Eq/Eqit.v,636,Lemma eqit_mono,entry,icoinduction step,149,131
+old-optimized,theories/Eq/Eqit.v,694,Instance Reflexive_eqit,entry,icoinduction,91,91
+old-optimized,theories/Eq/Eqit.v,708,Instance Reflexive_elem,chain,Chain elem,125,55
+old-optimized,theories/Eq/Eqit.v,724,Instance Symmetric_elem,entry,Chain elem tower,119,110
+old-optimized,theories/Eq/Eqit.v,754,Lemma eqit_inv_Tau_l,step,step,90,149
+old-optimized,theories/Eq/Eqit.v,767,Lemma eqit_inv_Tau_r,step,step,90,149
+old-optimized,theories/Eq/Eqit.v,780,Lemma eqitF_inv_Tau,step,gfp step unstep,178,372
+old-optimized,theories/Eq/Eqit.v,800,Lemma eqit_inv_Tau,step,step,90,57
+old-optimized,theories/Eq/Eqit.v,808,Lemma eqit_inv,step,step,59,534
+old-optimized,theories/Eq/Eqit.v,828,Lemma euttge_tau_r_inv,step,step,125,65
+old-optimized,theories/Eq/Eqit.v,835,Lemma euttge_tau_inv,step,step unstep,158,262
+old-optimized,theories/Eq/Eqit.v,857,Instance euttge_proper_euttChain,entry,elem step tower induction unstep,164,1681
+old-optimized,theories/Eq/Eqit.v,930,Instance euttge_proper_euttChain_mon,chain,elem,194,70
+old-optimized,theories/Eq/Eqit.v,939,Instance euttge_proper_eutt,chain,Chain,177,93
+old-optimized,theories/Eq/Eqit.v,971,Instance eq_proper_euttChain,chain,elem,158,181
+old-optimized,theories/Eq/Eqit.v,983,Instance eq_proper_eqit,entry,icoinduction step,143,929
+old-optimized,theories/Eq/Eqit.v,1021,Lemma not_euttge_proper_euttgeChain,step,elem step,170,291
+old-optimized,theories/Eq/Eqit.v,1037,Lemma euttge_proper_flip_euttgeChain,chain,elem,168,6
+old-optimized,theories/Eq/Eqit.v,1048,Instance euttge_eq_proper_euttgeChain,entry,elem step tower induction unstep,173,1433
+old-optimized,theories/Eq/Eqit.v,1106,Instance eq_proper_euttgeChain,chain,elem,162,223
+old-optimized,theories/Eq/Eqit.v,1123,Instance eq_proper_eq_itreeChain,entry,elem step tower induction,166,328
+old-optimized,theories/Eq/Eqit.v,1156,Lemma eqit_trans,entry,icoinduction step unstep,182,1348
+old-optimized,theories/Eq/Eqit.v,1249,Instance Transitive_elem,entry,Chain elem tower,129,342
+old-optimized,theories/Eq/Eqit.v,1259,Instance Equivalence_elem,chain,Chain elem,132,41
+old-optimized,theories/Eq/Eqit.v,1335,Goal eutt,step,step unstep,17,189
+old-optimized,theories/Eq/Eqit.v,1376,Goal eutt,step,step unstep,40,93
+old-optimized,theories/Eq/Eqit.v,1405,Goal u,entry,icoinduction step,20,57
+old-optimized,theories/Eq/Eqit.v,1453,Instance eqit_observe,step,step,96,56
+old-optimized,theories/Eq/Eqit.v,1459,Instance eqit_tauF,step,step,92,49
+old-optimized,theories/Eq/Eqit.v,1465,Instance eqit_VisF,step,step,124,69
+old-optimized,theories/Eq/Eqit.v,1471,Instance observing_sub_eqit,step,step,81,95
+old-optimized,theories/Eq/Eqit.v,1478,Instance observing_sub_elem,step,Chain elem step,142,73
+old-optimized,theories/Eq/Eqit.v,1518,Lemma eqitree_inv_Vis_r,step,step,144,133
+old-optimized,theories/Eq/Eqit.v,1532,Lemma eqit_inv_Ret,step,step,98,41
+old-optimized,theories/Eq/Eqit.v,1539,Lemma eqit_inv_Vis_weak,step,step,220,105
+old-optimized,theories/Eq/Eqit.v,1549,Lemma eqit_inv_Vis,step,step,193,79
+old-optimized,theories/Eq/Eqit.v,1569,Lemma eqit_Tau_l,step,step,123,59
+old-optimized,theories/Eq/Eqit.v,1575,Lemma eqit_Tau_r,step,step,123,59
+old-optimized,theories/Eq/Eqit.v,1594,Lemma simpobs,step,step unstep,72,87
+old-optimized,theories/Eq/Eqit.v,1672,Lemma tau_eutt_RR_l,step,step,144,126
+old-optimized,theories/Eq/Eqit.v,1682,Lemma tau_eutt_RR_r,step,step,144,122
+old-optimized,theories/Eq/Eqit.v,1692,Lemma eutt_inv_Ret_l,step,step,82,248
+old-optimized,theories/Eq/Eqit.v,1707,Lemma eutt_inv_Ret_r,step,step,82,249
+old-optimized,theories/Eq/Eqit.v,1745,Lemma bind_trigger,step,step,113,77
+old-optimized,theories/Eq/Eqit.v,1773,Lemma eqit_Tau,step,step unstep,114,416
+old-optimized,theories/Eq/Eqit.v,1796,Lemma eqit_Vis_gen,step,step,208,68
+old-optimized,theories/Eq/Eqit.v,1812,Lemma eqit_Ret,step,step,94,71
+old-optimized,theories/Eq/Eqit.v,1827,Lemma eqit_bind_chain,entry,Chain elem step tower induction,305,445
+old-optimized,theories/Eq/Eqit.v,1875,Lemma eutt_bind_b,step,elem step,214,86
+old-optimized,theories/Eq/Eqit.v,1942,Lemma eqit_map,step,step,224,92
+old-optimized,theories/Eq/Eqit.v,1963,Instance eqitF_cong_eqit,step,gfp step unstep,157,58
+old-optimized,theories/Eq/Eqit.v,1972,Instance trans_elem_eq_itree_mon,chain,Chain elem,115,51
+old-optimized,theories/Eq/Eqit.v,1984,Instance elem_observing_proper,chain,Chain elem,155,171
+old-optimized,theories/Eq/Eqit.v,1995,Lemma bind_ret_r,entry,icoinduction,79,293
+old-optimized,theories/Eq/Eqit.v,2038,Lemma bind_bind,entry,icoinduction step,167,453
+old-optimized,theories/Eq/Eqit.v,2147,Lemma eqit_inv_bind_ret,step,step,233,849
+old-optimized,theories/Eq/Eqit.v,2211,Lemma eqit_inv_bind_vis,step,step,381,1238
+old-optimized,theories/Eq/Eqit.v,2276,Lemma eqit_inv_bind_tau,step,step,325,1235
+old-optimized,theories/Eq/Eqit.v,2333,Lemma eutt_Ret_spin_abs,step,step,117,220
+old-optimized,theories/Eq/Eqit.v,2346,Lemma eutt_spin_Ret_abs,step,step,117,220
+old-optimized,theories/Eq/Eqit.v,2359,Lemma eutt_Vis_spin_abs,step,step,145,222
+old-optimized,theories/Eq/Eqit.v,2372,Lemma eutt_spin_Vis_abs,step,step,145,222
+old-optimized,theories/Eq/Eqit.v,2389,Lemma Equivalence_elem_ff,chain,Chain elem,116,41
+old-optimized,theories/Eq/Eqit.v,2395,Lemma Reflexive_elem_eutt,chain,Chain elem,110,30
+old-optimized,theories/Eq/Eqit.v,2399,Lemma Symmetric_elem_eutt,chain,Chain elem,110,30
+old-optimized,theories/Eq/Eqit.v,2404,Lemma Proper_elem_bind,step,Chain elem step,223,63
+old-optimized,theories/Eq/Eqit.v,2510,Lemma eutt_conj,entry,icoinduction step unstep,132,480
+old-optimized,theories/Eq/Eqit.v,2577,Lemma eutt_sub_self,entry,icoinduction step,122,647
+old-optimized,theories/Eq/Eqit.v,2604,Instance observing_eq_chain,step,Chain elem step,159,47
+old-optimized,theories/Eq/Rutt.v,69,Lemma rutt_mono,mono,monauto,45,20
+old-optimized,theories/Eq/Rutt.v,186,Lemma rutt_Ret,step,rstep,106,45
+old-optimized,theories/Eq/Rutt.v,191,Lemma rutt_inv_Ret,step,rstep,72,48
+old-optimized,theories/Eq/Rutt.v,197,Lemma rutt_inv_Ret_l,step,rstep,94,360
+old-optimized,theories/Eq/Rutt.v,208,Lemma rutt_inv_Ret_r,step,rstep,94,360
+old-optimized,theories/Eq/Rutt.v,220,Lemma rutt_inv_Tau_l,step,rstep,83,196
+old-optimized,theories/Eq/Rutt.v,232,Lemma rutt_inv_Tau_r,step,rstep,83,196
+old-optimized,theories/Eq/Rutt.v,243,Lemma rutt_add_Tau_l,step,rstep,83,58
+old-optimized,theories/Eq/Rutt.v,249,Lemma rutt_add_Tau_r,step,rstep,83,58
+old-optimized,theories/Eq/Rutt.v,261,Lemma rutt_Vis,step,rstep,226,49
+old-optimized,theories/Eq/Rutt.v,270,Lemma rutt_inv_Vis_l,step,rstep,209,476
+old-optimized,theories/Eq/Rutt.v,288,Lemma rutt_inv_Vis_r,step,rstep,211,476
+old-optimized,theories/Eq/Rutt.v,306,Lemma rutt_inv_Vis,step,rstep,212,96
+old-optimized,theories/Eq/RuttFacts.v,100,Lemma rutt_flip,entry,coinduction step,158,405
+old-optimized,theories/Eq/RuttFacts.v,117,Instance rutt_Proper_R,entry,coinduction step,130,636
+old-optimized,theories/Eq/RuttFacts.v,142,Instance eq_proper_ruttChain,entry,Chain elem step tower induction unstep,187,1081
+old-optimized,theories/Eq/RuttFacts.v,191,Instance euttge_proper_ruttChain,entry,Chain elem step tower induction unstep,193,1917
+old-optimized,theories/Eq/RuttFacts.v,263,Lemma rutt_cong_eutt,entry,coinduction rstep step unstep,154,2581
+old-optimized,theories/Eq/RuttFacts.v,383,Lemma rutt_bind,entry,coinduction step,323,533
+old-optimized,theories/Eq/RuttFacts.v,426,Lemma interp_mrec_rutt,entry,coinduction step,266,1018
+old-optimized,theories/Eq/SimUpToTaus.v,50,Lemma suttF_mono,mono,monauto,46,20
+old-optimized,theories/Eq/SimUpToTaus.v,90,Lemma sutt_inv_vis,step,step,175,80
+old-optimized,theories/Eq/SimUpToTaus.v,99,Lemma sutt_tau_right,step,step,135,52
+old-optimized,theories/Eq/SimUpToTaus.v,108,Lemma sutt_tau_left,step,step,134,44
+old-optimized,theories/Eq/SimUpToTaus.v,117,Lemma sutt_elim_tau_right,entry,icoinduction step,138,194
+old-optimized,theories/Eq/SimUpToTaus.v,129,Lemma suttF_inv_tau_left,step,gfp step,197,153
+old-optimized,theories/Eq/SimUpToTaus.v,140,Lemma sutt_inv_tau_left,step,step,136,65
+old-optimized,theories/Eq/SimUpToTaus.v,149,Theorem sutt_eutt,entry,icoinduction step,151,829
+old-optimized,theories/Eq/SimUpToTaus.v,177,Theorem eutt_sutt,entry,coinduction step,127,242
+old-optimized,theories/Eq/SimUpToTaus.v,192,Lemma sutt_bind',entry,coinduction elem step,229,395
+old-optimized,theories/Eq/SimUpToTaus.v,213,Instance Proper_sutt,entry,coinduction step,136,623
+old-optimized,theories/Events/ExceptionFacts.v,53,Instance proper_eqitree_try_catch,entry,coinduction step,152,327
+old-optimized,theories/Events/ExceptionFacts.v,69,Instance proper_eutt_try_catch,entry,coinduction step,137,404
+old-optimized,theories/Events/ExceptionFacts.v,87,Instance proper_eqitree_throw_prefix_false,entry,coinduction step,139,259
+old-optimized,theories/Events/ExceptionFacts.v,101,Instance proper_eutt_throw_prefix,entry,coinduction step,106,324
+old-optimized,theories/Events/ExceptionFacts.v,145,Lemma try_catch_throw_prefix_nop,entry,coinduction,151,499
+old-optimized,theories/Events/ExceptionFacts.v,158,Lemma throw_prefix_bind_decomp,entry,coinduction,222,449
+old-optimized,theories/Events/ExceptionFacts.v,176,Lemma try_catch_to_throw_prefix,entry,coinduction,248,529
+old-optimized,theories/Events/ExceptionFacts.v,196,Lemma throw_prefix_of_try_catch,entry,coinduction,260,567
+old-optimized,theories/Events/ExceptionFacts.v,214,Lemma throw_prefix_bind,entry,coinduction step,266,562
+old-optimized,theories/Events/ExceptionFacts.v,233,Lemma throw_prefix_iter,entry,coinduction step,342,1361
+old-optimized,theories/Events/FailFacts.v,146,Instance interp_fail_eq_itree,entry,coinduction step,171,200
+old-optimized,theories/Events/FailFacts.v,168,Instance interp_fail_eutt,entry,coinduction step,140,317
+old-optimized,theories/Events/FailFacts.v,242,Lemma interp_fail_bind,entry,coinduction,247,318
+old-optimized,theories/Events/FailFacts.v,263,Lemma interp_failure_bind',entry,coinduction,189,308
+old-optimized,theories/Events/MapDefaultFacts.v,176,Lemma interp_map_id,entry,coinduction step,109,369
+old-optimized,theories/Events/MapDefaultFacts.v,197,Instance interp_map_proper,entry,coinduction step,145,542
+old-optimized,theories/Events/StateFacts.v,58,Instance eq_itree_interp_state,entry,coinduction step,163,235
+old-optimized,theories/Events/StateFacts.v,119,Lemma interp_state_bind,entry,coinduction,253,295
+old-optimized,theories/Events/StateFacts.v,142,Instance eutt_interp_state,entry,coinduction step,199,303
+old-optimized,theories/Events/StateFacts.v,159,Instance eutt_interp_state_eq,entry,coinduction step,185,290
+old-optimized,theories/Events/StateFacts.v,177,Lemma eutt_interp_state_aloop,entry,coinduction step,517,231
+old-optimized,theories/Events/StateFacts.v,222,Lemma eutt_eq_interp_state_iter,entry,coinduction,196,257
+old-optimized,theories/Events/StateFacts.v,239,Lemma eutt_interp_state_loop,step,step,451,501
+old-optimized,theories/Events/StateFacts.v,272,Lemma interp_state_iter,entry,coinduction step,275,283
+old-optimized,theories/Events/StateFacts.v,302,Lemma interp_state_iter'_eutt,entry,coinduction step,255,282
+old-optimized,theories/Interp/HandlerFacts.v,126,Instance IterNatural_Handler,entry,coinduction step,56,1711
+old-optimized,theories/Interp/HandlerFacts.v,225,Theorem interleaved_mrec,entry,coinduction,157,1395
+old-optimized,theories/Interp/HandlerFacts.v,303,Instance IterCodiagonal_Handler,entry,coinduction step,62,1689
+old-optimized,theories/Interp/InterpFacts.v,112,Instance eq_itree_interp,entry,coinduction step,129,233
+old-optimized,theories/Interp/InterpFacts.v,139,Instance eutt_interp,entry,coinduction step,129,345
+old-optimized,theories/Interp/InterpFacts.v,157,Instance euttge_interp,entry,coinduction step,198,310
+old-optimized,theories/Interp/InterpFacts.v,175,Instance eutt_interp',entry,coinduction step,164,254
+old-optimized,theories/Interp/InterpFacts.v,217,Lemma interp_bind,entry,coinduction,161,274
+old-optimized,theories/Interp/InterpFacts.v,236,Lemma interp_id_h,entry,coinduction,62,209
+old-optimized,theories/Interp/InterpFacts.v,248,Lemma interp_trigger_h,entry,coinduction,73,208
+old-optimized,theories/Interp/InterpFacts.v,261,Theorem interp_interp,entry,coinduction,154,190
+old-optimized,theories/Interp/InterpFacts.v,273,Lemma interp_translate,entry,coinduction,145,236
+old-optimized,theories/Interp/InterpFacts.v,287,Lemma translate_to_interp,entry,coinduction,124,206
+old-optimized,theories/Interp/InterpFacts.v,298,Lemma interp_forever,entry,coinduction,130,163
+old-optimized,theories/Interp/InterpFacts.v,312,Lemma interp_iter',entry,coinduction step,211,166
+old-optimized,theories/Interp/InterpFacts.v,339,Lemma interp_iter'_eutt,entry,coinduction step,198,153
+old-optimized,theories/Interp/RecursionFacts.v,56,Lemma unfold_interp_mrec,step,step,96,273
+old-optimized,theories/Interp/RecursionFacts.v,81,Instance eq_itree_mrec,entry,coinduction step,97,272
+old-optimized,theories/Interp/RecursionFacts.v,99,Theorem interp_mrec_bind,entry,coinduction step,167,338
+old-optimized,theories/Interp/RecursionFacts.v,118,Theorem interp_mrec_trigger,step,step,104,204
+old-optimized,theories/Interp/RecursionFacts.v,130,Theorem interp_mrec_as_interp,entry,coinduction,97,421
+old-optimized,theories/Interp/RecursionFacts.v,160,Theorem unfold_interp_mrec_h,entry,coinduction step,128,625
+old-optimized,theories/Interp/RecursionFacts.v,190,Instance Proper_interp_mrec,entry,coinduction step,220,331
+old-optimized,theories/Interp/RecursionFacts.v,233,Instance euttge_interp_mrec,entry,coinduction step,228,349
+old-optimized,theories/Interp/Traces.v,79,Lemma sutt_trace_incl,step,step,91,987
+old-optimized,theories/Interp/Traces.v,130,Lemma trace_incl_sutt,entry,coinduction,91,1406
+old-optimized,theories/Interp/Traces.v,175,Lemma trace_eq_eutt,entry,coinduction step,81,297
+old-optimized,theories/Interp/TranslateFacts.v,67,Instance eq_itree_translate',entry,icoinduction step,97,149
+old-optimized,theories/Interp/TranslateFacts.v,90,Lemma translate_bind,entry,icoinduction,164,234
+old-optimized,theories/Interp/TranslateFacts.v,104,Lemma translate_id,entry,coinduction,73,191
+old-optimized,theories/Interp/TranslateFacts.v,120,Lemma translate_cmpE,entry,coinduction,136,152
+old-optimized,theories/Interp/TranslateFacts.v,156,Instance eq_itree_translate,entry,coinduction step,125,159
+old-optimized,theories/Interp/TranslateFacts.v,169,Instance eutt_translate,entry,coinduction step,117,189
+old-optimized,theories/Interp/TranslateFacts.v,193,Lemma eutt_translate_gen,entry,coinduction step,164,145
+old-optimized,theories/Interp/TranslateFacts.v,214,Lemma translate_Vis_inv,step,step,189,261
+old-optimized,theories/Props/EuttNoRet.v,30,Lemma euttNoRet_spin,entry,icoinduction,102,84
+old-optimized,theories/Props/EuttNoRet.v,35,Lemma noret_bind_nop,entry,icoinduction,139,410
+old-optimized,theories/Props/EuttNoRet.v,60,Lemma all_infinite_euttNoRet,entry,icoinduction step,175,872
+old-optimized,theories/Props/EuttNoRet.v,84,Lemma euttNoRet_all_infinite,entry,coinduction step,139,564
+old-optimized,theories/Props/EuttNoRet.v,100,Lemma euttNoRet_sym,entry,icoinduction step,130,400
+old-optimized,theories/Props/Finite.v,177,Lemma all_finite_eutt_l,step,step,114,575
+old-optimized,theories/Props/Finite.v,219,Lemma any_finite_eutt_l,step,step,114,582
+old-optimized,theories/Props/HasPost.v,236,Lemma eutt_eq_itree,entry,coinduction step,101,436
+old-optimized,theories/Props/Infinite.v,39,Lemma any_infinite__mono,mono,monauto,74,20
+old-optimized,theories/Props/Infinite.v,49,Instance any_infinite_proper_eutt,entry,coinduction step,97,1488
+old-optimized,theories/Props/Infinite.v,85,Theorem spin_infinite,entry,coinduction,59,126
+old-optimized,theories/Props/Infinite.v,107,Lemma all_infinite__mono,mono,monauto,75,20
+old-optimized,theories/Props/Infinite.v,139,Instance eutt_proper_all_infinite,entry,coinduction step,97,1514
+old-optimized,theories/Props/Infinite.v,175,Lemma not_converge_to_all_infinite,entry,coinduction,139,493
+old-optimized,theories/Props/Leaf.v,107,Lemma Leaf_eutt_l,step,step,121,968
+old-optimized,theories/Props/Leaf.v,201,Lemma eqit_clo_bind_gen,entry,Chain elem step tower induction,384,785
+old-optimized,theories/Props/Leaf.v,302,Lemma has_post_of_Leaf,entry,icoinduction,120,284
+old-optimized,theories/Props/Leaf.v,421,Lemma Leaf_interp_subtree_inv,entry,coinduction,131,375
+old-optimized,theories/Props/Leaf.v,435,Lemma Leaf_interp_state_subtree_inv,entry,coinduction,171,394
+old-optimized,extra/IForest.v,157,Definition interp_iforest_mon,mono,mon,135,158
+old-optimized,extra/IForest.v,235,Lemma interp_iforest_ret,step,step,132,402
+old-optimized,extra/IForest.v,273,Instance interp_iforest_Proper,entry,Chain elem tower induction,181,417
+old-optimized,extra/IForest.v,302,Instance interp_iforest_Proper2,entry,Chain elem tower induction,178,417
+old-optimized,extra/IForest.v,343,Instance interp_iforest_Proper3,entry,Chain elem step tower induction,171,701
+old-optimized,extra/IForest.v,374,Lemma interp_iforest_correct_exec,entry,icoinduction,206,617
+old-optimized,extra/IForest.v,400,Instance interp_iforest_Proper_eq,entry,icoinduction step unstep,228,638
+old-optimized,extra/IForest.v,443,Lemma eutt_Leaf_,entry,icoinduction,151,312
+old-optimized,extra/IForest.v,464,Lemma interp_iforest_trigger,step,step,205,1129
+old-optimized,extra/IForest.v,516,Lemma interp_iforest_spin_accepts_anything,entry,icoinduction,142,66
+old-optimized,extra/IForest.v,525,Lemma interp_iforest_tau,step,step,180,171
+old-optimized,extra/IForest.v,541,Lemma interp_iforest_ret_inv,step,step,173,51
+old-optimized,extra/IForest.v,960,Lemma eutt_EQ_REL_Reflexive_,entry,icoinduction,97,380
+old-optimized,extra/Dijkstra/DelaySpecMonad.v,111,Instance DelaySpecMonadLaws,step,step,69,149
+old-optimized,extra/Dijkstra/DelaySpecMonad.v,204,Lemma iter_inl_spin,entry,coinduction,140,243
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,200,Lemma is_inf_mono,mono,monauto,58,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,226,Lemma bisim_mono,mono,monauto,56,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,234,Instance bisim_equiv,entry,coinduction,50,432
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,255,Instance proper_bisim_app,entry,coinduction step,74,230
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,268,Instance proper_bisim_inf_imp,entry,coinduction step,77,197
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,285,Lemma app_inf,entry,coinduction,88,119
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,301,Lemma forall_stream_mono,mono,monauto,94,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,318,Lemma inf_many_mono,mono,monauto,84,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,325,Lemma inf_many_inf,entry,coinduction step,95,136
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,334,Lemma inf_and_forall,entry,coinduction step,118,207
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,371,Lemma eqitE_mono,mono,monauto,83,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,391,Lemma eventless_mono,mono,monauto,70,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,399,Instance proper_eventless_imp,entry,coinduction step unstep,91,407
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,423,Lemma eutt_eventless,entry,coinduction step,174,636
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,448,Lemma eventless_div,entry,coinduction step,104,204
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,469,Lemma eqitE_imp_eutt,entry,coinduction step,155,115
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,478,Lemma eqitE_imp_eventlessl,entry,coinduction step,165,168
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,489,Lemma eqitE_imp_eventlessr,entry,coinduction step,165,168
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,500,Lemma eventless_spin,entry,coinduction,90,70
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,517,Lemma remove_events_eventless_equivE,entry,coinduction,147,202
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,528,Lemma remove_events_eventless,entry,coinduction step,125,212
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,539,Lemma delay_eventless,entry,coinduction,68,101
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,547,Lemma eqitE_inv_Tau,entry,coinduction step,173,498
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,572,Lemma inv_remove_events,entry,coinduction step,203,1853
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,628,Lemma remove_events_eqitE,entry,coinduction step,224,166
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,662,Lemma equivE_sym,entry,coinduction step,124,98
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,715,Lemma itree_includes_mono,mono,monauto,74,20
+old-optimized,extra/Dijkstra/ITreeDijkstra.v,765,Lemma bind_ret_failure,step,step,104,339
+old-optimized,extra/Dijkstra/IterRel.v,23,Lemma not_wf_F_mono,mono,monauto,52,20
+old-optimized,extra/Dijkstra/IterRel.v,37,Lemma neg_wf_from_not_wf_from_l,entry,coinduction,79,402
+old-optimized,extra/Dijkstra/IterRel.v,52,Lemma neg_wf_from_not_wf_from_r,step,step,80,232
+old-optimized,extra/Dijkstra/IterRel.v,74,Lemma intro_not_wf,entry,coinduction,161,162
+old-optimized,extra/Dijkstra/PureITreeBasics.v,29,Lemma spin_bind,entry,coinduction,104,53
+old-optimized,extra/Dijkstra/PureITreeBasics.v,52,Lemma div_spin_eutt,entry,coinduction,88,346
+old-optimized,extra/Dijkstra/PureITreeBasics.v,64,Lemma eutt_reta_or_div_aux,entry,coinduction,100,425
+old-optimized,extra/Dijkstra/PureITreeBasics.v,95,Lemma eutt_ret_euttge,entry,icoinduction,108,188
+old-optimized,extra/Dijkstra/PureITreeBasics.v,108,Lemma unfold_spin,step,step,81,41
+old-optimized,extra/Dijkstra/PureITreeDijkstra.v,250,Lemma iter_monot,entry,coinduction step,97,237
+old-optimized,extra/Dijkstra/StateIOTrace.v,177,Lemma print_mults_sats_spec,entry,coinduction gfp step,125,3615
+old-optimized,extra/Dijkstra/StateSpecT.v,167,Lemma iter_inl_spin_state,entry,coinduction,190,358
+old-optimized,extra/Dijkstra/TracesIT.v,329,Lemma decide_ex_satisfies_spec,entry,coinduction step,108,2074
+old-optimized,extra/ITrace/ITraceBind.v,103,Lemma peel_t_ret,step,step,100,227
+old-optimized,extra/ITrace/ITraceBind.v,118,Lemma peel_refine_t,entry,icoinduction step,155,3156
+old-optimized,extra/ITrace/ITraceBind.v,215,Lemma proper_peel_eutt_l,entry,icoinduction step,135,3114
+old-optimized,extra/ITrace/ITraceBind.v,317,Lemma proper_peel_eutt_r,entry,coinduction step,134,4178
+old-optimized,extra/ITrace/ITraceBind.v,434,Lemma not_peel_vis_ret,step,step,167,922
+old-optimized,extra/ITrace/ITraceBind.v,460,Lemma peel_ret_inv,step,step,142,1762
+old-optimized,extra/ITrace/ITraceBind.v,507,Lemma eqitF_observe_peel_cont_vis,chain,Chain elem,547,292
+old-optimized,extra/ITrace/ITraceBind.v,530,Lemma proper_peel_cont_eutt_l,entry,icoinduction step,162,1587
+old-optimized,extra/ITrace/ITraceBind.v,577,Lemma peel_cont_ret_inv,entry,coinduction step,134,446
+old-optimized,extra/ITrace/ITraceBind.v,593,Lemma proper_peel_cont_eutt_r,entry,coinduction step unstep,161,1657
+old-optimized,extra/ITrace/ITraceBind.v,654,Lemma vis_refine_peel,step,step,251,528
+old-optimized,extra/ITrace/ITraceBind.v,673,Lemma vis_refine_peel_cont,step,step,259,423
+old-optimized,extra/ITrace/ITraceBind.v,688,Lemma spin_not_vis,step,step,113,114
+old-optimized,extra/ITrace/ITraceBind.v,712,Lemma vis_peel_l,step,step,251,2348
+old-optimized,extra/ITrace/ITraceBind.v,766,Lemma vis_peel_r,step,step,239,1246
+old-optimized,extra/ITrace/ITraceBind.v,794,Lemma peel_cont_vis_eutt,step,step,242,264
+old-optimized,extra/ITrace/ITraceBind.v,805,Lemma peel_cont_refine_t,step,step,206,933
+old-optimized,extra/ITrace/ITraceBind.v,835,Lemma trace_prefix_tau_ret,step,step,318,1022
+old-optimized,extra/ITrace/ITraceBind.v,869,Lemma trace_prefix_vis_evans,step,step,587,530
+old-optimized,extra/ITrace/ITraceBind.v,917,Lemma trace_prefix_peel_ret_vis,step,step,311,281
+old-optimized,extra/ITrace/ITraceBind.v,937,Lemma trace_prefix_peel_ret_vis_empty,step,step,337,289
+old-optimized,extra/ITrace/ITraceBind.v,957,Lemma trace_prefix_peel,entry,coinduction step,165,3072
+old-optimized,extra/ITrace/ITraceBind.v,1042,Lemma bind_peel_ret_tau_aux,step,step,166,533
+old-optimized,extra/ITrace/ITraceBind.v,1069,Lemma bind_trigger_refine,step,step,269,413
+old-optimized,extra/ITrace/ITraceFacts.v,100,Lemma append_vis,step,step,158,60
+old-optimized,extra/ITrace/ITraceFacts.v,126,Lemma converge_itrace_ev_list,step,step,171,274
+old-optimized,extra/ITrace/ITraceFacts.v,166,Lemma append_div,step,step,152,148
+old-optimized,extra/ITrace/ITraceFacts.v,193,Lemma trace_refine_proper_left',entry,icoinduction step unstep,195,1590
+old-optimized,extra/ITrace/ITraceFacts.v,239,Lemma trace_refine_proper_right',entry,icoinduction step unstep,194,1472
+old-optimized,extra/ITrace/ITraceFacts.v,290,Lemma trace_refine_ret,step,step,104,42
+old-optimized,extra/ITrace/ITraceFacts.v,296,Lemma trace_refine_ret_inv_r,step,step,114,148
+old-optimized,extra/ITrace/ITraceFacts.v,306,Lemma trace_refine_ret_inv_l,step,step,123,148
+old-optimized,extra/ITrace/ITraceFacts.v,316,Lemma trace_refine_vis_inv,step,step,203,169
+old-optimized,extra/ITrace/ITraceFacts.v,326,Lemma trace_refine_vis_add,step,step,173,95
+old-optimized,extra/ITrace/ITraceFacts.v,365,Lemma itree_refine_nonempty,entry,icoinduction,112,400
+old-optimized,extra/ITrace/ITraceFacts.v,381,Lemma refine_set_eq_to_eutt_vis_aux,step,step,429,1198
+old-optimized,extra/ITrace/ITraceFacts.v,428,Lemma trace_refine_vis,step,step,192,452
+old-optimized,extra/ITrace/ITraceFacts.v,448,Lemma trace_refine_vis_l,step,step,202,330
+old-optimized,extra/ITrace/ITraceFacts.v,496,Lemma trace_refine_all_infinite,entry,coinduction step,145,661
+old-optimized,extra/ITrace/ITraceFacts.v,518,Lemma trace_refine_converge_bind,step,step,231,560
+old-optimized,extra/ITrace/ITraceFacts.v,537,Lemma trace_refine_diverge_bind,entry,icoinduction step unstep,207,692
+old-optimized,extra/ITrace/ITraceFacts.v,560,Lemma refine_set_eq_to_eutt,entry,icoinduction step,128,2928
+old-optimized,extra/ITrace/ITraceFacts.v,667,Lemma trace_refine_bind_cont_inv,entry,coinduction step,230,995
+old-optimized,extra/ITrace/ITracePreds.v,36,Lemma trace_forall_mono,mono,monauto,86,20
+old-optimized,extra/ITrace/ITracePreds.v,44,Lemma trace_forall_proper_aux,entry,icoinduction step,214,397
+old-optimized,extra/ITrace/ITracePreds.v,68,Lemma forall_spin,entry,icoinduction,83,60
+old-optimized,extra/ITrace/ITracePreds.v,89,Lemma trace_inf_often_mono,mono,monauto,86,20
+old-optimized,extra/ITrace/ITracePreds.v,145,Lemma state_machine_mono,mono,monauto,63,20
+old-optimized,extra/ITrace/ITracePreds.v,152,Lemma state_machine_proper_aux,entry,icoinduction step unstep,138,572
+old-optimized,extra/ITrace/ITracePrefix.v,45,Lemma trace_prefix_mono,mono,monauto,78,20
+old-optimized,extra/ITrace/ITracePrefix.v,52,Lemma prefix_vis,step,step,186,314
+old-optimized,extra/ITrace/ITracePrefix.v,70,Lemma trace_prefix_proper_aux_vis,step,gfp step,460,630
+old-optimized,extra/ITrace/ITracePrefix.v,103,Lemma trace_prefix_tau_inv,step,step,182,364
+old-optimized,extra/ITrace/ITracePrefix.v,123,Lemma trace_prefix_proper_l,entry,icoinduction step unstep,133,2574
+old-optimized,extra/ITrace/ITracePrefix.v,191,Lemma trace_prefixF_tau_inv_r,step,step,215,187
+old-optimized,extra/ITrace/ITracePrefix.v,207,Lemma trace_prefixF_vis_l,step,step,390,499
+old-optimized,extra/ITrace/ITracePrefix.v,238,Lemma trace_prefix_proper_r,entry,icoinduction step,133,825
+old-optimized,extra/ITrace/ITracePrefix.v,277,Lemma ind_comb_bind,step,step,148,184
+old-optimized,extra/ITrace/ITracePrefix.v,311,Lemma converge_trace_prefix,step,step,153,368
+old-optimized,extra/ITrace/ITracePrefix.v,324,Lemma trace_prefix_div,entry,icoinduction step unstep,123,351
+old-optimized,extra/Secure/SecureEqBind.v,19,Lemma eqit_bind_shalt_aux1,entry,coinduction step unstep,508,531
+old-optimized,extra/Secure/SecureEqBind.v,46,Lemma eqit_bind_shalt_aux2,entry,coinduction step unstep,501,498
+old-optimized,extra/Secure/SecureEqBind.v,78,Lemma secure_eqit_bind_chain,entry,Chain elem step tower induction,428,2111
+old-optimized,extra/Secure/SecureEqBind.v,120,Lemma iter_bind_shalt_aux1,entry,coinduction step,726,337
+old-optimized,extra/Secure/SecureEqBind.v,158,Lemma iter_bind_shalt_aux2,entry,coinduction step,726,336
+old-optimized,extra/Secure/SecureEqBind.v,197,Lemma iter_bind_aux,entry,Chain elem step tower induction,751,1328
+old-optimized,extra/Secure/SecureEqBind.v,252,Lemma secure_eqit_iter,entry,icoinduction step,412,903
+old-optimized,extra/Secure/SecureEqBind.v,289,Lemma secure_eqit_ret,step,step,201,42
+old-optimized,extra/Secure/SecureEqEuttHalt.v,25,Instance eq_itree_proper_secureChain,entry,Chain elem step tower induction unstep,215,2845
+old-optimized,extra/Secure/SecureEqEuttHalt.v,110,Instance eq_itree_proper_secureChain_mon,chain,Chain elem,278,88
+old-optimized,extra/Secure/SecureEqEuttHalt.v,118,Lemma tau_eqit_secure,step,step unstep,188,256
+old-optimized,extra/Secure/SecureEqEuttHalt.v,129,Lemma unpriv_e_eqit_secure,step,step unstep,241,459
+old-optimized,extra/Secure/SecureEqEuttHalt.v,148,Lemma eses_au_vis_r,step,step unstep,572,731
+old-optimized,extra/Secure/SecureEqEuttHalt.v,179,Lemma eses_au_vis_l,step,step unstep,572,731
+old-optimized,extra/Secure/SecureEqEuttHalt.v,210,Lemma eses_aux_ret_r,step,step unstep,393,580
+old-optimized,extra/Secure/SecureEqEuttHalt.v,254,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,205,3194
+old-optimized,extra/Secure/SecureEqEuttHalt.v,339,Lemma eqit_secure_TauLR,step,step unstep,307,883
+old-optimized,extra/Secure/SecureEqEuttHalt.v,373,Lemma eqit_secure_TauLVisR,step,step unstep,377,884
+old-optimized,extra/Secure/SecureEqEuttHalt.v,403,Lemma eqit_secure_TauRVisL,step,step unstep,355,896
+old-optimized,extra/Secure/SecureEqEuttHalt.v,433,Lemma eqit_secure_VisLR,step,step unstep,442,1127
+old-optimized,extra/Secure/SecureEqEuttHalt.v,471,Lemma eqit_secure_private_VisLR,step,step,469,39
+old-optimized,extra/Secure/SecureEqEuttHalt.v,487,Lemma eqit_secure_private_VisL,step,step unstep,383,58
+old-optimized,extra/Secure/SecureEqEuttHalt.v,500,Lemma eqit_secure_private_VisR,step,step unstep,382,58
+old-optimized,extra/Secure/SecureEqEuttHalt.v,513,Lemma eqit_secure_public_Vis,step,step,376,110
+old-optimized,extra/Secure/SecureEqEuttHalt.v,525,Lemma eqit_secure_trans_aux1,step,step unstep,511,806
+old-optimized,extra/Secure/SecureEqEuttHalt.v,562,Lemma eqit_secure_trans_aux2,step,step unstep,733,1016
+old-optimized,extra/Secure/SecureEqEuttHalt.v,606,Lemma secret_halt_trans_1,entry,icoinduction step,333,1971
+old-optimized,extra/Secure/SecureEqEuttHalt.v,670,Lemma secret_halt_trans_2,entry,icoinduction step unstep,334,1531
+old-optimized,extra/Secure/SecureEqEuttHalt.v,718,Lemma eqit_secure_RR_imp,entry,icoinduction step,253,415
+old-optimized,extra/Secure/SecureEqEuttHalt.v,749,Lemma eqit_secure_trans,entry,icoinduction step unstep,317,9103
+old-optimized,extra/Secure/SecureEqEuttHalt.v,988,Lemma eqit_itree_eqit_secure,entry,coinduction step,208,1282
+old-optimized,extra/Secure/SecureEqEuttTrans.v,17,Lemma eses_aux3,step,step unstep,467,469
+old-optimized,extra/Secure/SecureEqEuttTrans.v,42,Lemma eses_aux4,step,step unstep,662,841
+old-optimized,extra/Secure/SecureEqEuttTrans.v,77,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,291,2975
+old-optimized,extra/Secure/SecureEqHalt.v,168,Lemma eqit_secure_sym,entry,icoinduction step,194,307
+old-optimized,extra/Secure/SecureEqHalt.v,181,Lemma secure_eqit_mono,entry,coinduction step,245,362
+old-optimized,extra/Secure/SecureEqHaltProgInsens.v,252,Lemma eqit_secure_sym,entry,icoinduction step,194,185
+old-optimized,extra/Secure/SecureEqHaltProgInsens.v,261,Lemma secure_eqit_mono,entry,coinduction step,245,246
+old-optimized,extra/Secure/SecureEqProgInsens.v,96,Lemma eqit_secure_imp_pi_eqit_scure,entry,icoinduction step,197,726
+old-optimized,extra/Secure/SecureEqProgInsens.v,118,Lemma pi_eqit_secure_sym,entry,icoinduction step,196,203
+old-optimized,extra/Secure/SecureEqProgInsens.v,128,Lemma pi_secure_eqit_mono,entry,coinduction step,254,294
+old-optimized,extra/Secure/SecureEqProgInsens.v,144,Lemma pi_eqit_secure_spin,entry,icoinduction,154,61
+old-optimized,extra/Secure/SecureEqProgInsens.v,150,Lemma pi_eqit_secure_private_halt,step,step,204,73
+old-optimized,extra/Secure/SecureEqProgInsens.v,157,Lemma pi_eqit_secure_mixed_trans_aux1,entry,coinduction step,293,426
+old-optimized,extra/Secure/SecureEqProgInsens.v,174,Lemma pi_eqit_secure_mixed_trans,entry,coinduction step,274,1557
+old-optimized,extra/Secure/SecureEqProgInsens.v,205,Lemma pi_eqit_secure_RR_imp,entry,icoinduction step,281,291
+old-optimized,extra/Secure/SecureEqProgInsens.v,338,Instance pi_eqit_secure_proper_secureChain,entry,Chain elem step tower induction,230,667
+old-optimized,extra/Secure/SecureEqProgInsens.v,383,Lemma pi_eqit_secure_ret,step,step,159,42
+old-optimized,extra/Secure/SecureEqProgInsens.v,389,Lemma pi_eqit_secure_bind,entry,Chain elem step tower induction,369,1100
+old-optimized,extra/Secure/SecureEqProgInsens.v,424,Lemma pi_eqit_secure_iter_bind_aux,entry,Chain elem step tower induction,780,771
+old-optimized,extra/Secure/SecureEqProgInsens.v,468,Lemma secure_eqit_iter,entry,icoinduction step,418,1410
+old-optimized,extra/Secure/SecureEqProgInsens.v,507,Lemma secure_eqit_ret,step,step,201,42
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,24,Lemma pi_eqit_secure_pub_vis,step,step,261,42
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,33,Lemma pi_eqit_secure_priv_vislr,step,step,308,42
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,42,Lemma pi_eqit_secure_priv_visl,step,step,252,42
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,51,Lemma pi_eqit_secure_priv_visr,step,step,252,42
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,91,Instance pi_eqit_secure_chain_proper_iff,chain,Chain elem,221,272
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,107,Lemma pi_eqit_secure_trans_ret,entry,coinduction icoinduction step,316,667
+old-optimized,extra/Secure/SecureEqProgInsensFacts.v,132,Lemma pi_eqit_secure_iter_ret,entry,coinduction step,316,1258
+old-optimized,extra/Secure/SecureEqProper.v,31,Lemma eqit_secure_shalt_refl,step,step,197,54
+old-optimized,extra/Secure/SecureEqProper.v,181,Instance eqit_secure_proper_chain,entry,Chain elem step tower induction unstep,280,2964
+old-optimized,extra/Secure/SecureStateHandler.v,98,Instance proper_diverges_with_elem,chain,Chain elem,156,92
+old-optimized,extra/Secure/SecureStateHandler.v,111,Lemma diverges_with_bind,entry,coinduction step,169,303
+old-optimized,extra/Secure/SecureStateHandler.v,126,Lemma diverges_with_halt,step,step,154,63
+old-optimized,extra/Secure/SecureStateHandler.v,132,Lemma diverges_secure_equiv_halt_r,entry,coinduction step,241,409
+old-optimized,extra/Secure/SecureStateHandler.v,151,Lemma diverges_secure_equiv_halt_l,entry,icoinduction step,241,412
+old-optimized,extra/Secure/SecureStateHandler.v,169,Lemma diverges_with_spin,entry,icoinduction,74,65
+old-optimized,extra/Secure/SecureStateHandler.v,177,Lemma eqit_secure_silent_diverge,entry,coinduction gfp step unstep,234,2555
+old-optimized,extra/Secure/SecureStateHandler.v,232,Lemma silent_diverges_eqit_secure_spin,entry,coinduction step unstep,198,849
+old-optimized,extra/Secure/SecureStateHandler.v,254,Lemma silent_terminates_eqit_secure_ret,step,step unstep,235,788
+old-optimized,extra/Secure/SecureStateHandler.v,293,Lemma diverge_with_respectful_handler,entry,coinduction step,211,667
+old-optimized,extra/Secure/SecureStateHandler.v,310,Lemma interp_eqit_secure_state,entry,coinduction step unstep,247,5855
+old-optimized,extra/Secure/SecureStateHandlerPi.v,53,Lemma diverges_with_spin,entry,icoinduction,74,48
+old-optimized,extra/Secure/SecureStateHandlerPi.v,59,Lemma pi_eqit_secure_silent_divergel,entry,coinduction step,189,305
+old-optimized,extra/Secure/SecureStateHandlerPi.v,82,Lemma silent_terminates_eqit_secure_ret,step,step,245,254
+old-optimized,extra/Secure/SecureStateHandlerPi.v,103,Lemma diverges_with_bind,entry,icoinduction step,133,153
+old-optimized,extra/Secure/SecureStateHandlerPi.v,113,Lemma interp_pi_eqit_secure_state,entry,accumulate coinduction step unstep,256,5495
+old-optimized,extra/Secure/StrongBisimProper.v,11,Instance strong_bisim_proper_chain,chain,Chain elem,141,98
+new-optimized,theories/Core/KTreeFacts.v,43,Lemma bind_iter,entry,coinduction step,259,325
+new-optimized,theories/Core/KTreeFacts.v,76,Lemma eq_itree_iter',entry,coinduction step,343,180
+new-optimized,theories/Core/KTreeFacts.v,94,Lemma eutt_iter',entry,coinduction step,331,153
+new-optimized,theories/Core/KTreeFacts.v,112,Lemma eutt_iter'',entry,coinduction step,358,174
+new-optimized,theories/Core/KTreeFacts.v,203,Instance IterNatural_ktree,entry,coinduction,69,277
+new-optimized,theories/Core/KTreeFacts.v,217,Lemma iter_dinatural_ktree,entry,coinduction,414,202
+new-optimized,theories/Core/KTreeFacts.v,278,Lemma iter_codiagonal_ktree,entry,accumulate coinduction,252,560
+new-optimized,theories/Core/KTreeFacts.v,331,Lemma cat_iter,entry,coinduction step,192,526
+new-optimized,theories/Eq/Eqit.v,130,Lemma eqitF_mono,mono,monauto,60,20
+new-optimized,theories/Eq/Eqit.v,344,Goal eutt,step,elem step unstep,17,320
+new-optimized,theories/Eq/Eqit.v,463,Instance eqit_Proper_R,entry,icoinduction step,143,351
+new-optimized,theories/Eq/Eqit.v,509,Lemma eqit_flip,entry,icoinduction step,143,91
+new-optimized,theories/Eq/Eqit.v,532,Lemma eqit_mono,entry,icoinduction step,149,131
+new-optimized,theories/Eq/Eqit.v,590,Instance Reflexive_eqit,entry,icoinduction,91,91
+new-optimized,theories/Eq/Eqit.v,604,Instance Reflexive_elem,chain,Chain elem,125,55
+new-optimized,theories/Eq/Eqit.v,612,Instance Symmetric_elem,entry,Chain elem tower induction,119,76
+new-optimized,theories/Eq/Eqit.v,642,Lemma eqit_inv_Tau_l,step,step,90,149
+new-optimized,theories/Eq/Eqit.v,655,Lemma eqit_inv_Tau_r,step,step,90,149
+new-optimized,theories/Eq/Eqit.v,668,Lemma eqitF_inv_Tau,step,gfp step unstep,178,372
+new-optimized,theories/Eq/Eqit.v,688,Lemma eqit_inv_Tau,step,step,90,57
+new-optimized,theories/Eq/Eqit.v,696,Lemma eqit_inv,step,step,59,534
+new-optimized,theories/Eq/Eqit.v,716,Lemma euttge_tau_r_inv,step,step,125,65
+new-optimized,theories/Eq/Eqit.v,723,Lemma euttge_tau_inv,step,step unstep,158,262
+new-optimized,theories/Eq/Eqit.v,745,Instance euttge_proper_euttChain,entry,elem step tower induction unstep,164,1681
+new-optimized,theories/Eq/Eqit.v,818,Instance euttge_proper_euttChain_mon,chain,elem,194,70
+new-optimized,theories/Eq/Eqit.v,827,Instance euttge_proper_eutt,chain,Chain,177,93
+new-optimized,theories/Eq/Eqit.v,859,Instance eq_proper_euttChain,chain,elem,158,181
+new-optimized,theories/Eq/Eqit.v,871,Instance eq_proper_eqit,entry,icoinduction step,143,929
+new-optimized,theories/Eq/Eqit.v,909,Lemma not_euttge_proper_euttgeChain,step,elem step,170,291
+new-optimized,theories/Eq/Eqit.v,925,Lemma euttge_proper_flip_euttgeChain,chain,elem,168,6
+new-optimized,theories/Eq/Eqit.v,936,Instance euttge_eq_proper_euttgeChain,entry,elem step tower induction unstep,173,1433
+new-optimized,theories/Eq/Eqit.v,994,Instance eq_proper_euttgeChain,chain,elem,162,223
+new-optimized,theories/Eq/Eqit.v,1011,Instance eq_proper_eq_itreeChain,entry,elem step tower induction,166,328
+new-optimized,theories/Eq/Eqit.v,1044,Lemma eqit_trans,entry,icoinduction step unstep,182,1348
+new-optimized,theories/Eq/Eqit.v,1137,Instance Transitive_elem,entry,Chain elem tower induction,129,91
+new-optimized,theories/Eq/Eqit.v,1145,Instance Equivalence_elem,chain,Chain elem,132,41
+new-optimized,theories/Eq/Eqit.v,1221,Goal eutt,step,step unstep,17,189
+new-optimized,theories/Eq/Eqit.v,1262,Goal eutt,step,step unstep,40,93
+new-optimized,theories/Eq/Eqit.v,1291,Goal u,entry,icoinduction step,20,57
+new-optimized,theories/Eq/Eqit.v,1339,Instance eqit_observe,step,step,96,56
+new-optimized,theories/Eq/Eqit.v,1345,Instance eqit_tauF,step,step,92,49
+new-optimized,theories/Eq/Eqit.v,1351,Instance eqit_VisF,step,step,124,69
+new-optimized,theories/Eq/Eqit.v,1357,Instance observing_sub_eqit,step,step,81,95
+new-optimized,theories/Eq/Eqit.v,1364,Instance observing_sub_elem,step,Chain elem step,142,73
+new-optimized,theories/Eq/Eqit.v,1404,Lemma eqitree_inv_Vis_r,step,step,144,133
+new-optimized,theories/Eq/Eqit.v,1418,Lemma eqit_inv_Ret,step,step,98,41
+new-optimized,theories/Eq/Eqit.v,1425,Lemma eqit_inv_Vis_weak,step,step,220,105
+new-optimized,theories/Eq/Eqit.v,1435,Lemma eqit_inv_Vis,step,step,193,79
+new-optimized,theories/Eq/Eqit.v,1455,Lemma eqit_Tau_l,step,step,123,59
+new-optimized,theories/Eq/Eqit.v,1461,Lemma eqit_Tau_r,step,step,123,59
+new-optimized,theories/Eq/Eqit.v,1480,Lemma simpobs,step,step unstep,72,87
+new-optimized,theories/Eq/Eqit.v,1557,Lemma tau_eutt_RR_l,step,step,144,126
+new-optimized,theories/Eq/Eqit.v,1567,Lemma tau_eutt_RR_r,step,step,144,122
+new-optimized,theories/Eq/Eqit.v,1577,Lemma eutt_inv_Ret_l,step,step,82,248
+new-optimized,theories/Eq/Eqit.v,1592,Lemma eutt_inv_Ret_r,step,step,82,249
+new-optimized,theories/Eq/Eqit.v,1630,Lemma bind_trigger,step,step,113,77
+new-optimized,theories/Eq/Eqit.v,1658,Lemma eqit_Tau,step,step unstep,114,416
+new-optimized,theories/Eq/Eqit.v,1681,Lemma eqit_Vis_gen,step,step,208,68
+new-optimized,theories/Eq/Eqit.v,1697,Lemma eqit_Ret,step,step,94,71
+new-optimized,theories/Eq/Eqit.v,1712,Lemma eqit_bind_chain,entry,Chain elem step tower induction,305,445
+new-optimized,theories/Eq/Eqit.v,1760,Lemma eutt_bind_b,step,elem step,214,86
+new-optimized,theories/Eq/Eqit.v,1827,Lemma eqit_map,step,step,224,92
+new-optimized,theories/Eq/Eqit.v,1848,Instance eqitF_cong_eqit,step,gfp step unstep,157,58
+new-optimized,theories/Eq/Eqit.v,1857,Instance trans_elem_eq_itree_mon,chain,Chain elem,115,51
+new-optimized,theories/Eq/Eqit.v,1869,Instance elem_observing_proper,chain,Chain elem,155,171
+new-optimized,theories/Eq/Eqit.v,1880,Lemma bind_ret_r,entry,icoinduction,79,293
+new-optimized,theories/Eq/Eqit.v,1923,Lemma bind_bind,entry,icoinduction step,167,453
+new-optimized,theories/Eq/Eqit.v,2032,Lemma eqit_inv_bind_ret,step,step,233,849
+new-optimized,theories/Eq/Eqit.v,2096,Lemma eqit_inv_bind_vis,step,step,381,1238
+new-optimized,theories/Eq/Eqit.v,2161,Lemma eqit_inv_bind_tau,step,step,325,1235
+new-optimized,theories/Eq/Eqit.v,2218,Lemma eutt_Ret_spin_abs,step,step,117,220
+new-optimized,theories/Eq/Eqit.v,2231,Lemma eutt_spin_Ret_abs,step,step,117,220
+new-optimized,theories/Eq/Eqit.v,2244,Lemma eutt_Vis_spin_abs,step,step,145,222
+new-optimized,theories/Eq/Eqit.v,2257,Lemma eutt_spin_Vis_abs,step,step,145,222
+new-optimized,theories/Eq/Eqit.v,2274,Lemma Equivalence_elem_ff,chain,Chain elem,116,41
+new-optimized,theories/Eq/Eqit.v,2280,Lemma Reflexive_elem_eutt,chain,Chain elem,110,30
+new-optimized,theories/Eq/Eqit.v,2284,Lemma Symmetric_elem_eutt,chain,Chain elem,110,30
+new-optimized,theories/Eq/Eqit.v,2289,Lemma Proper_elem_bind,step,Chain elem step,223,63
+new-optimized,theories/Eq/Eqit.v,2395,Lemma eutt_conj,entry,icoinduction step unstep,132,480
+new-optimized,theories/Eq/Eqit.v,2462,Lemma eutt_sub_self,entry,icoinduction step,122,647
+new-optimized,theories/Eq/Eqit.v,2489,Instance observing_eq_chain,step,Chain elem step,159,47
+new-optimized,theories/Eq/Rutt.v,69,Lemma rutt_mono,mono,monauto,45,20
+new-optimized,theories/Eq/Rutt.v,139,Lemma rutt_Ret,step,step,106,44
+new-optimized,theories/Eq/Rutt.v,144,Lemma rutt_inv_Ret,step,step,72,47
+new-optimized,theories/Eq/Rutt.v,150,Lemma rutt_inv_Ret_l,step,step,94,344
+new-optimized,theories/Eq/Rutt.v,161,Lemma rutt_inv_Ret_r,step,step,94,344
+new-optimized,theories/Eq/Rutt.v,173,Lemma rutt_inv_Tau_l,step,step,83,193
+new-optimized,theories/Eq/Rutt.v,186,Lemma rutt_inv_Tau_r,step,step,83,193
+new-optimized,theories/Eq/Rutt.v,197,Lemma rutt_add_Tau_l,step,step,83,56
+new-optimized,theories/Eq/Rutt.v,204,Lemma rutt_add_Tau_r,step,step,83,56
+new-optimized,theories/Eq/Rutt.v,216,Lemma rutt_Vis,step,step,226,48
+new-optimized,theories/Eq/Rutt.v,225,Lemma rutt_inv_Vis_l,step,step,209,460
+new-optimized,theories/Eq/Rutt.v,243,Lemma rutt_inv_Vis_r,step,step,211,460
+new-optimized,theories/Eq/Rutt.v,261,Lemma rutt_inv_Vis,step,step,212,95
+new-optimized,theories/Eq/RuttFacts.v,100,Lemma rutt_flip,entry,coinduction step,158,405
+new-optimized,theories/Eq/RuttFacts.v,117,Instance rutt_Proper_R,entry,coinduction step,130,636
+new-optimized,theories/Eq/RuttFacts.v,142,Instance eq_proper_ruttChain,entry,Chain elem step tower induction unstep,187,1081
+new-optimized,theories/Eq/RuttFacts.v,191,Instance euttge_proper_ruttChain,entry,Chain elem step tower induction unstep,193,1960
+new-optimized,theories/Eq/RuttFacts.v,263,Lemma rutt_cong_eutt,entry,coinduction step unstep,154,2580
+new-optimized,theories/Eq/RuttFacts.v,383,Lemma rutt_bind,entry,coinduction step,323,533
+new-optimized,theories/Eq/RuttFacts.v,426,Lemma interp_mrec_rutt,entry,coinduction step,266,1017
+new-optimized,theories/Eq/SimUpToTaus.v,50,Lemma suttF_mono,mono,monauto,46,20
+new-optimized,theories/Eq/SimUpToTaus.v,90,Lemma sutt_inv_vis,step,step,175,80
+new-optimized,theories/Eq/SimUpToTaus.v,99,Lemma sutt_tau_right,step,step,135,52
+new-optimized,theories/Eq/SimUpToTaus.v,108,Lemma sutt_tau_left,step,step,134,44
+new-optimized,theories/Eq/SimUpToTaus.v,117,Lemma sutt_elim_tau_right,entry,icoinduction step,138,175
+new-optimized,theories/Eq/SimUpToTaus.v,129,Lemma suttF_inv_tau_left,step,gfp step,197,153
+new-optimized,theories/Eq/SimUpToTaus.v,140,Lemma sutt_inv_tau_left,step,step,136,65
+new-optimized,theories/Eq/SimUpToTaus.v,149,Theorem sutt_eutt,entry,icoinduction step,151,829
+new-optimized,theories/Eq/SimUpToTaus.v,177,Theorem eutt_sutt,entry,coinduction step,127,242
+new-optimized,theories/Eq/SimUpToTaus.v,192,Lemma sutt_bind',entry,coinduction elem step,229,395
+new-optimized,theories/Eq/SimUpToTaus.v,213,Instance Proper_sutt,entry,coinduction step,136,611
+new-optimized,theories/Events/ExceptionFacts.v,53,Instance proper_eqitree_try_catch,entry,coinduction step,152,327
+new-optimized,theories/Events/ExceptionFacts.v,69,Instance proper_eutt_try_catch,entry,coinduction step,137,404
+new-optimized,theories/Events/ExceptionFacts.v,87,Instance proper_eqitree_throw_prefix_false,entry,coinduction step,139,259
+new-optimized,theories/Events/ExceptionFacts.v,101,Instance proper_eutt_throw_prefix,entry,coinduction step,106,324
+new-optimized,theories/Events/ExceptionFacts.v,145,Lemma try_catch_throw_prefix_nop,entry,coinduction,151,499
+new-optimized,theories/Events/ExceptionFacts.v,158,Lemma throw_prefix_bind_decomp,entry,coinduction,222,449
+new-optimized,theories/Events/ExceptionFacts.v,176,Lemma try_catch_to_throw_prefix,entry,coinduction,248,529
+new-optimized,theories/Events/ExceptionFacts.v,196,Lemma throw_prefix_of_try_catch,entry,coinduction,260,567
+new-optimized,theories/Events/ExceptionFacts.v,214,Lemma throw_prefix_bind,entry,coinduction step,266,562
+new-optimized,theories/Events/ExceptionFacts.v,233,Lemma throw_prefix_iter,entry,coinduction step,342,1361
+new-optimized,theories/Events/FailFacts.v,146,Instance interp_fail_eq_itree,entry,coinduction step,171,200
+new-optimized,theories/Events/FailFacts.v,168,Instance interp_fail_eutt,entry,coinduction step,140,317
+new-optimized,theories/Events/FailFacts.v,242,Lemma interp_fail_bind,entry,coinduction,247,318
+new-optimized,theories/Events/FailFacts.v,263,Lemma interp_failure_bind',entry,coinduction,189,308
+new-optimized,theories/Events/MapDefaultFacts.v,176,Lemma interp_map_id,entry,coinduction step,109,369
+new-optimized,theories/Events/MapDefaultFacts.v,197,Instance interp_map_proper,entry,coinduction step,145,542
+new-optimized,theories/Events/StateFacts.v,58,Instance eq_itree_interp_state,entry,coinduction step,163,235
+new-optimized,theories/Events/StateFacts.v,119,Lemma interp_state_bind,entry,coinduction,253,295
+new-optimized,theories/Events/StateFacts.v,142,Instance eutt_interp_state,entry,coinduction step,199,303
+new-optimized,theories/Events/StateFacts.v,159,Instance eutt_interp_state_eq,entry,coinduction step,185,290
+new-optimized,theories/Events/StateFacts.v,177,Lemma eutt_interp_state_aloop,entry,coinduction step,517,231
+new-optimized,theories/Events/StateFacts.v,222,Lemma eutt_eq_interp_state_iter,entry,coinduction,196,257
+new-optimized,theories/Events/StateFacts.v,239,Lemma eutt_interp_state_loop,step,step,451,501
+new-optimized,theories/Events/StateFacts.v,272,Lemma interp_state_iter,entry,coinduction step,275,283
+new-optimized,theories/Events/StateFacts.v,302,Lemma interp_state_iter'_eutt,entry,coinduction step,255,282
+new-optimized,theories/Interp/HandlerFacts.v,126,Instance IterNatural_Handler,entry,coinduction step,56,1711
+new-optimized,theories/Interp/HandlerFacts.v,225,Theorem interleaved_mrec,entry,coinduction,157,1395
+new-optimized,theories/Interp/HandlerFacts.v,303,Instance IterCodiagonal_Handler,entry,coinduction step,62,1689
+new-optimized,theories/Interp/InterpFacts.v,112,Instance eq_itree_interp,entry,coinduction step,129,233
+new-optimized,theories/Interp/InterpFacts.v,139,Instance eutt_interp,entry,coinduction step,129,347
+new-optimized,theories/Interp/InterpFacts.v,157,Instance euttge_interp,entry,coinduction step,198,310
+new-optimized,theories/Interp/InterpFacts.v,175,Instance eutt_interp',entry,coinduction step,164,254
+new-optimized,theories/Interp/InterpFacts.v,217,Lemma interp_bind,entry,coinduction,161,274
+new-optimized,theories/Interp/InterpFacts.v,236,Lemma interp_id_h,entry,coinduction,62,209
+new-optimized,theories/Interp/InterpFacts.v,248,Lemma interp_trigger_h,entry,coinduction,73,208
+new-optimized,theories/Interp/InterpFacts.v,261,Theorem interp_interp,entry,coinduction,154,190
+new-optimized,theories/Interp/InterpFacts.v,273,Lemma interp_translate,entry,coinduction,145,236
+new-optimized,theories/Interp/InterpFacts.v,287,Lemma translate_to_interp,entry,coinduction,124,206
+new-optimized,theories/Interp/InterpFacts.v,298,Lemma interp_forever,entry,coinduction,130,163
+new-optimized,theories/Interp/InterpFacts.v,312,Lemma interp_iter',entry,coinduction step,211,166
+new-optimized,theories/Interp/InterpFacts.v,339,Lemma interp_iter'_eutt,entry,coinduction step,198,153
+new-optimized,theories/Interp/RecursionFacts.v,56,Lemma unfold_interp_mrec,step,step,96,273
+new-optimized,theories/Interp/RecursionFacts.v,81,Instance eq_itree_mrec,entry,coinduction step,97,272
+new-optimized,theories/Interp/RecursionFacts.v,99,Theorem interp_mrec_bind,entry,coinduction step,167,338
+new-optimized,theories/Interp/RecursionFacts.v,118,Theorem interp_mrec_trigger,step,step,104,204
+new-optimized,theories/Interp/RecursionFacts.v,130,Theorem interp_mrec_as_interp,entry,coinduction,97,421
+new-optimized,theories/Interp/RecursionFacts.v,160,Theorem unfold_interp_mrec_h,entry,coinduction step,128,625
+new-optimized,theories/Interp/RecursionFacts.v,190,Instance Proper_interp_mrec,entry,coinduction step,220,331
+new-optimized,theories/Interp/RecursionFacts.v,233,Instance euttge_interp_mrec,entry,coinduction step,228,349
+new-optimized,theories/Interp/Traces.v,79,Lemma sutt_trace_incl,step,step,91,987
+new-optimized,theories/Interp/Traces.v,130,Lemma trace_incl_sutt,entry,coinduction,91,1406
+new-optimized,theories/Interp/Traces.v,175,Lemma trace_eq_eutt,entry,coinduction step,81,297
+new-optimized,theories/Interp/TranslateFacts.v,67,Instance eq_itree_translate',entry,icoinduction step,97,149
+new-optimized,theories/Interp/TranslateFacts.v,90,Lemma translate_bind,entry,icoinduction,164,234
+new-optimized,theories/Interp/TranslateFacts.v,104,Lemma translate_id,entry,coinduction,73,191
+new-optimized,theories/Interp/TranslateFacts.v,120,Lemma translate_cmpE,entry,coinduction,136,152
+new-optimized,theories/Interp/TranslateFacts.v,156,Instance eq_itree_translate,entry,coinduction step,125,159
+new-optimized,theories/Interp/TranslateFacts.v,169,Instance eutt_translate,entry,coinduction step,117,189
+new-optimized,theories/Interp/TranslateFacts.v,193,Lemma eutt_translate_gen,entry,coinduction step,164,145
+new-optimized,theories/Interp/TranslateFacts.v,214,Lemma translate_Vis_inv,step,step,189,261
+new-optimized,theories/Props/EuttNoRet.v,30,Lemma euttNoRet_spin,entry,icoinduction,102,66
+new-optimized,theories/Props/EuttNoRet.v,35,Lemma noret_bind_nop,entry,icoinduction,139,392
+new-optimized,theories/Props/EuttNoRet.v,60,Lemma all_infinite_euttNoRet,entry,icoinduction step,175,854
+new-optimized,theories/Props/EuttNoRet.v,84,Lemma euttNoRet_all_infinite,entry,coinduction step,139,543
+new-optimized,theories/Props/EuttNoRet.v,100,Lemma euttNoRet_sym,entry,icoinduction step,130,382
+new-optimized,theories/Props/Finite.v,177,Lemma all_finite_eutt_l,step,step,114,575
+new-optimized,theories/Props/Finite.v,219,Lemma any_finite_eutt_l,step,step,114,582
+new-optimized,theories/Props/HasPost.v,236,Lemma eutt_eq_itree,entry,coinduction step,101,436
+new-optimized,theories/Props/Infinite.v,39,Lemma any_infinite__mono,mono,monauto,74,20
+new-optimized,theories/Props/Infinite.v,49,Instance any_infinite_proper_eutt,entry,coinduction step,97,1436
+new-optimized,theories/Props/Infinite.v,85,Theorem spin_infinite,entry,coinduction,59,105
+new-optimized,theories/Props/Infinite.v,107,Lemma all_infinite__mono,mono,monauto,75,20
+new-optimized,theories/Props/Infinite.v,139,Instance eutt_proper_all_infinite,entry,coinduction step,97,1462
+new-optimized,theories/Props/Infinite.v,175,Lemma not_converge_to_all_infinite,entry,coinduction,139,472
+new-optimized,theories/Props/Leaf.v,107,Lemma Leaf_eutt_l,step,step,121,968
+new-optimized,theories/Props/Leaf.v,201,Lemma eqit_clo_bind_gen,entry,Chain elem step tower induction,384,785
+new-optimized,theories/Props/Leaf.v,302,Lemma has_post_of_Leaf,entry,icoinduction,120,284
+new-optimized,theories/Props/Leaf.v,421,Lemma Leaf_interp_subtree_inv,entry,coinduction,131,358
+new-optimized,theories/Props/Leaf.v,435,Lemma Leaf_interp_state_subtree_inv,entry,coinduction,171,377
+new-optimized,extra/IForest.v,157,Definition interp_iforest_mon,mono,mon,135,158
+new-optimized,extra/IForest.v,193,Lemma interp_iforest_ret,step,step,132,402
+new-optimized,extra/IForest.v,231,Instance interp_iforest_Proper,entry,Chain elem tower induction,181,417
+new-optimized,extra/IForest.v,260,Instance interp_iforest_Proper2,entry,Chain elem tower induction,178,417
+new-optimized,extra/IForest.v,301,Instance interp_iforest_Proper3,entry,Chain elem step tower induction,171,689
+new-optimized,extra/IForest.v,332,Lemma interp_iforest_correct_exec,entry,icoinduction,206,617
+new-optimized,extra/IForest.v,358,Instance interp_iforest_Proper_eq,entry,icoinduction step unstep,228,638
+new-optimized,extra/IForest.v,401,Lemma eutt_Leaf_,entry,icoinduction,151,312
+new-optimized,extra/IForest.v,422,Lemma interp_iforest_trigger,step,step,205,1129
+new-optimized,extra/IForest.v,474,Lemma interp_iforest_spin_accepts_anything,entry,icoinduction,142,66
+new-optimized,extra/IForest.v,483,Lemma interp_iforest_tau,step,step,180,171
+new-optimized,extra/IForest.v,499,Lemma interp_iforest_ret_inv,step,step,173,51
+new-optimized,extra/IForest.v,918,Lemma eutt_EQ_REL_Reflexive_,entry,icoinduction,97,380
+new-optimized,extra/Dijkstra/DelaySpecMonad.v,111,Instance DelaySpecMonadLaws,step,step,69,149
+new-optimized,extra/Dijkstra/DelaySpecMonad.v,204,Lemma iter_inl_spin,entry,coinduction,140,243
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,200,Lemma is_inf_mono,mono,monauto,58,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,226,Lemma bisim_mono,mono,monauto,56,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,234,Instance bisim_equiv,entry,coinduction,50,413
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,255,Instance proper_bisim_app,entry,coinduction step,74,230
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,267,Instance proper_bisim_inf_imp,entry,coinduction step,77,197
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,284,Lemma app_inf,entry,coinduction,88,119
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,300,Lemma forall_stream_mono,mono,monauto,94,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,317,Lemma inf_many_mono,mono,monauto,84,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,324,Lemma inf_many_inf,entry,coinduction step,95,136
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,333,Lemma inf_and_forall,entry,coinduction step,118,207
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,370,Lemma eqitE_mono,mono,monauto,83,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,390,Lemma eventless_mono,mono,monauto,70,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,398,Instance proper_eventless_imp,entry,coinduction step unstep,91,395
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,422,Lemma eutt_eventless,entry,coinduction step,174,636
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,447,Lemma eventless_div,entry,coinduction step,104,186
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,467,Lemma eqitE_imp_eutt,entry,coinduction step,155,115
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,476,Lemma eqitE_imp_eventlessl,entry,coinduction step,165,168
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,487,Lemma eqitE_imp_eventlessr,entry,coinduction step,165,168
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,498,Lemma eventless_spin,entry,coinduction,90,70
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,515,Lemma remove_events_eventless_equivE,entry,coinduction,147,202
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,526,Lemma remove_events_eventless,entry,coinduction step,125,212
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,537,Lemma delay_eventless,entry,coinduction,68,101
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,545,Lemma eqitE_inv_Tau,entry,coinduction step,173,498
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,570,Lemma inv_remove_events,entry,coinduction step,203,1853
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,626,Lemma remove_events_eqitE,entry,coinduction step,224,166
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,660,Lemma equivE_sym,entry,coinduction step,124,98
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,713,Lemma itree_includes_mono,mono,monauto,74,20
+new-optimized,extra/Dijkstra/ITreeDijkstra.v,763,Lemma bind_ret_failure,step,step,104,339
+new-optimized,extra/Dijkstra/IterRel.v,23,Lemma not_wf_F_mono,mono,monauto,52,20
+new-optimized,extra/Dijkstra/IterRel.v,37,Lemma neg_wf_from_not_wf_from_l,entry,coinduction,79,402
+new-optimized,extra/Dijkstra/IterRel.v,52,Lemma neg_wf_from_not_wf_from_r,step,step,80,232
+new-optimized,extra/Dijkstra/IterRel.v,74,Lemma intro_not_wf,entry,coinduction,161,162
+new-optimized,extra/Dijkstra/PureITreeBasics.v,27,Lemma spin_bind,entry,coinduction,104,53
+new-optimized,extra/Dijkstra/PureITreeBasics.v,50,Lemma div_spin_eutt,entry,coinduction,88,346
+new-optimized,extra/Dijkstra/PureITreeBasics.v,62,Lemma eutt_reta_or_div_aux,entry,coinduction,100,419
+new-optimized,extra/Dijkstra/PureITreeBasics.v,93,Lemma eutt_ret_euttge,entry,icoinduction,108,188
+new-optimized,extra/Dijkstra/PureITreeBasics.v,106,Lemma unfold_spin,step,step,81,41
+new-optimized,extra/Dijkstra/PureITreeDijkstra.v,250,Lemma iter_monot,entry,coinduction step,97,237
+new-optimized,extra/Dijkstra/StateIOTrace.v,177,Lemma print_mults_sats_spec,entry,coinduction gfp step,125,3615
+new-optimized,extra/Dijkstra/StateSpecT.v,167,Lemma iter_inl_spin_state,entry,coinduction,190,352
+new-optimized,extra/Dijkstra/TracesIT.v,329,Lemma decide_ex_satisfies_spec,entry,coinduction step,108,2076
+new-optimized,extra/ITrace/ITraceBind.v,102,Lemma peel_t_ret,step,step,100,227
+new-optimized,extra/ITrace/ITraceBind.v,117,Lemma peel_refine_t,entry,icoinduction step,155,3156
+new-optimized,extra/ITrace/ITraceBind.v,214,Lemma proper_peel_eutt_l,entry,icoinduction step,135,3114
+new-optimized,extra/ITrace/ITraceBind.v,316,Lemma proper_peel_eutt_r,entry,coinduction step,134,4178
+new-optimized,extra/ITrace/ITraceBind.v,433,Lemma not_peel_vis_ret,step,step,167,922
+new-optimized,extra/ITrace/ITraceBind.v,459,Lemma peel_ret_inv,step,step,142,1762
+new-optimized,extra/ITrace/ITraceBind.v,506,Lemma eqitF_observe_peel_cont_vis,chain,Chain elem,547,292
+new-optimized,extra/ITrace/ITraceBind.v,529,Lemma proper_peel_cont_eutt_l,entry,icoinduction step,162,1549
+new-optimized,extra/ITrace/ITraceBind.v,575,Lemma peel_cont_ret_inv,entry,coinduction step,134,446
+new-optimized,extra/ITrace/ITraceBind.v,591,Lemma proper_peel_cont_eutt_r,entry,coinduction step unstep,161,1661
+new-optimized,extra/ITrace/ITraceBind.v,652,Lemma vis_refine_peel,step,step,251,528
+new-optimized,extra/ITrace/ITraceBind.v,671,Lemma vis_refine_peel_cont,step,step,259,423
+new-optimized,extra/ITrace/ITraceBind.v,686,Lemma spin_not_vis,step,step,113,114
+new-optimized,extra/ITrace/ITraceBind.v,710,Lemma vis_peel_l,step,step,251,2348
+new-optimized,extra/ITrace/ITraceBind.v,764,Lemma vis_peel_r,step,step,239,1246
+new-optimized,extra/ITrace/ITraceBind.v,792,Lemma peel_cont_vis_eutt,step,step,242,264
+new-optimized,extra/ITrace/ITraceBind.v,803,Lemma peel_cont_refine_t,step,step,206,933
+new-optimized,extra/ITrace/ITraceBind.v,833,Lemma trace_prefix_tau_ret,step,step,318,1022
+new-optimized,extra/ITrace/ITraceBind.v,867,Lemma trace_prefix_vis_evans,step,step,587,530
+new-optimized,extra/ITrace/ITraceBind.v,915,Lemma trace_prefix_peel_ret_vis,step,step,311,281
+new-optimized,extra/ITrace/ITraceBind.v,935,Lemma trace_prefix_peel_ret_vis_empty,step,step,337,289
+new-optimized,extra/ITrace/ITraceBind.v,955,Lemma trace_prefix_peel,entry,coinduction step,165,3072
+new-optimized,extra/ITrace/ITraceBind.v,1040,Lemma bind_peel_ret_tau_aux,step,step,166,533
+new-optimized,extra/ITrace/ITraceBind.v,1067,Lemma bind_trigger_refine,step,step,269,413
+new-optimized,extra/ITrace/ITraceFacts.v,96,Lemma append_vis,step,step,158,60
+new-optimized,extra/ITrace/ITraceFacts.v,122,Lemma converge_itrace_ev_list,step,step,171,274
+new-optimized,extra/ITrace/ITraceFacts.v,162,Lemma append_div,step,step,152,148
+new-optimized,extra/ITrace/ITraceFacts.v,189,Lemma trace_refine_proper_left',entry,icoinduction step unstep,195,1590
+new-optimized,extra/ITrace/ITraceFacts.v,235,Lemma trace_refine_proper_right',entry,icoinduction step unstep,194,1472
+new-optimized,extra/ITrace/ITraceFacts.v,286,Lemma trace_refine_ret,step,step,104,42
+new-optimized,extra/ITrace/ITraceFacts.v,292,Lemma trace_refine_ret_inv_r,step,step,114,148
+new-optimized,extra/ITrace/ITraceFacts.v,302,Lemma trace_refine_ret_inv_l,step,step,123,148
+new-optimized,extra/ITrace/ITraceFacts.v,312,Lemma trace_refine_vis_inv,step,step,203,169
+new-optimized,extra/ITrace/ITraceFacts.v,322,Lemma trace_refine_vis_add,step,step,173,95
+new-optimized,extra/ITrace/ITraceFacts.v,361,Lemma itree_refine_nonempty,entry,icoinduction,112,400
+new-optimized,extra/ITrace/ITraceFacts.v,377,Lemma refine_set_eq_to_eutt_vis_aux,step,step,429,1198
+new-optimized,extra/ITrace/ITraceFacts.v,424,Lemma trace_refine_vis,step,step,192,452
+new-optimized,extra/ITrace/ITraceFacts.v,444,Lemma trace_refine_vis_l,step,step,202,330
+new-optimized,extra/ITrace/ITraceFacts.v,492,Lemma trace_refine_all_infinite,entry,coinduction step,145,634
+new-optimized,extra/ITrace/ITraceFacts.v,514,Lemma trace_refine_converge_bind,step,step,231,560
+new-optimized,extra/ITrace/ITraceFacts.v,533,Lemma trace_refine_diverge_bind,entry,icoinduction step unstep,207,687
+new-optimized,extra/ITrace/ITraceFacts.v,556,Lemma refine_set_eq_to_eutt,entry,icoinduction step,128,2928
+new-optimized,extra/ITrace/ITraceFacts.v,663,Lemma trace_refine_bind_cont_inv,entry,coinduction step,230,990
+new-optimized,extra/ITrace/ITracePreds.v,36,Lemma trace_forall_mono,mono,monauto,86,20
+new-optimized,extra/ITrace/ITracePreds.v,44,Lemma trace_forall_proper_aux,entry,icoinduction step,214,399
+new-optimized,extra/ITrace/ITracePreds.v,68,Lemma forall_spin,entry,icoinduction,83,60
+new-optimized,extra/ITrace/ITracePreds.v,89,Lemma trace_inf_often_mono,mono,monauto,86,20
+new-optimized,extra/ITrace/ITracePreds.v,145,Lemma state_machine_mono,mono,monauto,63,20
+new-optimized,extra/ITrace/ITracePreds.v,152,Lemma state_machine_proper_aux,entry,icoinduction step unstep,138,572
+new-optimized,extra/ITrace/ITracePrefix.v,45,Lemma trace_prefix_mono,mono,monauto,78,20
+new-optimized,extra/ITrace/ITracePrefix.v,52,Lemma prefix_vis,step,step,186,314
+new-optimized,extra/ITrace/ITracePrefix.v,70,Lemma trace_prefix_proper_aux_vis,step,gfp step,460,630
+new-optimized,extra/ITrace/ITracePrefix.v,103,Lemma trace_prefix_tau_inv,step,step,182,364
+new-optimized,extra/ITrace/ITracePrefix.v,123,Lemma trace_prefix_proper_l,entry,icoinduction step unstep,133,2574
+new-optimized,extra/ITrace/ITracePrefix.v,191,Lemma trace_prefixF_tau_inv_r,step,step,215,187
+new-optimized,extra/ITrace/ITracePrefix.v,207,Lemma trace_prefixF_vis_l,step,step,390,499
+new-optimized,extra/ITrace/ITracePrefix.v,238,Lemma trace_prefix_proper_r,entry,icoinduction step,133,814
+new-optimized,extra/ITrace/ITracePrefix.v,277,Lemma ind_comb_bind,step,step,148,184
+new-optimized,extra/ITrace/ITracePrefix.v,311,Lemma converge_trace_prefix,step,step,153,368
+new-optimized,extra/ITrace/ITracePrefix.v,324,Lemma trace_prefix_div,entry,icoinduction step unstep,123,351
+new-optimized,extra/Secure/SecureEqBind.v,19,Lemma eqit_bind_shalt_aux1,entry,coinduction step unstep,508,531
+new-optimized,extra/Secure/SecureEqBind.v,46,Lemma eqit_bind_shalt_aux2,entry,coinduction step unstep,501,498
+new-optimized,extra/Secure/SecureEqBind.v,75,Lemma secure_eqit_bind_chain,entry,Chain elem step tower induction,428,2111
+new-optimized,extra/Secure/SecureEqBind.v,117,Lemma iter_bind_shalt_aux1,entry,coinduction step,726,337
+new-optimized,extra/Secure/SecureEqBind.v,155,Lemma iter_bind_shalt_aux2,entry,coinduction step,726,336
+new-optimized,extra/Secure/SecureEqBind.v,194,Lemma iter_bind_aux,entry,Chain elem step tower induction,751,1328
+new-optimized,extra/Secure/SecureEqBind.v,249,Lemma secure_eqit_iter,entry,icoinduction step,412,903
+new-optimized,extra/Secure/SecureEqBind.v,286,Lemma secure_eqit_ret,step,step,201,42
+new-optimized,extra/Secure/SecureEqEuttHalt.v,25,Instance eq_itree_proper_secureChain,entry,Chain elem step tower induction unstep,215,2845
+new-optimized,extra/Secure/SecureEqEuttHalt.v,110,Instance eq_itree_proper_secureChain_mon,chain,Chain elem,278,88
+new-optimized,extra/Secure/SecureEqEuttHalt.v,118,Lemma tau_eqit_secure,step,step unstep,188,256
+new-optimized,extra/Secure/SecureEqEuttHalt.v,129,Lemma unpriv_e_eqit_secure,step,step unstep,241,459
+new-optimized,extra/Secure/SecureEqEuttHalt.v,148,Lemma eses_au_vis_r,step,step unstep,572,731
+new-optimized,extra/Secure/SecureEqEuttHalt.v,179,Lemma eses_au_vis_l,step,step unstep,572,731
+new-optimized,extra/Secure/SecureEqEuttHalt.v,210,Lemma eses_aux_ret_r,step,step unstep,393,580
+new-optimized,extra/Secure/SecureEqEuttHalt.v,254,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,205,3194
+new-optimized,extra/Secure/SecureEqEuttHalt.v,339,Lemma eqit_secure_TauLR,step,step unstep,307,883
+new-optimized,extra/Secure/SecureEqEuttHalt.v,373,Lemma eqit_secure_TauLVisR,step,step unstep,377,884
+new-optimized,extra/Secure/SecureEqEuttHalt.v,403,Lemma eqit_secure_TauRVisL,step,step unstep,355,896
+new-optimized,extra/Secure/SecureEqEuttHalt.v,433,Lemma eqit_secure_VisLR,step,step unstep,442,1127
+new-optimized,extra/Secure/SecureEqEuttHalt.v,471,Lemma eqit_secure_private_VisLR,step,step,469,39
+new-optimized,extra/Secure/SecureEqEuttHalt.v,487,Lemma eqit_secure_private_VisL,step,step unstep,383,58
+new-optimized,extra/Secure/SecureEqEuttHalt.v,500,Lemma eqit_secure_private_VisR,step,step unstep,382,58
+new-optimized,extra/Secure/SecureEqEuttHalt.v,513,Lemma eqit_secure_public_Vis,step,step,376,110
+new-optimized,extra/Secure/SecureEqEuttHalt.v,525,Lemma eqit_secure_trans_aux1,step,step unstep,511,806
+new-optimized,extra/Secure/SecureEqEuttHalt.v,562,Lemma eqit_secure_trans_aux2,step,step unstep,733,1016
+new-optimized,extra/Secure/SecureEqEuttHalt.v,606,Lemma secret_halt_trans_1,entry,icoinduction step,333,1971
+new-optimized,extra/Secure/SecureEqEuttHalt.v,670,Lemma secret_halt_trans_2,entry,icoinduction step unstep,334,1531
+new-optimized,extra/Secure/SecureEqEuttHalt.v,718,Lemma eqit_secure_RR_imp,entry,icoinduction step,253,415
+new-optimized,extra/Secure/SecureEqEuttHalt.v,749,Lemma eqit_secure_trans,entry,icoinduction step unstep,317,9103
+new-optimized,extra/Secure/SecureEqEuttHalt.v,988,Lemma eqit_itree_eqit_secure,entry,coinduction step,208,1282
+new-optimized,extra/Secure/SecureEqEuttTrans.v,17,Lemma eses_aux3,step,step unstep,467,469
+new-optimized,extra/Secure/SecureEqEuttTrans.v,42,Lemma eses_aux4,step,step unstep,662,841
+new-optimized,extra/Secure/SecureEqEuttTrans.v,77,Lemma eutt_secure_eqit_secure,entry,icoinduction step unstep,291,2975
+new-optimized,extra/Secure/SecureEqHalt.v,168,Lemma eqit_secure_sym,entry,icoinduction step,194,307
+new-optimized,extra/Secure/SecureEqHalt.v,181,Lemma secure_eqit_mono,entry,coinduction step,245,362
+new-optimized,extra/Secure/SecureEqHaltProgInsens.v,252,Lemma eqit_secure_sym,entry,icoinduction step,194,185
+new-optimized,extra/Secure/SecureEqHaltProgInsens.v,261,Lemma secure_eqit_mono,entry,coinduction step,245,246
+new-optimized,extra/Secure/SecureEqProgInsens.v,96,Lemma eqit_secure_imp_pi_eqit_scure,entry,icoinduction step,197,726
+new-optimized,extra/Secure/SecureEqProgInsens.v,118,Lemma pi_eqit_secure_sym,entry,icoinduction step,196,203
+new-optimized,extra/Secure/SecureEqProgInsens.v,128,Lemma pi_secure_eqit_mono,entry,coinduction step,254,294
+new-optimized,extra/Secure/SecureEqProgInsens.v,144,Lemma pi_eqit_secure_spin,entry,icoinduction,154,61
+new-optimized,extra/Secure/SecureEqProgInsens.v,150,Lemma pi_eqit_secure_private_halt,step,step,204,73
+new-optimized,extra/Secure/SecureEqProgInsens.v,157,Lemma pi_eqit_secure_mixed_trans_aux1,entry,coinduction step,293,426
+new-optimized,extra/Secure/SecureEqProgInsens.v,174,Lemma pi_eqit_secure_mixed_trans,entry,coinduction step,274,1557
+new-optimized,extra/Secure/SecureEqProgInsens.v,205,Lemma pi_eqit_secure_RR_imp,entry,icoinduction step,281,291
+new-optimized,extra/Secure/SecureEqProgInsens.v,338,Instance pi_eqit_secure_proper_secureChain,entry,Chain elem step tower induction,230,710
+new-optimized,extra/Secure/SecureEqProgInsens.v,383,Lemma pi_eqit_secure_ret,step,step,159,42
+new-optimized,extra/Secure/SecureEqProgInsens.v,389,Lemma pi_eqit_secure_bind,entry,Chain elem step tower induction,369,1100
+new-optimized,extra/Secure/SecureEqProgInsens.v,424,Lemma pi_eqit_secure_iter_bind_aux,entry,Chain elem step tower induction,780,771
+new-optimized,extra/Secure/SecureEqProgInsens.v,468,Lemma secure_eqit_iter,entry,icoinduction step,418,1410
+new-optimized,extra/Secure/SecureEqProgInsens.v,507,Lemma secure_eqit_ret,step,step,201,42
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,24,Lemma pi_eqit_secure_pub_vis,step,step,261,42
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,33,Lemma pi_eqit_secure_priv_vislr,step,step,308,42
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,42,Lemma pi_eqit_secure_priv_visl,step,step,252,42
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,51,Lemma pi_eqit_secure_priv_visr,step,step,252,42
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,91,Instance pi_eqit_secure_chain_proper_iff,chain,Chain elem,221,272
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,107,Lemma pi_eqit_secure_trans_ret,entry,coinduction icoinduction step,316,667
+new-optimized,extra/Secure/SecureEqProgInsensFacts.v,132,Lemma pi_eqit_secure_iter_ret,entry,coinduction step,316,1258
+new-optimized,extra/Secure/SecureEqProper.v,31,Lemma eqit_secure_shalt_refl,step,step,197,54
+new-optimized,extra/Secure/SecureEqProper.v,181,Instance eqit_secure_proper_chain,entry,Chain elem step tower induction unstep,280,2964
+new-optimized,extra/Secure/SecureStateHandler.v,98,Instance proper_diverges_with_elem,chain,Chain elem,156,92
+new-optimized,extra/Secure/SecureStateHandler.v,111,Lemma diverges_with_bind,entry,coinduction step,169,303
+new-optimized,extra/Secure/SecureStateHandler.v,126,Lemma diverges_with_halt,step,step,154,63
+new-optimized,extra/Secure/SecureStateHandler.v,132,Lemma diverges_secure_equiv_halt_r,entry,coinduction step,241,409
+new-optimized,extra/Secure/SecureStateHandler.v,151,Lemma diverges_secure_equiv_halt_l,entry,icoinduction step,241,412
+new-optimized,extra/Secure/SecureStateHandler.v,169,Lemma diverges_with_spin,entry,icoinduction,74,65
+new-optimized,extra/Secure/SecureStateHandler.v,177,Lemma eqit_secure_silent_diverge,entry,coinduction step unstep,234,1704
+new-optimized,extra/Secure/SecureStateHandler.v,221,Lemma silent_diverges_eqit_secure_spin,entry,coinduction step unstep,198,849
+new-optimized,extra/Secure/SecureStateHandler.v,243,Lemma silent_terminates_eqit_secure_ret,step,step unstep,235,788
+new-optimized,extra/Secure/SecureStateHandler.v,282,Lemma diverge_with_respectful_handler,entry,coinduction step,211,667
+new-optimized,extra/Secure/SecureStateHandler.v,299,Lemma interp_eqit_secure_state,entry,coinduction step unstep,247,5855
+new-optimized,extra/Secure/SecureStateHandlerPi.v,53,Lemma diverges_with_spin,entry,icoinduction,74,48
+new-optimized,extra/Secure/SecureStateHandlerPi.v,59,Lemma pi_eqit_secure_silent_divergel,entry,coinduction step,189,305
+new-optimized,extra/Secure/SecureStateHandlerPi.v,82,Lemma silent_terminates_eqit_secure_ret,step,step,245,254
+new-optimized,extra/Secure/SecureStateHandlerPi.v,103,Lemma diverges_with_bind,entry,icoinduction step,133,153
+new-optimized,extra/Secure/SecureStateHandlerPi.v,113,Lemma interp_pi_eqit_secure_state,entry,accumulate coinduction step unstep,256,5495
+new-optimized,extra/Secure/StrongBisimProper.v,11,Instance strong_bisim_proper_chain,chain,Chain elem,141,98

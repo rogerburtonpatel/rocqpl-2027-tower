@@ -1,6 +1,6 @@
-corner,revision,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),coind defs (main),coind defs (main+extra),lib tactics (main),lib tactics (main+extra),code lines,files,token change,token tower induction,token icauto,token monauto,token pmonauto
-paco,bd356ec,163470,387139,909,1295,222096,362000,573,859,4181,4586,21,26,34,100,20,20,20871,96,22,0,0,0,3
-old-verbose,7594fff,151071,343861,874,1251,216975,354548,575,874,8537,10509,69,80,29,94,12,12,20398,93,38,21,0,19,0
-new-verbose,ba74103,150441,342344,875,1255,217312,355451,575,874,2271,2271,21,21,29,94,8,8,20161,93,14,19,0,17,0
-old-optimized,9ef16fd,149334,341509,874,1251,214932,351901,575,874,8188,10160,67,78,29,94,12,12,20314,93,35,21,0,19,0
-new-optimized,b6e309b,148704,339992,875,1255,215269,352804,575,874,1922,1922,19,19,29,94,8,8,20077,93,11,19,0,17,0
+corner,revision,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),coind defs (main),coind defs (main+extra),lib tactics (main),lib tactics (main+extra),coind proofs (main),coind proofs (main+extra),coind header chars (main),coind header chars (main+extra),coind body chars (main),coind body chars (main+extra),code lines,files,token change,token tower induction,token icauto,token monauto,token pmonauto
+paco,bd356ec,163470,387139,909,1295,222096,362000,573,859,4181,4586,21,26,34,100,20,20,232,438,37049,84165,86719,261800,20871,96,22,0,0,0,3
+old-verbose,7594fff,151071,343861,874,1251,216975,354548,575,874,8537,10509,69,80,29,94,12,12,192,386,29700,73085,72116,214528,20398,93,38,21,0,19,0
+new-verbose,ba74103,150441,342344,875,1255,217312,355451,575,874,2271,2271,21,21,29,94,8,8,191,385,29624,73009,71480,212933,20161,93,14,19,0,17,0
+old-optimized,9ef16fd,149334,341509,874,1251,214932,351901,575,874,8188,10160,67,78,29,94,12,12,192,386,29700,73085,70379,212176,20314,93,35,21,0,19,0
+new-optimized,b6e309b,148704,339992,875,1255,215269,352804,575,874,1922,1922,19,19,29,94,8,8,191,385,29624,73009,69743,210581,20077,93,11,19,0,17,0
