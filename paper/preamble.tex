@@ -7,20 +7,24 @@
 \usepackage{amsmath}
 \let\Bbbk\relax
 \usepackage{amssymb}
+%% AI: inference rules for the two tower rules in the Background.
+\usepackage{mathpartir}
 \usepackage{cleveref}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
 
-%% CPP headers
-\acmConference[CPP '27]{Certified Programs and Proofs}{January 2027}{}
+%% RocqPL headers. The workshop publishes no proceedings, so no copyright block.
+\acmConference[RocqPL '27]{Rocq for Programming Languages}{January 16, 2027}{Mexico City, Mexico}
 \acmYear{2027}
 \copyrightyear{2027}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
 
 %% ------------------------------------------------------------------ drafts
 %% \draftfalse hides every marker and shows placeholders unhighlighted.
 \newif\ifdraft
-\drafttrue
+\draftfalse
 
 %% ----------------------------------------------------------------- comments
 %% \commentsfalse hides comments
@@ -45,6 +49,9 @@
 \definecolor{cpPaco}{HTML}{2A78D6}
 \definecolor{cpOld}{HTML}{EB6834}
 \definecolor{cpNew}{HTML}{1BAF7A}
+%% AI: red for a change that is worse than paco (an increase), against cpNew's
+%% green for a reduction. Used by fig-change.
+\definecolor{cpBad}{HTML}{D23C3C}
 \definecolor{gridink}{HTML}{D8D8D4}
 \definecolor{axisink}{HTML}{52514E}
 \definecolor{noteback}{HTML}{FFF6E5}
@@ -90,7 +97,15 @@
 %%               rewritten. \begin{aiblock} is the multi-paragraph form.
 %%               THERE SHOULD BE NONE OF THIS LEFT AT THE END OF THE PAPER. TODO: REMOVE BEFORE SUBMISSION. 
 
-\newcommand{\AI}[1]{\ifdraft\textbf{AI:}~[#1]\else#1\fi}
+%% AI: a percent change from data/numbers.tex, coloured by sign: green for a
+%% reduction, orange for growth, with a typeset minus. Takes a macro, e.g.
+%% \pctchange{\TACTICTEXTOVERALL}.
+\newcommand{\pctchange}[1]{\expandafter\pctchangeaux#1\relax}
+\def\pctchangeaux#1#2\relax{\if-#1\textcolor{cpNew!80!black}{$-$#2}\else
+  \textcolor{cpOld!85!black}{#1#2}\fi}
+%% Roger's red TODO marker, moved here from 00-abstract.tex so every section sees it.
+\newcommand{\TODO}[1]{\ifdraft\textcolor{red}{TODO: #1}\fi}
+\newcommand{\AI}[1]{\ifdraft\textcolor{red}{\textbf{AI:}}~[#1]\else#1\fi}
 \newenvironment{aiblock}{\ifdraft\noindent\textbf{AI:}~[\fi}{\ifdraft]\fi}
 
 %% ---------------------------------------------------------- float framing
@@ -103,7 +118,13 @@
 \definecolor{floatrule}{HTML}{DCDCD7}
 \tcbset{floatbox/.style={enhanced, arc=2pt, colback=floatback,
     colframe=floatrule, boxrule=0.4pt,
-    left=6pt, right=6pt, top=6pt, bottom=6pt, boxsep=0pt}}
+    left=6pt, right=6pt, top=6pt, bottom=6pt, boxsep=0pt,
+    %% AI: no skip of the box's own inside a float; \textfloatsep below is the
+    %% one gap between a figure and the text.
+    before skip=0pt, after skip=0pt}}
+%% AI: acmart's 15pt (stretching to 23pt) between a float and the text left a
+%% visible gap under each boxed figure; the box's frame already separates it.
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 %% Same look, minimal padding: for a small in-text table that should not eat a
 %% third of the column.
 \tcbset{tightbox/.style={floatbox,
@@ -119,6 +140,8 @@
 %% it cannot be \lstinline, which is verbatim.
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\gfp}{\ensuremath{\mathsf{gfp}}}
+%% AI: a tower element in math, as in the Background rules.
+\newcommand{\elem}{\mathsf{elem}}
 %% single names
 \newcommand{\p}{\ensuremath{\mathsf{p}}}
 \newcommand{\q}{\ensuremath{\mathsf{q}}}

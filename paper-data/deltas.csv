@@ -1,9 +1,9 @@
-arrow or path,from,to,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),coind defs (main),coind defs (main+extra),lib tactics (main),lib tactics (main+extra),coind proofs (main),coind proofs (main+extra),coind header chars (main),coind header chars (main+extra),coind body chars (main),coind body chars (main+extra)
-Port,paco,old-verbose,-12399,-43278,-35,-44,-5121,-7452,2,15,4356,5923,48,54,-5,-6,-8,-8,-40,-52,-7349,-11080,-14603,-47272
-Refactor,old-verbose,new-verbose,-630,-1517,1,4,337,903,0,0,-6266,-8238,-48,-59,0,0,-4,-4,-1,-1,-76,-76,-636,-1595
-Optimize,old-verbose,old-optimized,-1737,-2352,0,0,-2043,-2647,0,0,-349,-349,-2,-2,0,0,0,0,0,0,0,0,-1737,-2352
-Refactor',old-optimized,new-optimized,-630,-1517,1,4,337,903,0,0,-6266,-8238,-48,-59,0,0,-4,-4,-1,-1,-76,-76,-636,-1595
-Optimize',new-verbose,new-optimized,-1737,-2352,0,0,-2043,-2647,0,0,-349,-349,-2,-2,0,0,0,0,0,0,0,0,-1737,-2352
-Port + Optimize,paco,old-optimized,-14136,-45630,-35,-44,-7164,-10099,2,15,4007,5574,46,52,-5,-6,-8,-8,-40,-52,-7349,-11080,-16340,-49624
-Port + Refactor,paco,new-verbose,-13029,-44795,-34,-40,-4784,-6549,2,15,-1910,-2315,0,-5,-5,-6,-12,-12,-41,-53,-7425,-11156,-15239,-48867
-Port + Refactor + Optimize,paco,new-optimized,-14766,-47147,-34,-40,-6827,-9196,2,15,-2259,-2664,-2,-7,-5,-6,-12,-12,-41,-53,-7425,-11156,-16976,-51219
+arrow or path,from,to,proof chars (main),proof chars (main+extra),proofs (main),proofs (main+extra),def chars (main),def chars (main+extra),defs (main),defs (main+extra),wrapper chars (main),wrapper chars (main+extra),wrapper defs (main),wrapper defs (main+extra),coind defs (main),coind defs (main+extra),lib tactics (main),lib tactics (main+extra),coind proofs (main),coind proofs (main+extra),coind header chars (main),coind header chars (main+extra),coind body chars (main),coind body chars (main+extra),lib calls (main),lib calls (main+extra),lib call chars (main),lib call chars (main+extra)
+Port,paco,old-verbose,-12399,-43278,-35,-44,-5121,-7452,2,15,4356,5923,48,54,-5,-6,-8,-8,-40,-52,-7349,-11080,-14603,-47272,-483,-1437,-3282,-12083
+Refactor,old-verbose,new-verbose,-630,-1517,1,4,337,903,0,0,-6266,-8238,-48,-59,0,0,-4,-4,-1,-1,-76,-76,-636,-1595,4,-2,-65,-89
+Optimize,old-verbose,old-optimized,-1737,-2352,0,0,-2043,-2647,0,0,-349,-349,-2,-2,0,0,0,0,0,0,0,0,-1737,-2352,0,0,0,0
+Refactor',old-optimized,new-optimized,-630,-1517,1,4,337,903,0,0,-6266,-8238,-48,-59,0,0,-4,-4,-1,-1,-76,-76,-636,-1595,4,-2,-65,-89
+Optimize',new-verbose,new-optimized,-1737,-2352,0,0,-2043,-2647,0,0,-349,-349,-2,-2,0,0,0,0,0,0,0,0,-1737,-2352,0,0,0,0
+Port + Optimize,paco,old-optimized,-14136,-45630,-35,-44,-7164,-10099,2,15,4007,5574,46,52,-5,-6,-8,-8,-40,-52,-7349,-11080,-16340,-49624,-483,-1437,-3282,-12083
+Port + Refactor,paco,new-verbose,-13029,-44795,-34,-40,-4784,-6549,2,15,-1910,-2315,0,-5,-5,-6,-12,-12,-41,-53,-7425,-11156,-15239,-48867,-479,-1439,-3347,-12172
+Port + Refactor + Optimize,paco,new-optimized,-14766,-47147,-34,-40,-6827,-9196,2,15,-2259,-2664,-2,-7,-5,-6,-12,-12,-41,-53,-7425,-11156,-16976,-51219,-479,-1439,-3347,-12172

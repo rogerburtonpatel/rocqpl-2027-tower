@@ -40,8 +40,24 @@ for d in SCANNED:
 # Charts read numbers from CSV, not from the macros, so the two can drift.
 # Every column below must equal the macro beside it, commas stripped.
 CHARTS = {
-    os.path.join(HERE, "data", "tactic-surface-initial.csv"): {
-        "tactic_chars": ["TACTICTEXTPACO", "TACTICTEXTOLDV"],
+    os.path.join(HERE, "data", "split.csv"): {
+        "text_pct": ["LIBCALLTEXTOVERALL", "TACTICTEXTOVERALL",
+                     "DEFTEXTOVERALL", "COINDPROOFTEXTOVERALL"],
+        "count_pct": ["LIBCALLCOUNTOVERALL", "TACTICCOUNTOVERALL",
+                      "DEFCOUNTOVERALL", "COINDPROOFCOUNTOVERALL"],
+    },
+}
+# Columns that are a difference of two macros: column -> [(a, b), ...], each
+# row being a - b.
+DELTAS = {
+    # Removed, so paco minus fixed.
+    os.path.join(HERE, "data", "split.csv"): {
+        "text_removed": [(s + "PACO", s + "NEWO") for s in
+                         ("LIBCALLTEXT", "TACTICTEXT", "DEFTEXT",
+                          "COINDPROOFTEXT")],
+        "count_removed": [(s + "PACO", s + "NEWO") for s in
+                          ("LIBCALLCOUNT", "TACTICCOUNT", "DEFCOUNT",
+                           "COINDPROOFCOUNT")],
     },
 }
 
@@ -57,8 +73,25 @@ for path, cols in CHARTS.items():
             got = row[col].strip()
             if want and got != want:
                 drift.append(
-                    f"{os.path.basename(path)} {col} {row['label']}: "
+                    f"{os.path.basename(path)} {col} "
+                    f"{row.get('label') or row.get('kind') or row.get('subject')}: "
                     f"{got} but \\{name} is {want}")
+for path, cols in DELTAS.items():
+    if not os.path.exists(path):
+        continue
+    rows = list(csv.DictReader(open(path)))
+    for col, pairs in cols.items():
+        for row, (later, base) in zip(rows, pairs):
+            try:
+                want = str(int(raw[later].replace(",", ""))
+                           - int(raw[base].replace(",", "")))
+            except (KeyError, ValueError):
+                continue
+            got = row[col].strip()
+            if got != want:
+                drift.append(f"{os.path.basename(path)} {col} "
+                             f"{row.get('kind') or row.get('subject')}: "
+                             f"{got} but \\{later} - \\{base} is {want}")
 
 show_all = "--all" in sys.argv
 unfilled = [n for n, ph in defs.items() if ph is not None]

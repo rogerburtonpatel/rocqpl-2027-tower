@@ -35,8 +35,8 @@ THE PIPELINE, END TO END
                                  by --emit               so every macro in the
                                  a few hand-entered      prose resolves
 
-                               tactic-surface-        figures/fig-tactic-
-                               initial.csv ---------> surface.tex plots it
+                               split.csv -----------> figures/fig-change.tex
+                                                      plots it (Figure 1)
 
 numbers.tex is the only route from data into the prose. The one chart needs
 numeric columns, which a macro cannot supply, so it gets the one CSV.
@@ -126,10 +126,10 @@ WHAT IT WRITES, AND WHERE
                                      as it was; --emit prints which ones those
                                      are, so you can see what is still hand-
                                      entered and therefore unchecked.
-  paper/data/tactic-surface-initial.csv
-                                     --emit. The paco and old-verbose tactic
-                                     surface, which figures/fig-tactic-surface
-                                     plots.
+  paper/data/split.csv
+                                     --emit. paco against new-optimized:
+                                     text and counts removed per subject,
+                                     which figures/fig-change plots.
 
 The paper reads numbers.tex and nothing else, so --emit is the whole handoff.
 paper/check-placeholders.py then reports anything still unfilled and fails if
@@ -155,7 +155,7 @@ diagram means, not because they test anything.
 --emit refuses to run if validation failed.
 """
 
-import csv, os, re, shutil, subprocess, sys, tempfile, time
+import collections, csv, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
 ROOT   = os.path.dirname(os.path.dirname(HERE))
@@ -199,13 +199,20 @@ SCOPES   = [("main", ["theories"]), ("main+extra", ["theories", "extra"])]
 # Require or a Hint is a command and is neither.
 MEASURES = ["proof chars", "proofs", "def chars", "defs",
             "wrapper chars", "wrapper defs", "coind defs", "lib tactics",
-            "coind proofs", "coind header chars", "coind body chars"]
+            "coind proofs", "coind header chars", "coind body chars",
+            "lib calls", "lib call chars"]
 
 # "coind proofs" counts the proofs the classifier in COINDUCTIVE PROOFS below
 # calls coinductive. Their characters are split the way a proof is split
 # everywhere else: the header is the statement, which is def text, and the
 # body runs from after it to the Qed, which is proof text. So "coind header
 # chars" is a subset of "def chars" and "coind body chars" of "proof chars".
+
+# "lib calls" counts the places proof or wrapper text names a tactic of the
+# coinduction library, and "lib call chars" the characters of those names:
+# what a development spends invoking the library. A name in def text is a
+# term, not a call, and a name being defined (after Ltac, or quoted in a
+# Notation) is not a call either, so neither is counted.
 
 # "coind defs" is the one measure that cannot be counted a file at a time,
 # because a definition's dependencies cross files. measure_corner computes it
@@ -492,7 +499,24 @@ def defines(cmd):
 # Counts one file. Returns the four measures plus code lines, and the names of
 # every tactic it defines. A line holding both a statement and its proof has
 # its characters split between def and proof.
-def count_file(path, wanted, side="ITREES", listing=None):
+# One pattern per set of library tactic names, longest first, each matched as
+# a whole word.
+LIB_RX = {}
+
+
+def lib_rx(names):
+    key = frozenset(names)
+    if key not in LIB_RX:
+        alt = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+        LIB_RX[key] = re.compile(r"(?<![A-Za-z0-9_'])(?:" + alt +
+                                 r")(?![A-Za-z0-9_'])")
+    return LIB_RX[key]
+
+
+DEFINED_HERE = re.compile(r'(?:Ltac|Notation)\s+"?$')
+
+
+def count_file(path, wanted, side="ITREES", listing=None, libnames=()):
     clean = strip_comments(open(path, encoding="utf-8", errors="replace").read())
     # Two masks over the file, so a character belongs to exactly one kind.
     proof = bytearray(len(clean))
@@ -562,6 +586,14 @@ def count_file(path, wanted, side="ITREES", listing=None):
            "coind proofs": ncoind, "coind header chars": hc,
            "coind body chars": bc,
            "code lines": cl, "files": 1}
+    calls = call_chars = 0
+    if libnames:
+        for m in lib_rx(libnames).finditer(clean):
+            if (proof[m.start()] or wrapper[m.start()]) and \
+                    not DEFINED_HERE.search(clean[max(0, m.start() - 40):m.start()]):
+                calls += 1
+                call_chars += len(m.group(0))
+    out["lib calls"], out["lib call chars"] = calls, call_chars
     for t, rx in TOKEN_RX.items():
         out[f"token {t}"] = len(rx.findall(clean))
     return out, names
@@ -746,6 +778,7 @@ def measure_corner(slot, work):
     base = materialise(work, slot, repo, rev, ["theories", "extra"])
     per, names, listing = {}, [], []
     side = "PACO" if slot == "PACO" else "ITREES"
+    libnames = library_tactics_for(slot)
     for tree in ("theories", "extra"):
         # Driven off MEASURES so adding a measure needs no edit here.
         per[tree] = dict.fromkeys(MEASURES + COUNTED, 0)
@@ -754,7 +787,8 @@ def measure_corner(slot, work):
                 if f.endswith(".v"):
                     p = os.path.join(d, f)
                     mine = []
-                    got, ns = count_file(p, WANTED[slot], side, mine)
+                    got, ns = count_file(p, WANTED[slot], side, mine,
+                                         libnames)
                     listing += [{"corner": NAME[slot],
                                  "file": os.path.relpath(p, base), **r}
                                 for r in mine]
@@ -763,7 +797,6 @@ def measure_corner(slot, work):
                     names += ns
     # Distinct library tactics this checkpoint calls. Counted per tree and
     # then unioned, because "how many different ones" is not a sum.
-    libnames = library_tactics_for(slot)
     seen_lib = {}
     for tree in ("theories", "extra"):
         got = set()
@@ -1187,7 +1220,14 @@ def run_library(work):
 
 PAPER    = os.path.join(ROOT, "cpp/paper/data")
 NUMBERS  = os.path.join(PAPER, "numbers.tex")
-CHARTCSV = os.path.join(PAPER, "tactic-surface-initial.csv")
+# paco against the fixed rocq-coinduction only, split into text (characters)
+# and counts, one row per subject. Library tactics are measured by their
+# calls on both sides, characters and number, so the row is one quantity.
+SPLITCSV = os.path.join(PAPER, "split.csv")
+SPLIT = [("library tactic calls", "LIBCALLTEXT",  "LIBCALLCOUNT"),
+         ("wrapper tactics",    "TACTICTEXT",     "TACTICCOUNT"),
+         ("definitions",        "DEFTEXT",        "DEFCOUNT"),
+         ("coinductive proofs", "COINDPROOFTEXT", "COINDPROOFCOUNT")]
 
 # The paper reports the whole development, so every macro reads main+extra.
 SCOPE = "main+extra"
@@ -1209,6 +1249,10 @@ STEM = {
     # Distinct tactics of the coinduction library itself that the checkpoint
     # calls. Not the wrappers ITrees defines, the library's own interface.
     "LIBTACTICS": lambda r: r["lib tactics"],
+    # Calls to those library tactics in proof and wrapper text, and the
+    # characters of the names called.
+    "LIBCALLCOUNT": lambda r: r["lib calls"],
+    "LIBCALLTEXT":  lambda r: r["lib call chars"],
     # Coinductive proofs, per the classifier at the top of this file, and
     # their statement, proof and combined characters.
     "COINDPROOFCOUNT": lambda r: r["coind proofs"],
@@ -1227,7 +1271,10 @@ EDGE = {"Port": "PORT", "Refactor": "REFACTOR", "Optimize": "OPTIMIZE",
         "Refactor'": "REFACTORPRIME", "Optimize'": "OPTIMIZEPRIME"}
 EDGE.update(dict(zip([e for e, _, _ in PATHS],
                      ["BESTOLD", "NEWLIBGAIN", "OVERALL"])))
-MAG = ["PROOFTEXTPORT", "TACTICTEXTPORT", "TACTICTEXTOVERALL"]
+MAG = ["PROOFTEXTPORT", "TACTICTEXTPORT", "TACTICTEXTOVERALL",
+       "COINDPROOFTEXTBESTOLD", "COINDPROOFTEXTOVERALL", "TACTICTEXTBESTOLD",
+       "TACTICTEXTREFACTORPRIME", "LIBCALLCOUNTOVERALL", "TACTICCOUNTOVERALL",
+       "TOTALTEXTOVERALL"]
 
 
 def read_csv(name):
@@ -1294,6 +1341,37 @@ def emit_numbers():
         # whole development once comments and blank lines are gone.
         vals["ITREESCHARS"] = f"{sum(cell(paco, m) for m in
             ('proof chars', 'def chars', 'wrapper chars')):,}"
+
+    # Coinductive proofs followed one by one from paco to new-optimized: a
+    # proof is matched when its file and statement name are the same in both
+    # and appear once in each. Of those, how many got shorter (header plus
+    # body) and how many grew. Shows the drop is spread across proofs rather
+    # than carried by a few.
+    each = collections.defaultdict(lambda: collections.defaultdict(list))
+    tier = {}
+    for r in read_csv("coind-proofs.csv"):
+        key = (r["file"], r["statement"])
+        each[r["corner"]][key].append(
+            int(r["header chars"]) + int(r["body chars"]))
+        if r["corner"] == "paco":
+            tier[key] = r["tier"]
+    before, after = each["paco"], each["new-optimized"]
+    pairs = [(before[k][0], after[k][0]) for k in before
+             if len(before[k]) == 1 and len(after.get(k, ())) == 1]
+    if pairs:
+        vals["COINDMATCHED"] = f"{len(pairs):,}"
+        vals["COINDMATCHEDSHRANK"] = f"{sum(b < a for a, b in pairs):,}"
+        vals["COINDMATCHEDGREW"] = f"{sum(b > a for a, b in pairs):,}"
+        # How much the matched proofs shrank together, unsigned.
+        old, new = sum(a for a, _ in pairs), sum(b for _, b in pairs)
+        vals["COINDMATCHEDDROP"] = f"{(old - new) / old * 100:.1f}\\%"
+    # paco proofs with no counterpart that are paco's own helper or
+    # monotonicity lemmas (tiers "helper" and "mono"), not entry points.
+    vals["COINDPACOMACHINERY"] = f"{sum(1 for k in before if k not in after and tier.get(k) in ('helper', 'mono')):,}"
+    # The rest of the unmatched paco proofs: entry points with no counterpart
+    # under the same name (renamed, merged or removed), so that matched,
+    # machinery and these add up to every paco coinductive proof.
+    vals["COINDPACOOTHER"] = f"{sum(1 for k in before if k not in after and tier.get(k) == 'entry'):,}"
 
     # Counts the prose states one by one. Derived here rather than typed, so
     # that a sentence naming a number cannot drift from the branches.
@@ -1403,14 +1481,23 @@ def emit_numbers():
         src = pat.sub(lambda m: m.group(1) + body + m.group(3), src, count=1)
     open(NUMBERS, "w").write(src)
 
-    with open(CHARTCSV, "w", newline="") as f:
+    # Written from the macro values themselves, so the chart and the prose
+    # cannot disagree by rounding.
+    # Removed is paco minus fixed, so a reduction is positive. Characters are
+    # written whole; the figure scales them.
+    with open(SPLITCSV, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["idx", "label", "tactic_chars"])
-        for i, (label, slot) in enumerate((("paco", "PACO"),
-                                           ("old-verbose", "OLDV"))):
-            if slot in corners:
-                w.writerow([i, label,
-                            cell(corners[slot], "wrapper chars")])
+        w.writerow(["idx", "subject", "text_removed", "text_pct", "text_from",
+                    "text_to", "count_removed", "count_pct", "count_from",
+                    "count_to"])
+        num = lambda k: int(vals[k].replace(",", ""))
+        pct = lambda k: vals[k].replace("\\%", "")
+        k = lambda n: f"{n / 1000:.1f}k"
+        for i, (subject, text, count) in enumerate(SPLIT):
+            a, b = num(text + "PACO"), num(text + "NEWO")
+            c, d = num(count + "PACO"), num(count + "NEWO")
+            w.writerow([i, subject, a - b, pct(text + "OVERALL"), k(a), k(b),
+                        c - d, pct(count + "OVERALL"), c, d])
 
     print(f"\nEMIT -> {os.path.relpath(NUMBERS, ROOT)}")
     print(f"  {len(vals) - len(missing):3d} macros owned by this script")
@@ -1418,7 +1505,7 @@ def emit_numbers():
     if missing:
         print(f"  {len(missing):3d} derived but absent from numbers.tex: "
               + ", ".join(missing))
-    print(f"  wrote {os.path.relpath(CHARTCSV, ROOT)}")
+    print(f"  wrote {os.path.relpath(SPLITCSV, ROOT)}")
     print("\n  Macros this script does NOT own, and which stay hand-entered:")
     owned = set(vals)
     hand = sorted(m for m in re.findall(r"\\newcommand\{\\([A-Z]+)\}", src)

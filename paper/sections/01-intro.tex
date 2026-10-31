@@ -1,29 +1,6 @@
-% !TEX root = ../main.tex
+% !TEX root = ../rocqpl.tex
 \section{Introduction}
-\label{sec:intro}
-
-
-Ideal proof engineering tools allow developers to prove complex theorems using a
-small, orthogonal set of techniques that are easy to read and explain. As we
-build complex abstractions on top of these tools, preserving their simplicity
-enables clear scaffolding that can be incrementally taught and understood. We
-examine this pursuit of simple, teachable, uniform tooling in the context of
-\textit{coinduction}---the foundational proof technique for reasoning about
-observational properties of potentially infinite objects or non-terminating
-computations---within the Rocq Proof Assistant.
-
-% MAJOR TODO: Put this back in at the end. keeping to preserve steve's line-count based comments.
-% Coinduction underpins the verification of large-scale systems with complex
-% infrastructure~\cite{compcert,leroy-grall}. Central to many such developments is
-% the \textit{Interaction Trees} (ITrees) framework~\cite{itrees}, which abstracts
-% low-level coinductive reasoning behind a high-level, compositional interface.
-% Beyond its foundational role in systems like Vellvm~\cite{vellvm}, ITrees has
-% established itself as a versatile standard across the coinduction literature: it
-% supplies the semantics for a verified C networked server~\cite{itrees-server},
-% powers cryptographic security preservation proofs in the Jasmin
-% compiler~\cite{jasmin-mlkem}, and bridges software verification to hardware
-% formalisms via a model of the RISC-V instruction set~\cite{itrees-riscv}.
-
+\label{sec:rocqpl-intro}
 
 Coinduction underpins the verification of large-scale systems with complex
 infrastructure, including CompCert~\cite{compcert,leroy-grall} and
@@ -31,61 +8,22 @@ Vellvm~\cite{vellvm}. In particular, Vellvm is built upon the
 \textit{Interaction Trees} (ITrees) framework~\cite{itrees}, which attempts to
 abstract away low-level coinductive reasoning from the user. This abstraction is
 heavily relied upon because the framework ITrees builds upon,
-\textit{Parameterized Coinduction} or \paco{}~\cite{paco}, is itself complex to
+\textit{Parameterized Coinduction} or \paco{}~\cite{paco,gpaco}, is itself complex to
 use directly.
 
 While \paco{} enables sophisticated coinductive reasoning at scale (which Rocq's
-native \code{cofix} tactic cannot), three structural factors introduce friction
-into the proof process. First, \paco{} relies on a large interface of 19
-distinct tactics to navigate standard proofs\footnote{The curious reader may
-find these 19 tactics in the Appendix (\ref{sec:appendix}).}. Second, it
-maintains separate, orthogonal frameworks for coinductive proofs and for
-establishing the soundness of up-to techniques. Finally, \paco{}'s definitions
-are bound to arity, requiring up to 15 distinct variants (e.g.,
-\code{paco1} through \code{paco14}) that complicate the development of portable
-automation.
+native \code{cofix} tactic makes challenging), three structural factors
+introduce friction into the proof process. First, \paco{} relies on a large
+interface of \LIBTACTICSPACO{} distinct tactics to navigate standard proofs.
+Second, it maintains separate, orthogonal frameworks for coinductive proofs and
+for establishing the soundness of up-to techniques. Finally, Parameterized
+Coinduction diverges significantly from pen-and-paper coinduction, creating a
+steep learning curve; this pedagogical gap is further compounded by the need to
+navigate separate frameworks for coinductive proofs and up-to soundness.
 
-The \rc{} library~\cite{rocq-coinduction} promises a theoretical remedy to these
-problems. Based on the \textit{tower induction} principle~\cite{schafer-smolka},
-it offers a single, uniform proof structure for both standard coinduction and
-the soundness of up-to techniques that relies on very few exported tactics and
-definitions that function at any arity.
-
-Why focus on low-level coinductive tooling when frameworks like ITrees are
-designed to abstract it away? We see two compelling reasons: first, tower
-induction is a theoretical simplification over \paco{} that more closely matches
-on-paper proofs, making it a better foundational technique to teach beginners.
-Second, building upon or extending ITrees in other research projects
-occasionally requires piercing the abstraction layer. When these leaks occur,
-users need the underlying machinery to be as simple and predictable as possible.
-
-We assessed the practical viability of \rc{}'s promise of simplicity at scale by
-porting \itrees{} from \paco{} to \rc{}.
-
-\subsection{Contributions}
-
-Our initial port of \itrees{} from \paco{} to \rc{} revealed that while \rc{}
-was theoretically elegant, its implementation suffered from usability bugs,
-missing library tactics, and complex infrastructure that made debugging
-difficult. To realize the theory's potential, we rewrote \rc{}'s tactic layer
-from scratch. Our specific contributions are:
-
-\begin{enumerate}
-  \item \textbf{An Efficient Re-engineering of \rc{}:} We rewrote \rc{}'s tactic
-  layer to an implementation that is \TACTICIMPLDROP{} smaller than the original
-  code, resolves existing bugs, quadruples the test suite, and exports highly
-  expressive tactics. The new library also exports several tactics that we
-  identified as missing during our port of \itrees{}. 
-  \item \textbf{An Empirical Evaluation of Coinductive Tooling:} We evaluate the
-  differences between the \paco{}-based, \rc{}-based, and \newrc{}-based
-  ITrees developments.
-  \item \textbf{Measurable Proof Reduction:} We demonstrate that our
-  \newrc{} maintains the \PROOFTEXTPORTMAG{} reduction in proof text from the
-  initial port, while drastically reducing the required tactic text from
-  \TACTICTEXTPORTMAG{} above the \paco{} baseline to
-  \TACTICTEXTOVERALLMAG{} below it.
-\end{enumerate}
-
-These results suggest that, when supported by a robust tactic interface, tower
-induction offers a measurable practical and theoretical simplification over
-parameterized coinduction for mechanized proofs in Rocq.
+The \rc{} library~\cite{rocq-coinduction,pous-companion} promises a theoretical
+remedy to these problems. Based on the \textit{tower induction}
+principle~\cite{schafer-smolka}, it offers a single, uniform proof structure for
+both standard coinduction and the soundness of up-to techniques that relies on
+only \LIBTACTICSNEWO{} exported tactics against \paco{}'s
+\LIBTACTICSPACO{}. 

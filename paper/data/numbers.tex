@@ -51,6 +51,19 @@
 \newcommand{\ITREESLOC}{20,871}
 \newcommand{\ITREESFILES}{96}
 \newcommand{\ITREESCOINDPROOFS}{438}
+%% COINDMATCHED: coinductive proofs with the same file and name under paco and
+%% new-optimized; SHRANK and GREW: how many of those got shorter or longer.
+\newcommand{\COINDMATCHED}{298}
+\newcommand{\COINDMATCHEDSHRANK}{254}
+\newcommand{\COINDMATCHEDGREW}{44}
+%% COINDMATCHEDDROP: how much those matched proofs shrank together (unsigned).
+\newcommand{\COINDMATCHEDDROP}{9.5\%}
+%% COINDPACOMACHINERY: paco coinductive proofs with no counterpart that are
+%% helper or monotonicity lemmas (tiers helper and mono), not entry points.
+\newcommand{\COINDPACOMACHINERY}{105}
+%% COINDPACOOTHER: the other paco coinductive proofs with no counterpart, entry
+%% points renamed, merged or removed.
+\newcommand{\COINDPACOOTHER}{35}
 \newcommand{\ITREESDEFS}{859}
 \newcommand{\ITREESCOINDDEFS}{100}
 \newcommand{\ITREESCHARS}{753,725}
@@ -84,8 +97,10 @@
 \newcommand{\TACTICTEXTREFACTOR}{-78.4\%}
 \newcommand{\TACTICTEXTOPTIMIZE}{-3.3\%}
 \newcommand{\TACTICTEXTREFACTORPRIME}{-81.1\%}
+\newcommand{\TACTICTEXTREFACTORPRIMEMAG}{81.1\%}
 \newcommand{\TACTICTEXTOPTIMIZEPRIME}{-15.4\%}
 \newcommand{\TACTICTEXTBESTOLD}{+121.5\%}
+\newcommand{\TACTICTEXTBESTOLDMAG}{121.5\%}
 \newcommand{\TACTICTEXTNEWLIBGAIN}{-50.5\%}
 \newcommand{\TACTICTEXTOVERALL}{-58.1\%}
 
@@ -266,8 +281,38 @@
 \newcommand{\COINDPROOFTEXTREFACTORPRIME}{-0.6\%}
 \newcommand{\COINDPROOFTEXTOPTIMIZEPRIME}{-0.8\%}
 \newcommand{\COINDPROOFTEXTBESTOLD}{-17.5\%}
+\newcommand{\COINDPROOFTEXTBESTOLDMAG}{17.5\%}
 \newcommand{\COINDPROOFTEXTNEWLIBGAIN}{-17.3\%}
 \newcommand{\COINDPROOFTEXTOVERALL}{-18.0\%}
+%% LIBCALLCOUNT: calls to the coinduction library's tactics in proof and wrapper text
+\newcommand{\LIBCALLCOUNTPACO}{2,627}
+\newcommand{\LIBCALLCOUNTOLDV}{1,190}
+\newcommand{\LIBCALLCOUNTNEWV}{1,188}
+\newcommand{\LIBCALLCOUNTOLDO}{1,190}
+\newcommand{\LIBCALLCOUNTNEWO}{1,188}
+\newcommand{\LIBCALLCOUNTPORT}{-54.7\%}
+\newcommand{\LIBCALLCOUNTREFACTOR}{-0.2\%}
+\newcommand{\LIBCALLCOUNTOPTIMIZE}{+0.0\%}
+\newcommand{\LIBCALLCOUNTREFACTORPRIME}{-0.2\%}
+\newcommand{\LIBCALLCOUNTOPTIMIZEPRIME}{+0.0\%}
+\newcommand{\LIBCALLCOUNTBESTOLD}{-54.7\%}
+\newcommand{\LIBCALLCOUNTNEWLIBGAIN}{-54.8\%}
+\newcommand{\LIBCALLCOUNTOVERALL}{-54.8\%}
+%% LIBCALLTEXT: characters of those calls' tactic names
+\newcommand{\LIBCALLTEXTPACO}{18,359}
+\newcommand{\LIBCALLTEXTOLDV}{6,276}
+\newcommand{\LIBCALLTEXTNEWV}{6,187}
+\newcommand{\LIBCALLTEXTOLDO}{6,276}
+\newcommand{\LIBCALLTEXTNEWO}{6,187}
+\newcommand{\LIBCALLTEXTPORT}{-65.8\%}
+\newcommand{\LIBCALLTEXTREFACTOR}{-1.4\%}
+\newcommand{\LIBCALLTEXTOPTIMIZE}{+0.0\%}
+\newcommand{\LIBCALLTEXTREFACTORPRIME}{-1.4\%}
+\newcommand{\LIBCALLTEXTOPTIMIZEPRIME}{+0.0\%}
+\newcommand{\LIBCALLTEXTBESTOLD}{-65.8\%}
+\newcommand{\LIBCALLTEXTNEWLIBGAIN}{-66.3\%}
+\newcommand{\LIBCALLTEXTOVERALL}{-66.3\%}
+\newcommand{\COINDPROOFTEXTOVERALLMAG}{18.0\%}
 
 %% ---- LIBRARY TACTICS: how many of the library's own a checkpoint calls --
 \newcommand{\LIBTACTICSPACO}{20}
@@ -327,3 +372,6 @@
 \newcommand{\PROOFTEXTPORTMAG}{11.2\%}
 \newcommand{\TACTICTEXTPORTMAG}{129.2\%}
 \newcommand{\TACTICTEXTOVERALLMAG}{58.1\%}
+\newcommand{\LIBCALLCOUNTOVERALLMAG}{54.8\%}
+\newcommand{\TACTICCOUNTOVERALLMAG}{26.9\%}
+\newcommand{\TOTALTEXTOVERALLMAG}{7.8\%}

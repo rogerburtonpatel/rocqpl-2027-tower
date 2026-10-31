@@ -1,8 +1,8 @@
-# CPP paper
+# RocqPL 2027 extended abstract
 
-To build: 
+To build (1--2 pages, excluding bibliography): 
 ```
-latexmk -pdf main.tex
+make
 ```
 
 The prose is the authors and the text contains no prose generated purely from an
@@ -16,7 +16,7 @@ and running data collection scripts.
 
 | pass | owns | doesn't touch |
 |---|---|---|
-| typesetting | `sections/`, `main.tex`, `preamble.tex`, `figures/` | `data/` |
+| typesetting | `sections/`, `rocqpl.tex`, `preamble.tex`, `figures/` | `data/` |
 | data | `data/`, `paper-data/`, the generation scripts | `sections/` |
 
 To keep data in the paper fresh, **every number the paper states is a macro
@@ -48,7 +48,7 @@ submission check.
 ## Layout
 
 ```
-main.tex              document, \input's everything. Written by human. 
+rocqpl.tex            document, \input's everything.
 preamble.tex          packages, markers, macros. Written by AI and audited by human.
 coqlisting.tex        the listings language for Rocq. Written by AI and audited by human.
 sections/             one file per section. Written by human. 

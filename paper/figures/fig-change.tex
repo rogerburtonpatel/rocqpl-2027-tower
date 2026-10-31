@@ -1,0 +1,94 @@
+% !TEX root = ../rocqpl.tex
+%% AI: this file was written by the assistant, comments included.
+%% paco against the fixed rocq-coinduction, in two panels on shared rows:
+%% characters removed (left) and the signed percent change in each count
+%% (right),
+%% each on its own scale so its longest bar fills the panel. Longer is better;
+%% a bar left of zero (red) is an increase. Library tactic calls are the calls
+%% ITrees makes to paco's or rocq-coinduction's tactics: their characters on
+%% the left, their number on the right.
+%% Data: data/split.csv, written by collect-data.py --emit and checked by
+%% check-placeholders.py.
+\begin{figure}[t]
+\begin{tcolorbox}[floatbox]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+    group style={group size=2 by 1, horizontal sep=43pt, yticklabels at=edge left},
+    scale only axis, width=0.16\linewidth, height=2.1cm,
+    xbar, /pgf/bar width=6pt, /pgf/bar shift=0pt,
+    ytick={0,...,3}, ymin=-0.6, ymax=3.6,
+    yticklabels={library tactic calls, wrapper tactics, definitions,
+                 \textbf{coinductive proofs}},
+    yticklabel style={font=\scriptsize, color=axisink},
+    xticklabel style={font=\tiny, color=axisink},
+    title style={font=\scriptsize, color=axisink, yshift=-4pt},
+    xmajorgrids, grid style={gridink, line width=0.4pt},
+    axis line style={axisink, line width=0.4pt},
+    tick style={axisink, major tick length=2pt},
+    axis x line*=bottom, axis y line*=left,
+    clip=false,
+    %% The coinductive-proof row (idx 3) is bold, set through the font key:
+    %% \boldmath in the label text itself breaks the TikZ path.
+    nodes near coords style={font={\tiny\ifnum\row=3 \bfseries\boldmath\fi}},
+    good/.style={draw=axisink, line width=0.4pt, fill=cpNew},
+    bad/.style={draw=axisink, line width=0.4pt, fill=cpBad},
+  ]
+  %% Left: characters removed, in thousands.
+  \nextgroupplot[title={characters removed}, xmin=0, xmax=62.4,
+    xtick={0,20,40,60}, xticklabel={$\pgfmathprintnumber{\tick}$k},
+    nodes near coords={\color{cpNew!80!black}%
+      \pgfmathprintnumber[fixed, precision=1]{\pgfplotspointmeta}k
+      \color{axisink}(\pgfmathprintnumber[fixed, fixed zerofill,
+      precision=1]{\pct}\%)},
+    point meta=x]
+  \addplot[good,
+      visualization depends on={\thisrow{text_pct} \as \pct},
+      visualization depends on={value \thisrow{idx} \as \row}]
+    table [col sep=comma, y=idx, x expr=\thisrow{text_removed}/1000]
+    {data/split.csv};
+  %% Right: the signed percent change in each count. The axis runs backwards
+  %% (0 at the left, -60% at the right) so a reduction still draws as a longer
+  %% bar to the right, as in the left panel, while every number keeps its true
+  %% sign. Each plot knows its own sign, so the label colour is a flag rather
+  %% than a test of the value.
+  \nextgroupplot[title={change in count}, x dir=reverse, xmin=-60, xmax=12,
+    xtick={0,-50}, xticklabel={$\pgfmathprintnumber{\tick}\%$},
+    extra x ticks={0}, extra x tick labels={},
+    extra x tick style={grid style={axisink, line width=0.6pt}},
+    nodes near coords={%
+      \ifnum\isbad=1 \color{cpBad!85!black}\else\color{cpNew!80!black}\fi
+      \pgfmathprintnumber[showpos, fixed, fixed zerofill,
+      precision=1]{\pgfplotspointmeta}\%
+      \color{axisink}(\pgfmathprintnumber{\valfrom}\,$\rightarrow$\,\pgfmathprintnumber{\valto})},
+    point meta=x]
+  %% A reduction is negative, so on the reversed axis its bar runs right and
+  %% its label must be anchored on its left edge explicitly.
+  \addplot[good, visualization depends on={value 0 \as \isbad},
+      every node near coord/.append style={anchor=west},
+      visualization depends on={value \thisrow{count_from} \as \valfrom},
+      visualization depends on={value \thisrow{count_to} \as \valto},
+      visualization depends on={value \thisrow{idx} \as \row}]
+    table [col sep=comma, y=idx, x expr={\thisrow{count_pct} < 0 ?
+      \thisrow{count_pct} : nan}] {data/split.csv};
+  \addplot[bad, nodes near coords={},
+      visualization depends on={value \thisrow{idx} \as \row}]
+    table [col sep=comma, y=idx, x expr={\thisrow{count_pct} > 0 ?
+      \thisrow{count_pct} : nan}] {data/split.csv};
+  %% The increase's label goes right of zero, clear of its bar.
+  \addplot[only marks, mark=none, visualization depends on={value 1 \as \isbad},
+      point meta={\thisrow{count_pct}},
+      nodes near coords style={anchor=west, xshift=2pt},
+      visualization depends on={value \thisrow{count_from} \as \valfrom},
+      visualization depends on={value \thisrow{count_to} \as \valto},
+      visualization depends on={value \thisrow{idx} \as \row}]
+    table [col sep=comma, y=idx, x expr={\thisrow{count_pct} > 0 ?
+      0 : nan}] {data/split.csv};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Changes in \itrees{} across port from \paco{} to \rc{}. Characters
+(left) and percent of each count (right) are nearly uniformly improved
+(longer is better).}
+\label{fig:change}
+\end{tcolorbox}
+\end{figure}

@@ -1,267 +1,45 @@
-% !TEX root = ../main.tex
-\section{Notation and Background: Coinduction, Paco, and Tower Induction}
-\label{sec:background}
+% !TEX root = ../rocqpl.tex
+\section{Background: Tower Induction}
+\label{sec:rocqpl-background}
 
-To establish the theoretical framework necessary for our empirical evaluation,
-we briefly review the foundational concepts of lattice theory, coinduction, and
-existing verification frameworks.
-
-\subsection{Notation.} We will work in the context of complete lattices, written
-$\CL$. Here $X$ is the carrier type, $\leq$ is the preorder of type $X \to X \to
-\P$ ($\P$ being the type of Propositions), and $\vee$ being the supremum
-operator of type $(X \to \P) \to X$. We write $\top$ to mean the top element of
-a complete lattice according to the preorder, an likewise $\bot$ with the bottom
-element. 
-
-We write \mon{A} to mean the type of a monotone function (according to the
-preorder) from type $A$ to type $A$. 
-
-We write $b$ to refer to an arbitrary monotone endofunction function on elements
-of a given complete lattice. The type of $b$ on lattice $\CL$ is \mon{X}, a.k.a.
-$X \to X$. 
-
-
-We write \gfp{} or $\nu$ to refer to the greatest fix point of a given
-monotone function.
-
-\subsection{Theoretical background}
-
-
-\textbf{Lattices of Relations.} We rely on the fact that Propositions (\P{})
-form a complete lattice, with $\top = \mathsf{True}$, $\bot = \mathsf{False}$,
-and $\leq~=~\Rightarrow$. Additionally, for any $L$, if $L$ is a complete
-lattice, then the functions with type $X \rightarrow L$ for any $X$ form a
-complete lattice. Therefore functions with type $X \to Y \to \P$ form a complete
-lattice for any $X$ and $Y$, with $\leq$ determined pointwise: $f \leq g :=
-\forall~x~y,~f~x~y~\Rightarrow~g~x~y$.
-
-\textbf{Coinduction.} \textit{Coinduction} is a foundational proof principle
-used for proving properties about (potentially) infinite or cyclic objects. In
-particular, coinduction is useful for proving properties about nonterminating
-programs. One common such property of two potentially-diverging programs is
-\textit{bisimilarity}: do two programs exhibit the same observable behaviors
-forever?
-
-To prove two objects \p{} and \q{} of type $X$ and $Y$ are
-\textit{bisimilar} by coinduction, we must demonstrate that they are related by
-the \textit{greatest fix point} (\gfp{} or $\nu$), of a monotone function $b$ of
-type \mon{X \to Y \to \P}.
-
-The intuition is that $b~R~p~q$ indicates $p$ and $q$ are observationally
-equivalent for a single step, after which their continuations are related by
-$R$. Since $\nu b == b (\nu b)$, as it is a fix point of $b$, if $\nu b~p~q$
-then $p$ and $q$ are observationally equivalent for any number of steps, i.e.,
-any number of unfoldings into $b$.
-
-To show $\nu b~\p{}~\q{}$, it suffices to exhibit a \textit{candidate}
-relation $R$ such that $R~\p{}~\q{}$ and $R \leq b R$. Practically speaking,
-this means the obligation is to select a candidate such that
-$R~\p~\q~\to~\b~R~\p~\q$ holds. This proof principle, commonly called
-\textit{Knaster-Tarski Coinduction}~\cite{knaster,tarski}, is perhaps the
-simplest mental model for intuiting proof by coinduction: by demonstrating a
-relation that contains the desired \p{} and \q{} and is preserved by any
-observation of $b$, the technique proves that \p{} and \q{} are observationally
-equivalent forever. Written formally:
-\[
-\frac{R \leq b R}{R \leq \nu b} 
-\;\;\;
-\raisebox{0.15ex}{\small\scshape coinduction}
-\]
-
-
-\textbf{Up-To Techniques.} \textit{Up-to techniques} enable shorter and more
-modular proofs by coinduction. For a function $f$ with certain properties, it
-suffices to show that the candidate relation $R$ is a post-fix point of $b \circ
-f$ rather than $b$:
-\[
-\frac{R \leq (b \circ f) R}{R \leq \nu b}
-\;\;\;
-\raisebox{0.15ex}{\small\scshape sound-up-to-{\ensuremath{f}}}
-\]
-
-Given the right $f$ (for example, the
-reflexive, transitive, or up-to closure of $R$), this can massively simplify a
-proof. The onus is on the user to supply a proof that $f$ is a sound choice for
-an up-to function.
-
-There are many techniques for such soundness proofs (often called ``up-to
-proofs''), though some are far more complex than others and require larger
-amounts of theoretical knowledge. As with proofs by coinduction, up-to proofs
-should be simplified as much as possible by the theoretical framework of study.
-See~\citeauthor{pous-sangiorgi} for a comprehensive historical overview of up-to
-techniques~\cite{pous-sangiorgi}.
-
-
-\textbf{\cofix{}.} Though Knaster-Tarski provides a lattice-theoretic principle
-for proof by coinduction, Rocq's default method is instead a
-\textit{type-theoretic} one called \cofix{}. While \cofix{} suffices for simple
-proofs, the approach suffers from extreme drawbacks at scale. The tactic relies
-on a form of syntactic guardedness to ensure well-founded proofs, meaning lemmas
-written with \cofix{} do not compose. This makes large-scale incremental
-development with \cofix{} all but impossible. Beyond this, \cofix{} is also
-widely regarded as difficult to use, and it has no tooling for proving the
-soundness of up-to techniques.
-
-\textbf{\paco{}.} The first major tooling to address \cofix{}'s shortcomings was
-\textit{parameterized coinduction} (\paco{})~\cite{paco}. At a theoretical
-level, \paco{} formalizes an extended form of Knaster-Tarski coinduction and
-permits writing compositional, incremental proofs. Unlike \code{cofix}, \paco{}
-relies on \textit{semantic} rather than \textit{syntactic} guardedness, allowing
-it to scale to the size of large developments like \itrees{}. The most commonly
-used tactics the library exports are \code{pcofix}{}, which begins a proof by
-coinduction, and the \code{pfold}, \code{pstep}, \code{pstep_reverse} and
-\code{punfold_reverse} tactics, which fold and unfold a greatest fix point. 
-
-For up-to techniques, the library relies on \textit{generalized parameterized
-coinduction} (\gpaco{})~\cite{gpaco}. The theoretical machinery of \gpaco{}
-relies on closure operators (companions)~\cite{pous-companion} and is too
-complex to detail fully here, but it forms the backbone of advanced coinductive
-reasoning.
-
-However, \paco{} and \gpaco{} introduce significant friction in practice:
-
-\begin{itemize}
-  \item \textbf{Large Tactic Surface:} \paco{} requires the use of 8 distinct
-  tactics to conduct standard coinductive proofs, while \gpaco{} requires an
-  additional 11. This complicates both manual proofs and automated tactic
-  development. 
- \item \textbf{Up-to Non-uniformity:} While \textit{up-to techniques} are
- critical for coinductive proofs~\cite{pous-sangiorgi}, proving them valid in
- \paco{} requires verbose machinery entirely distinct from standard coinductive
- proofs, requiring the user to juggle multiple mental frameworks. 
- \item \textbf{Arity Blowup:} \paco{} requires distinct definitions and lemmas
-  for every arity of relation (e.g., \code{paco1} through \code{paco14}). This
-  redefinition clutters the namespace, complicates automation, and slows
-  compilation time.
-\end{itemize}
-
-\textbf{Tower Induction.} Tower induction offers a unified alternative to
-\paco{} by interpreting coinduction through transfinite induction of $b$.
-Following Schäfer and Smolka, we construct a tower $C$ that is closed under $b$
-and under infima (\b-closed and inf-closed). We define this tower inductively in
-Rocq:
+Tower induction offers a unified alternative to
+\paco{} by interpreting coinduction through transfinite iteration of the
+monotone functor $b$. Following Schäfer and Smolka~\cite{schafer-smolka}, \rc{} constructs a
+tower $C$ that is closed under $b$ and under infima (\b-closed and inf-closed).
+This tower can be defined inductively in Rocq:
 \begin{lstlisting}
 Inductive C: X -> Prop :=
 | Cb:   forall x, C x -> C (b x)
 | Cinf: forall T, T <= C -> C (inf T).
 \end{lstlisting}
-Crucially, the \gfp{} is simply the infimum of this tower. Because of this, the
-proof structure for standard coinduction and the soundness of up-to techniques
-become completely identical: both reduce to universal properties of the tower,
-and therefore both are proved by standard induction. 
-
-Also crucially, the base case of the induction---that the predicate \code{P} in
-question is inf-closed---can be automatically dispatched in the cases of most
-practical goal shapes for a coinductive proof. The original \rc{} library
-handles this automatic dispatch using a reification module written in OCaml; our
-newer approach uses a decision procedure based on \rocq's \code{auto}.
-
-This leaves the step case of the induction. Since the tower is closed under
-applications of the monotone function \code{b}, we assume the predicate holds at
-some element of the tower, called \code{elem c}, and must prove that it holds
-for $b$\code{(elem c)}.\footnote{In the proof window, the library refers to the
-tower a \code{Chain}. This is true mathematically but not necessary for proof.}
-
-In practice, this shape of goal is \textit{exactly} the principle of
-coinduction: since \code{elem c} is the candidate $R$, we only need to prove
-that $R$ is a post-fix point of $b$. This similarity provides a smoother mental
-on-ramp to mechanized coinduction from pen-and-paper proof, which beyond being
-practical is pedagogically useful. 
-
-\subsection{Side-By-Side of Parameterized Coinduction Versus Tower Induction}
-To appreciate the practical friction introduced by \paco{}---and how \rc{}
-resolves it---we compare the goals generated during an ordinary coinductive proof
-against those generated when proving the soundness of an up-to technique
-(\Cref{fig:uniformity}).
-
-\paragraph{Coinduction and Up-to Techniques under \paco{}.} For a standard
-two-argument coinductive proof, \paco{} requires taking the greatest fixed point
-using the arity-specific operator \code{paco2} (\Cref{fig:uniformity}a). To
-initiate the proof, the user invokes \code{pcofix} and \code{pstep}, supplying a
-dummy base argument \code{bot2}. The resulting goal is phrased over
-\code{upaco2}, \paco{}'s union of 'guarded' and 'unguarded' knowledge, alongside
-an accumulated coinductive hypothesis \code{r}. 
-
-When proving the soundness of an up-to technique \code{f} with respect to
-\code{b}, however, \paco{} switches to an entirely orthogonal framework
-(\Cref{fig:uniformity}b). Soundness is stated using \code{wcompatible2} over the
-contextual closure \code{ctx f}. This splits into two distinct obligations:
-showing that \code{ctx f} is monotone, and showing that one-step unfoldings
-under \code{f} transition into a third operator, \code{gupaco2}. Crucially, this
-goal carries no coinductive hypothesis, forcing the proof to proceed via a
-different mental model than the coinductive proof itself.
-
-For more details on \paco{} components such as \code{gupaco} and the notions of
-guarded and unguarded knowledge, see the original paper by Hur et al\cite{paco}. 
-
-\paragraph{Uniformity under \rc{}.} In contrast with \paco{}, \rc{} unifies both
-coinductive proof and up-to proof under tower induction. An ordinary coinductive
-proof uses the arity-agnostic \code{gfp} operator (\Cref{fig:uniformity}c).
-Initiating the proof with \code{coinduction c CIH} yields a goal where an
-arbitrary element of the tower chain, \code{elem c} (representing the
-coinductive candidate $R$), must satisfy $\b R$.
-
-When establishing the soundness of an up-to technique, \rc{} states soundness
-not as a compatibility property, but as a universal property of the tower
-(\Cref{fig:uniformity}d). By applying \code{tower induction}, the proof shape
-becomes structurally identical to the coinductive proof in
-\Cref{fig:uniformity}c: it generates an explicit hypothesis \code{CIH} over
-\code{elem c} and requires showing that the property holds under \code{b (elem
-c)}. The \code{tower induction} tactic automatically dispatches the secondary
-obligation that the proof shape is infimum-closed.\footnote{In fact, the
-\code{tower induction} tactic is one we provide in our new implementation of
-\rc{}, along with automatic discharging of inf-closed goals.}
-
-By grounding both ordinary coinduction and up-to soundness in the exact same
-judgment structure, \rc{} eliminates the need for orthogonal tactics and mental
-models.
-
-
-
-% For an illustrative example of both proof by coinduction and up-to proof under
-% both \paco{} (which implements parameterized coinduction) and \rc{} (which
-% implements tower induction), we provide \Cref{fig:uniformity}. The figure's
-% caption steps through each part of each statement and proof obligations, and we
-% reiterate important concepts here. 
-
-% The principle of induction on the tower functions as on any other inductive
-% structure: prove the base case, and prove the one-step case. For the tower, the
-% base case is that the predicate in question is inf-closed, which can almost
-% always be dispatched automatically. For the step case, since the tower is closed
-% under applications of the monotone function \code{b},we assume the predicate
-% holds at some element of the tower, called \code{elem c}, and must prove that it
-% holds for \code{b (elem c)}.\footnote{In the proof window, the library refers to
-% the tower a \code{Chain}. This is true mathematically but not necessary for
-% proof.}
-
-% TODO: I would like help writing this sentence. I want to say that we get a goal
-% that is (elem c) $\to$ b (elem c), which looks like the principle of coinduction
-% if we substitute (elem c) for $R$, and that this is neat for simplicity and
-% pedagogically. How can I say this? Do I need to? Since \code{elem c} is our
-% coinductive candidate $R$, we can now observe a goal shape that looks just like
-% the principle of coinduction above. 
-
-
-% \begin{lstlisting}
-% Goal forall x, gfp b x x.
-
-% ============================
-% forall x, gfp b x x
-
-%   coinduction c CIH.
-
-% c   : Chain b
-% CIH : forall x, elem c x x
-% ============================
-% forall x, b (elem c) x x
-% \end{lstlisting}
-
-
-
-To assess the practical utility of tower induction as a unified, theoretically
-simpler framework, we undertook a case study porting the \itrees{} library from
-\paco{} to \rc{}. We evaluated the resulting impacts on individual and total
-character counts across proofs, definitions, and wrapper tactics.
-
-
-
+Crucially, the \gfp{} is simply the infimum of this tower, and properties about
+the \gfp{} are proved by standard induction. This \textit{Tower Induction}
+principle is a single rule, where $c$ ranges over the tower and $\elem\,c$ is
+the element it denotes:
+\begin{mathpar}
+\inferrule*[right=Tower]
+  {P \text{ inf-closed} \\ \forall c,\; P\,(\elem\,c) \to P\,(b\,(\elem\,c))}
+  {\forall c,\; P\,(\elem\,c)}
+\end{mathpar}
+Any predicate $P\,y$ in which $y$ occurs only positively is inf-closed, so in
+practice only the step case remains. For the soundness of a monotone up-to
+function $f$, take $P\,y \triangleq f\,y \le y$: every element of the tower is
+then closed under $f$, so a coinductive proof may reason up to $f$. For
+coinduction, take $P\,y \triangleq R \le y$ for the relation $R$ of interest:
+since $\gfp\,b$ is itself in the tower, the conclusion gives $R \le \gfp\,b$,
+and the step asks that $R \le \elem\,c$ imply $R \le b\,(\elem\,c)$. That is,
+with the candidate $\elem\,c$ assumed to contain $R$, $R$ must lie within one
+unfolding of $b$, which is \textit{exactly} the principle of coinduction (with
+the coinduction hypothesis made explicit). 
+%% AI: <<< end of the tower rule <<< A desirable property of tower induction is
+% that the base case---that the inductive motive is closed under infima---can
+% nearly always be discharged automatically, leaving only the step case of the
+% induction. Since the tower is closed under applications of the monotone
+% \code{b}, we assume the predicate holds at some element of the tower, called
+% \code{elem c}, and must prove that it holds for $b$\code{(elem c)}. In
+% practice, this shape of goal is \textit{exactly} the principle of coinduction:
+% since \code{elem c} is the candidate $R$, we only need to prove that $R$ is a
+% post-fixed point of $b$.
+This
+similarity provides a smooth mental on-ramp to mechanized coinduction from
+pen-and-paper proof, which we conjecture is pedagogically useful.

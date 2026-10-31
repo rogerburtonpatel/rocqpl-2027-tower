@@ -1,0 +1,5 @@
+idx,subject,text_removed,text_pct,text_from,text_to,count_removed,count_pct,count_from,count_to
+0,library tactic calls,12172,-66.3,18.4k,6.2k,1439,-54.8,2627,1188
+1,wrapper tactics,2664,-58.1,4.6k,1.9k,7,-26.9,26,19
+2,definitions,9196,-2.5,362.0k,352.8k,-15,+1.7,859,874
+3,coinductive proofs,62375,-18.0,346.0k,283.6k,53,-12.1,438,385

@@ -1,0 +1,64 @@
+%% RocqPL 2027 extended abstract: 1--2 pages, excluding bibliography.
+%%
+%% Format, per the RocqPL 2027 call for presentations and
+%% https://www.sigplan.org/Resources/Author/ :
+%%   two-column ACM SIGPLAN style, 9pt font, `screen` per the SIGPLAN template;
+%%   single-blind, so authors are named and `anonymous` is not set;
+%%   the workshop publishes no proceedings, so no copyright block and no ACM
+%%   reference format.
+%% Submission: https://rocqpl27.hotcrp.com/
+\documentclass[sigplan,9pt,screen]{acmart}
+\settopmatter{printfolios=true,printccs=false,printacmref=false}
+
+\input{preamble}
+
+\begin{document}
+
+\title{Up the Tower towards Higher Trees}
+
+\author{Roger Burtonpatel}
+\affiliation{%
+  \institution{University of Pennsylvania}
+  \city{Philadelphia}
+  \state{PA}
+  \country{USA}}
+\email{rogerab@seas.upenn.edu}
+
+\author{Damien Pous}
+\affiliation{%
+  \institution{CNRS, ENS de Lyon}
+  \city{Lyon}
+  \country{France}}
+\email{damien.pous@ens-lyon.fr}
+
+\author{Yannick Zakowski}
+\affiliation{%
+  \institution{Inria, ENS de Lyon}
+  \city{Lyon}
+  \country{France}}
+\email{yannick.zakowski@inria.fr}
+
+\author{Steve Zdancewic}
+\affiliation{%
+  \institution{University of Pennsylvania}
+  \city{Philadelphia}
+  \state{PA}
+  \country{USA}}
+\email{stevez@seas.upenn.edu}
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/01-intro}
+\input{sections/02-background}
+\input{sections/03-port}
+\input{sections/04-results}
+\input{sections/05-conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

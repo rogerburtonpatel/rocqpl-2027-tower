@@ -488,6 +488,39 @@ check("the ported text under paco's table finds nothing",
       count_side(PORTED, "PACO")[0]["coind proofs"], 0)
 
 
+# ======================================================= library tactic calls
+# A call is a library tactic's name in proof or wrapper text. Not a call: a
+# name in def text (a term), a name being defined (after Ltac, or quoted in a
+# Notation), or a longer identifier that starts or ends with one.
+LIBSRC = """
+Definition sym := symmetric.
+Ltac pclearbot := idtac.
+Tactic Notation "gstep" := idtac.
+Ltac wrap := pclearbot; pfold.
+Lemma a : P.
+Proof. pcofix CIH. pclearbot. pstep_reverse. Qed.
+Lemma b : P.
+Proof. pstep. apply pclearbot_lemma. apply my_pfold. Qed.
+"""
+#   wrap  pclearbot 9 + pfold 5                       2 calls, 14 chars
+#   a     pcofix 6 + pclearbot 9 + pstep_reverse 13   3 calls, 28 chars
+#   b     pstep 5                                     1 call,   5 chars
+#   not: symmetric (def text), pclearbot and gstep where they are defined,
+#   pstep inside pstep_reverse, pclearbot inside pclearbot_lemma, pfold
+#   inside my_pfold
+LIBNAMES = {"pclearbot", "pfold", "pcofix", "pstep", "pstep_reverse",
+            "symmetric", "gstep"}
+with tempfile.NamedTemporaryFile("w", suffix=".v", delete=False) as f:
+    f.write(LIBSRC)
+try:
+    got, _ = cd.count_file(f.name, {"pclearbot", "gstep", "wrap"}, "PACO",
+                           None, LIBNAMES)
+finally:
+    os.unlink(f.name)
+check("six library tactic calls", got["lib calls"], 6)
+check("whose names are 47 characters", got["lib call chars"], 47)
+
+
 # ==================================================================== done
 print(f"\n{RUN - len(FAILS)}/{RUN} passed")
 for f in FAILS:

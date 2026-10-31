@@ -1,57 +1,56 @@
-% !TEX root = ../main.tex
-Parameterized coinduction, or \paco{}, improves on Rocq's awkward \cofix{}
-tactic for low-level coinductive reasoning. But \paco{} still relies on many
-interlocking definitions and a wide array of library tactics that can make
-proofs complex. The \rc{} library, which mechanizes the tower induction
-principle of Schäfer and Smolka, promises a theoretical simplification over
-\paco{} via a unified mechanism for coinduction and up-to proofs that requires
-fewer tactics to interface with. 
+% !TEX root = ../rocqpl.tex
+% A
 
-We assessed that promise at scale by porting the coinductive infrastructure of
-Interaction Trees (ITrees), a large coinduction-heavy library, from \paco{} to
-\rc{}. We found a mixed result: proof text decreased by \PROOFTEXTPORTMAG{}, but
-tactic text more than doubled. \rc{} required significant client-side plumbing
-around its exposed tactics, contained several usability bugs that required
-verbose workarounds, and relied on intricate invariants that were difficult to
-debug. 
 
-Observing that \rc{} was theoretically rich but challenging to use, we rewrote
-its tactic layer from scratch, creating a new implementation that fixes the old
-library's issue while retaining the proof reduction in \itrees{} and taking
-tactic text from \TACTICTEXTPORTMAG{} above the \paco{} baseline to
-\TACTICTEXTOVERALLMAG{} below it. These results suggest that \rc{} is not only a
-theoretical simplification but a practical improvement over \paco{} for large
-coinductive developments.
+%% AI: shortened first paragraph, the assistant's draft for Roger to look at.
+%% His original is kept, commented out, just below.
+Coinductive reasoning at scale in Rocq is commonly done with Parameterized
+Coinduction (\paco{}), which uses separate theories for coinductive and up-to
+proofs. Tower induction, mechanized in the \rc{} library, handles both with a
+single principle and fewer tactics, and so promises a simpler alternative.
+% Coinductive reasoning is an essential part of the Rocq toolkit. Parameterized
+% Coinduction, mechanized in the \paco{} library, enables coinductive reasoning at
+% scale by providing a theory of the \textit{parameterized greatest fixed point} for
+% writing proofs by coinduction and a theory of \textit{weak compatibility} for
+% writing up-to proofs. Tower induction, mechanized in the \rc{} library,
+% similarly enables large-scale coinductive reasoning via a single theory of
+% \textit{tower induction} for both coinductive and up-to proofs. From a
+% qualitative standpoint, \rc{} appears to offer a theoretical simplification over
+% \paco{} via this unified mechanism, which requires fewer tactics to interface
+% with and appears easier to explain to beginners. 
 
-% Parameterized coinduction, or \paco{}, improves on \rocq{}'s awkward
-% \code{cofix} tactic for low-level coinductive reasoning. But \paco{} still
-% relies on many interlocking definitions and a wide array of library tactics
-% that can make proofs complex. The \rc{} library, which mechanizes the tower
-% induction principle of Schäfer and Smolka, promises shorter and more uniform
-% proofs: tower induction is the single proof method for both coinduction and
-% soundness for up-to techniques, and it requires fewer tactics than \paco{} to
-% employ.
+%% AI: fix 2 -- paragraph 2 shortened, keeping Roger's opening clause.
+To give a quantitative measure to the qualitative difference, we report on
+manually porting the coinductive infrastructure of Interaction Trees (ITrees), a
+large coinduction-heavy library, from \paco{} to \rc{}. Coinductive proof text
+fell \COINDPROOFTEXTOVERALLMAG{}, library tactic invocations
+\LIBCALLCOUNTOVERALLMAG{}, and wrapper tactics \TACTICCOUNTOVERALLMAG{} (after a
+tactic-layer fix we upstreamed), with negligible change in definitions, and
+coinductive and up-to proofs now share one framework.
 
-% We assessed that promise at scale by porting the \mbox{coinductive}
-% infrastructure of Interaction Trees (\itrees{}), a large coinduction-heavy
-% library, from \paco{} to \rc{}. We found a mixed result: proof text decreased by
-% \PROOFTEXTPORTMAG{}, but tactic text more than doubled. \rc{} required
-% significant client-side plumbing around its exposed tactics and contained
-% several usability bugs that required verbose workarounds. Development also
-% stalled because \rc{}'s tactics were written in a mix of complex OCaml and
-% \rocq{} code that relied on intricate invariants, which made them difficult to
-% debug.
+Our results suggest that \rc{} is not only a theoretical simplification but a
+practical improvement over \paco{} for large coinductive developments such as
+\itrees{}. 
 
-% Observing that \rc{} was theoretically rich but challenging to use, we rewrote
-% its tactic layer from scratch. The new implementation is \TACTICIMPLDROP{}
-% smaller than the code it supersedes while fixing the previous library's bugs,
-% exporting more expressive tactics, and simplifying the underlying infrastructure
-% significantly. 
 
-% Rerunning the \itrees{} port against the reimplemented library keeps the proof
-% reduction and takes tactic text from \TACTICTEXTPORTMAG{} above the \paco{}
-% baseline to \TACTICTEXTOVERALLMAG{} below it. These results suggest that
-% \newrc{} is not only a theoretical simplification but a practical improvement
-% over \paco{} for large coinductive developments.
+% % but native
+% % support for proofs by coinduction is greatly hindered by the limitations of
+% % Rocq's awkward \cofix{} tactic. Parameterized coinduction, or \paco{}, improves
+% % on \cofix{} for coinductive reasoning, but still relies on many interlocking
+% % definitions and a wide array of library tactics that can make proofs complex and
+% % challenging to teach to beginners. The \rc{} library, which mechanizes the tower
+% % induction principle of Schäfer and Smolka, promises a theoretical simplification
+% % over \paco{} via a unified mechanism for coinduction and up-to proofs that
+% % requires fewer tactics to interface with and appears easier to explain to
+% % newcomers to coinduction. 
 
+% We assess that promise at scale by manually porting the coinductive
+% infrastructure of Interaction Trees (ITrees), a large coinduction-heavy library,
+% from \paco{} to \rc{}. We observed a meaningful reduction in proof size
+% (\PROOFTEXTPORTMAG{}) from using \rc{} over \paco{} without a significant cost
+% to definition size, and additionally observed that coinductive proofs and up-to
+% proofs now shared a unified reasoning framework which itself offers a
+% theoretical simplification over the previous framework for such proofs using
+% \paco{}. Finally, we identify and implement several improvements to \rc{} that
+% further simplify the client experience. 
 

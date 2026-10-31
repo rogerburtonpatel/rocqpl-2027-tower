@@ -1,5 +1,6 @@
-% !TEX root = ../main.tex
-%% [eutt_translate] instances at the [paco] and first-port checkpoints. 
+% !TEX root = ../rocqpl.tex
+%% [eutt_translate] instances at the [paco] and first-port checkpoints. Copied
+%% from main; the rocq-coinduction body is unchanged at new-optimized (189).
 \begin{figure}[t]
 \begin{tcolorbox}[floatbox]
 \small
@@ -38,13 +39,13 @@ Proof.
   - rewrite H. econstructor. eauto with itree.
 Qed.
 \end{lstlisting}
-\caption{\code{eutt_translate}, at \paco{} and after the first port. The proof
-body falls from $391$ to $189$ characters, with four of the five cases
-disappearing. Under \paco{}, each case must re-enter the guarded form with
-\code{gstep} and discharge the coinduction hypothesis with \code{pclearbot}, and
-those steps differ enough per case that they cannot be shared. With the guarded
-and unguarded forms both simplified under \rc{}, the cases become
-interchangeable and \code{eauto with itree} discharges them together.}
+\caption{\code{eutt_translate}, at \paco{} and after the port. The proof body
+falls from $391$ to $189$ characters, with four of the five cases disappearing.
+Under \paco{}, most subcases must re-enter the guarded form with \code{gstep}
+and discharge the coinduction hypothesis with \code{pclearbot}, and those steps
+differ enough per case that they cannot be shared. With the guarded and
+unguarded forms both simplified under \rc{}, the cases become interchangeable
+and \code{eauto with itree} discharges them together.}
 \label{fig:translate}
 \end{tcolorbox}
 \end{figure}

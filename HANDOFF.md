@@ -1,5 +1,10 @@
 # Handoff: the CPP 2027 experience-report paper
 
+**On branch `rocqpl` (2026-10-30):** the paper is the RocqPL 2027 extended
+abstract, `paper/rocqpl.tex`, built by `make` in `paper/`. The CPP entry points
+and sections were removed here and live on `main`. The data pipeline, tests,
+macros and figures below are unchanged. The line-number freeze does not apply.
+
 AI: this file was written by the assistant. It records what is expensive to
 re-derive, not what the code already says. Written 2026-09-09.
 
@@ -120,6 +125,24 @@ reads **-16.9%**, 345,965 to 287,613, which is the owned number. Every proof is
 listed in `paper-data/coind-proofs.csv` with its tier. `\ITREESCOINDPROOFS`
 went from a hand-entered 212 to the measured 438.
 
+**Library tactic calls are measured in characters.** Added 2026-10-30. `lib
+calls` and `lib call chars` count each place proof or wrapper text names a
+tactic of the coinduction library, and the characters of the names. A name in
+def text is a term, and a name being defined (after `Ltac`, or quoted in a
+`Notation`) is not a call, so neither counts. paco 18,359 to new-optimized
+6,187 (-66.3%); 2,627 calls to 1,188. Owned as `LIBCALLTEXT*` and
+`LIBCALLCOUNT*`. The size of each library's own tactic layer (paco 78.2k,
+rocq-coinduction 22.8k) was considered and left out of the paper: it is not
+ITrees text, and paco's is mostly per-arity duplication.
+
+**Coinductive proofs are also followed one by one.** Added 2026-10-31.
+`--emit` matches each coinductive proof in `coind-proofs.csv` by file and
+statement name between paco and new-optimized (names appearing once in each).
+`\COINDMATCHED` 298 match; `\COINDMATCHEDSHRANK` 254 got shorter and
+`\COINDMATCHEDGREW` 44 longer. The matched proofs alone shrink about 9.5%, less
+than the overall 18.0%, because the overall also counts proofs removed or
+merged (438 to 385), which have no match.
+
 **Seven convenience tactics were moved from *Port* into *Optimize*.** `taul`,
 `taur`, `taus`, `genret`, `gentau`, `genvis` and `break_observe` call nothing
 library-facing and any development could have written them. They were inlined on
@@ -137,7 +160,7 @@ in `ITraceFacts.v` and `ITraceBind.v` needed `Eqit.` qualification.
 
 ### Output
 
-`--emit` rewrites the **213 macros it owns** in `cpp/paper/data/numbers.tex`.
+`--emit` rewrites the **246 macros it owns** in `cpp/paper/data/numbers.tex`.
 **Six stay hand-entered** and `--emit` prints them: `MONAUTOTOTAL`,
 `NEWRCADDEDBUSINESSFORSTEPANDCOIND`, `PATTERNSITES`, `TESTGROWTH`,
 `TESTSAFTER`, `TESTSBEFORE`.
@@ -147,11 +170,13 @@ Seven CSVs survive the cleanup. Six in `paper-data/` are written by the script,
 and nothing else touches them: `corners.csv`, `deltas.csv`, `snippets.csv` and
 `coind-proofs.csv` on every full run, `libraries.csv` on
 `--library`, `buildtime.csv` on `--buildtime`. One in `paper/data/`,
-`tactic-surface-initial.csv`, is the single chart that needs numeric columns a
-macro cannot supply.
+`split.csv`, is written by `--emit` for the one chart, Figure 1, which needs
+numeric columns a macro cannot supply (paco against the fixed
+library, text removed and counts removed per subject; library tactics are
+measured by their calls on both sides).
 
 After any remeasurement: `collect-data.py --emit`, then
-`cpp/paper/check-placeholders.py`, which also fails if that chart CSV has
+`cpp/paper/check-placeholders.py`, which also fails if any chart CSV has
 drifted from the macros.
 
 ---

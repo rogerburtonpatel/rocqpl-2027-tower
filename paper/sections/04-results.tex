@@ -1,0 +1,100 @@
+% !TEX root = ../rocqpl.tex
+\section{Results}
+\label{sec:rocqpl-results}
+
+%% ---- the lead claim: significant reductions, especially after the fixes
+\input{figures/fig-change}
+
+Coinductive proof text decreased by \COINDPROOFTEXTOVERALLMAG{}, dropping from
+\COINDPROOFTEXTPACO{} characters in the original \paco{} implementation to
+\COINDPROOFTEXTNEWO{} characters in the \rc{} port. Crucially, this quantitative
+contraction reflects a qualitative shift in proof engineering: individual proofs
+became systematically shorter (\COINDMATCHEDSHRANK{} of the \COINDMATCHED{}
+coinductive proofs present in both versions shrank, by \COINDMATCHEDDROP{}
+overall) and required fewer library tactic invocations (from \LIBCALLCOUNTPACO{}
+to \LIBCALLCOUNTNEWO{}). %% AI: fix 4 -- the machinery sentence, shortened.
+The rest of the saving comes from \COINDPACOMACHINERY{} \paco{} helper or
+monotonicity lemmas with no counterpart under \rc{} (\COINDPACOOTHER{} more were
+renamed, merged, or removed).
+%% AI: cut 1 -- the 298-proof parenthetical above moved into the first one.
+As illustrated in \Cref{fig:translate}, \rc{} simplifies both the guarded and
+unguarded forms of the coinduction hypothesis, so the \code{punfold},
+\code{gstep}, and \code{pclearbot} plumbing \paco{} needs in many proofs
+disappears. 
+
+\input{figures/fig-translate}
+
+%% ---- up-to bind: too long for the paper
+%% AI: cut 6 -- reworded opening; the footnote now gives the location.
+The up-to principle for the \code{bind} operator on
+\itrees{}\footnote{\rc{}: \url{https://github.com/rogerburtonpatel/InteractionTrees/blob/b6e309b/theories/Eq/Eqit.v\#L1712};
+\paco{}: \url{https://github.com/rogerburtonpatel/InteractionTrees/blob/bd356ec/theories/Eq/Eqit.v\#L1100-L1133}}
+is a prime example of a simplified, unified, and shortened up-to proof.
+Under \paco{}, up-to bind for \itrees{} requires \UPTOBINDPACODECLS{}
+declarations to state, while \rc{} requires only a single declaration that is
+\UPTOBINDDROP{} smaller in characters than the previous three. The statement is
+an ordinary lemma about elements of the tower (\mbox{\code{elem c}}), and is
+proved by tower induction, just as in a coinductive proof: it is an instance of
+\textsc{UpTo}, with $f$ the bind context.
+%% AI: bind change -- replaced "This result in particular suggests to us that
+%% having tower induction as the single underlying framework for proof by
+%% coinduction and up-to proof is beneficial for simplicity of use and
+%% instruction." with the UpTo clause above.
+
+%% ---- definitions: the neutral result
+%% AI: fix 3 -- the definitions paragraph, shortened and made exact.
+Definitions rose from \DEFCOUNTPACO{} to \DEFCOUNTNEWO{} because \rc{} bundles
+each monotonicity proof into its definition, where \paco{} proves it as a
+separate lemma.
+
+%% ---- the fixes: a minor alteration
+\subsection{Fixes to \rc{}}
+The theoretical simplicity of the tower induction framework initially came at a
+cost: due to a usability
+bug,\footnote{\url{https://github.com/damien-pous/coinduction/issues/23}, fixed
+upstream in commit
+\href{https://github.com/damien-pous/coinduction/commit/2383a979b72c954d4a5655217b5923a0fbb14a78}{\code{2383a97}}.}
+\rc{} required many more wrapper tactics than \paco{} to write elegant proofs
+(\TACTICCOUNTOLDO{} wrapper tactics against \TACTICCOUNTPACO{}, with
+\TACTICTEXTBESTOLDMAG{} more wrapper text). To address this, we forked the
+library and reimplemented its tactic layer to fix the issue and add a handful of
+useful features. The upstream library has since incorporated these changes.
+%% Roger's earlier sentences on the bug, restored for him to cut down.
+% At a high level, the original \rc{}'s reification module disallowed using the
+% \coinduction{} tactic on a goal with the \gfp{} of two distinct \b, \b\code{'}.
+% But the module's check for this form of goal over-approximated, and users were
+% also unable to write proofs of the form $\gfp~\b~\p~\q~\to~\gfp~b'~\p~\q$. This
+% latter excluded behavior is a very common proof pattern in \itrees: it shows up
+% \PATTERNSITES{} times in the \paco{} version.
+
+
+
+% TODO: Include or not? We are currently in the process of upstreaming further
+% feature improvements, including native tactics for automatically discharging
+% monotonicity proofs and proofs of inf-closedness. 
+
+
+% But debugging the failures of the original \rc{} tactics, as
+% well as finding and fixing the bugs, was further slowed by the library's
+% structuring as a Rocq plugin backed by OCaml.\par}
+
+% Observing that \rc{} was theoretically rich but challenging to use, we
+% reimplemented its tactic layer to fix the bugs, export more expressive tactics,
+% and give more descriptive error messages. For the remainder of this paper, we
+% refer to the result as \newrc{}. While \rc{} originally provided a tactic
+% \code{step} for unfolding a greatest fix point in a proof goal, it did not
+% provide one for doing so in a hypothesis, nor did it provide one for re-folding
+% a greatest fix point in either. Since \paco{} does provide these, it seemed
+% appropriate to add them in \newrc{}. We call them \code{step in},
+% \code{unstep}, and \code{unstep in}. We also provide \code{monauto}, a tactic
+% for discharging monotonicity proofs, and \code{icauto}, a tactic for
+% automatically discharging inf-closedness proofs. We provide a wrapper tactic for
+% tower induction that automatically invokes \code{icauto} to smoothly begin an
+% up-to proof. Through this refactoring, the total size of the \rc{} tactic layer
+% decreased by \TACTICIMPLDROP{}. The tactic layer is now entirely Rocq-native,
+% relying solely on Gallina and \Ltac{}.
+
+% Tactic text went from \TACTICTEXTBESTOLDMAG{} above the \paco{} baseline to
+% \TACTICTEXTOVERALLMAG{} below it, and the custom tactic count from
+% \TACTICCOUNTOLDO{} to \TACTICCOUNTNEWO{}, against \TACTICCOUNTPACO{} under
+% \paco{}. The proof reduction was kept.
