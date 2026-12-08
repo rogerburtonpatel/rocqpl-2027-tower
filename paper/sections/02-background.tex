@@ -13,7 +13,7 @@ Inductive C: X -> Prop :=
 | Cinf: forall T, T <= C -> C (inf T).
 \end{lstlisting}
 Crucially, the \gfp{} is simply the infimum of this tower, and properties about
-the \gfp{} are proved by standard induction. This \textit{Tower Induction}
+the \gfp{} may be proved by standard induction. This \textit{Tower Induction}
 principle is a single rule, where $c$ ranges over the tower and $\elem\,c$ is
 the element it denotes:
 \begin{mathpar}
@@ -26,12 +26,12 @@ practice only the step case remains. For the soundness of a monotone up-to
 function $f$, take $P\,y \triangleq f\,y \le y$: every element of the tower is
 then closed under $f$, so a coinductive proof may reason up to $f$. For
 coinduction, take $P\,y \triangleq R \le y$ for the relation $R$ of interest:
-since $\gfp\,b$ is itself in the tower, the conclusion gives $R \le \gfp\,b$,
-and the step asks that $R \le \elem\,c$ imply $R \le b\,(\elem\,c)$. That is,
-with the candidate $\elem\,c$ assumed to contain $R$, $R$ must lie within one
-unfolding of $b$, which is \textit{exactly} the principle of coinduction (with
-the coinduction hypothesis made explicit). 
-%% AI: <<< end of the tower rule <<< A desirable property of tower induction is
+since $\gfp\,b$ is itself in the tower, the conclusion gives $R \le \gfp\,b$.
+The step case then reduces to $R \le \elem\,c \implies R \le b\,(\elem\,c)$.
+Stripped of additional machinery, this is \textit{exactly} the familiar
+principle of coinduction: assuming a candidate relation satisfies the
+hypothesis, it must fall within one step of $b$. 
+% A desirable property of tower induction is
 % that the base case---that the inductive motive is closed under infima---can
 % nearly always be discharged automatically, leaving only the step case of the
 % induction. Since the tower is closed under applications of the monotone
@@ -40,6 +40,6 @@ the coinduction hypothesis made explicit).
 % practice, this shape of goal is \textit{exactly} the principle of coinduction:
 % since \code{elem c} is the candidate $R$, we only need to prove that $R$ is a
 % post-fixed point of $b$.
-This
-similarity provides a smooth mental on-ramp to mechanized coinduction from
-pen-and-paper proof, which we conjecture is pedagogically useful.
+This similarity provides a smooth mental on-ramp to mechanized coinduction from
+pen-and-paper proof, which we conjecture is pedagogically useful (in addition to
+simply practical). 

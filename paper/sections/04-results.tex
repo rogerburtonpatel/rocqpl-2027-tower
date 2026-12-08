@@ -5,27 +5,28 @@
 %% ---- the lead claim: significant reductions, especially after the fixes
 \input{figures/fig-change}
 
+{\emergencystretch=1em % line-break fix, local to this paragraph
 Coinductive proof text decreased by \COINDPROOFTEXTOVERALLMAG{}, dropping from
 \COINDPROOFTEXTPACO{} characters in the original \paco{} implementation to
-\COINDPROOFTEXTNEWO{} characters in the \rc{} port. Crucially, this quantitative
-contraction reflects a qualitative shift in proof engineering: individual proofs
-became systematically shorter (\COINDMATCHEDSHRANK{} of the \COINDMATCHED{}
-coinductive proofs present in both versions shrank, by \COINDMATCHEDDROP{}
-overall) and required fewer library tactic invocations (from \LIBCALLCOUNTPACO{}
-to \LIBCALLCOUNTNEWO{}). %% AI: fix 4 -- the machinery sentence, shortened.
-The rest of the saving comes from \COINDPACOMACHINERY{} \paco{} helper or
-monotonicity lemmas with no counterpart under \rc{} (\COINDPACOOTHER{} more were
-renamed, merged, or removed).
-%% AI: cut 1 -- the 298-proof parenthetical above moved into the first one.
-As illustrated in \Cref{fig:translate}, \rc{} simplifies both the guarded and
-unguarded forms of the coinduction hypothesis, so the \code{punfold},
-\code{gstep}, and \code{pclearbot} plumbing \paco{} needs in many proofs
-disappears. 
-
+\COINDPROOFTEXTNEWO{} characters in the \rc{} port (\Cref{fig:change}).
+Crucially, this quantitative contraction reflects a qualitative shift in proof
+engineering: individual proofs became systematically shorter
+(\COINDMATCHEDSHRANK{} of the \COINDMATCHED{} coinductive proofs present in both
+versions shrank, by \COINDMATCHEDDROP{} overall) and required fewer library
+tactic invocations (from \LIBCALLCOUNTPACO{} to \LIBCALLCOUNTNEWO{}). The rest
+of the saving comes from \COINDPACOMACHINERY{} \paco{} helper or monotonicity
+lemmas with no counterpart under \rc{} (\COINDPACOOTHER{} more were renamed,
+merged, or removed). As illustrated in \Cref{fig:translate}, \rc{} simplifies
+both the guarded and unguarded forms of the coinduction hypothesis, so the
+\code{punfold}, \code{gstep}, and \code{pclearbot} plumbing \paco{} needs in
+many proofs disappears. More generally, \paco{}'s idioms mapped directly onto
+\rc{}'s: \code{pcofix} and \code{ginit} became \coinduction{}, \code{punfold}
+and \code{gstep} became \code{step}, and \code{pclearbot} was no longer needed.
+This led to a further shrinkage in wrapper tactics and library tactic calls
+(\Cref{fig:change}).\par}
 \input{figures/fig-translate}
 
 %% ---- up-to bind: too long for the paper
-%% AI: cut 6 -- reworded opening; the footnote now gives the location.
 The up-to principle for the \code{bind} operator on
 \itrees{}\footnote{\rc{}: \url{https://github.com/rogerburtonpatel/InteractionTrees/blob/b6e309b/theories/Eq/Eqit.v\#L1712};
 \paco{}: \url{https://github.com/rogerburtonpatel/InteractionTrees/blob/bd356ec/theories/Eq/Eqit.v\#L1100-L1133}}
@@ -36,29 +37,30 @@ declarations to state, while \rc{} requires only a single declaration that is
 an ordinary lemma about elements of the tower (\mbox{\code{elem c}}), and is
 proved by tower induction, just as in a coinductive proof: it is an instance of
 \textsc{UpTo}, with $f$ the bind context.
-%% AI: bind change -- replaced "This result in particular suggests to us that
-%% having tower induction as the single underlying framework for proof by
-%% coinduction and up-to proof is beneficial for simplicity of use and
-%% instruction." with the UpTo clause above.
 
 %% ---- definitions: the neutral result
-%% AI: fix 3 -- the definitions paragraph, shortened and made exact.
-Definitions rose from \DEFCOUNTPACO{} to \DEFCOUNTNEWO{} because \rc{} bundles
-each monotonicity proof into its definition, where \paco{} proves it as a
-separate lemma.
+Definitions rose from \DEFCOUNTPACO{} to \DEFCOUNTNEWO{} (\Cref{fig:change})
+because the port bundles each monotonicity proof into its definition, where the
+\paco{} version proves it as a separate lemma. Hence, while definition count
+rose, proof count fell accordingly. 
 
 %% ---- the fixes: a minor alteration
-\subsection{Fixes to \rc{}}
-The theoretical simplicity of the tower induction framework initially came at a
-cost: due to a usability
+\subsection{Fixes to \rc{}} 
+
+Due to a usability
 bug,\footnote{\url{https://github.com/damien-pous/coinduction/issues/23}, fixed
 upstream in commit
 \href{https://github.com/damien-pous/coinduction/commit/2383a979b72c954d4a5655217b5923a0fbb14a78}{\code{2383a97}}.}
-\rc{} required many more wrapper tactics than \paco{} to write elegant proofs
-(\TACTICCOUNTOLDO{} wrapper tactics against \TACTICCOUNTPACO{}, with
-\TACTICTEXTBESTOLDMAG{} more wrapper text). To address this, we forked the
-library and reimplemented its tactic layer to fix the issue and add a handful of
-useful features. The upstream library has since incorporated these changes.
+\rc{} initially required many more wrapper tactics than \paco{} to write elegant
+proofs (\TACTICCOUNTOLDO{} wrapper tactics against \TACTICCOUNTPACO{}, with
+\TACTICTEXTBESTOLDMAG{} more wrapper text). The bug was in the original
+\coinduction{} tactic, which failed unless the goal contained exactly one
+syntactic \gfp{} in final position, ruling out goals of the form
+$\gfp~\b~\p~\q~\to~\gfp~b'~\p~\q$, an oft-used pattern (\PATTERNSITES{}
+occurrences) in the \paco{} version of \itrees{} to relate two coinductive
+predicates. To address this, we forked the library and reimplemented its tactic
+layer to fix the issue and add a handful of useful features. The upstream
+library has since incorporated these changes.
 %% Roger's earlier sentences on the bug, restored for him to cut down.
 % At a high level, the original \rc{}'s reification module disallowed using the
 % \coinduction{} tactic on a goal with the \gfp{} of two distinct \b, \b\code{'}.

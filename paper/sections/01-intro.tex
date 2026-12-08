@@ -4,12 +4,14 @@
 
 Coinduction underpins the verification of large-scale systems with complex
 infrastructure, including CompCert~\cite{compcert,leroy-grall} and
-Vellvm~\cite{vellvm}. In particular, Vellvm is built upon the
+Vellvm~\cite{vellvm}. Numerous such
+developments~\cite{vellvm,itrees-server,jasmin-mlkem,itrees-riscv,
+itrees-dijkstra,itrees-noninterference,itrees-layered} are built upon the
 \textit{Interaction Trees} (ITrees) framework~\cite{itrees}, which attempts to
 abstract away low-level coinductive reasoning from the user. This abstraction is
 heavily relied upon because the framework ITrees builds upon,
-\textit{Parameterized Coinduction} or \paco{}~\cite{paco,gpaco}, is itself complex to
-use directly.
+\textit{Parameterized Coinduction} or \paco{}~\cite{paco,gpaco}, is itself
+complex to use directly.
 
 While \paco{} enables sophisticated coinductive reasoning at scale (which Rocq's
 native \code{cofix} tactic makes challenging), three structural factors

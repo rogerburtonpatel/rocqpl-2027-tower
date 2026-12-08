@@ -2,12 +2,22 @@
 % A
 
 
-%% AI: shortened first paragraph, the assistant's draft for Roger to look at.
-%% His original is kept, commented out, just below.
 Coinductive reasoning at scale in Rocq is commonly done with Parameterized
 Coinduction (\paco{}), which uses separate theories for coinductive and up-to
 proofs. Tower induction, mechanized in the \rc{} library, handles both with a
 single principle and fewer tactics, and so promises a simpler alternative.
+
+To give a quantitative measure to the qualitative difference, we report on
+manually porting the coinductive infrastructure of Interaction Trees (ITrees), a
+large coinduction-heavy library, from \paco{} to \rc{}. Across the port,
+coinductive proof text shrunk \COINDPROOFTEXTOVERALLMAG{}, library tactic
+invocations \LIBCALLCOUNTOVERALLMAG{}, and wrapper tactics
+\TACTICCOUNTOVERALLMAG{} (after a tactic-layer fix we upstreamed), with
+negligible change in definitions, and coinductive and up-to proofs now share one
+framework. Our results suggest that \rc{} is not only a theoretical
+simplification but a practical improvement over \paco{} for large coinductive
+developments such as \itrees{}. 
+
 % Coinductive reasoning is an essential part of the Rocq toolkit. Parameterized
 % Coinduction, mechanized in the \paco{} library, enables coinductive reasoning at
 % scale by providing a theory of the \textit{parameterized greatest fixed point} for
@@ -18,21 +28,6 @@ single principle and fewer tactics, and so promises a simpler alternative.
 % qualitative standpoint, \rc{} appears to offer a theoretical simplification over
 % \paco{} via this unified mechanism, which requires fewer tactics to interface
 % with and appears easier to explain to beginners. 
-
-%% AI: fix 2 -- paragraph 2 shortened, keeping Roger's opening clause.
-To give a quantitative measure to the qualitative difference, we report on
-manually porting the coinductive infrastructure of Interaction Trees (ITrees), a
-large coinduction-heavy library, from \paco{} to \rc{}. Coinductive proof text
-fell \COINDPROOFTEXTOVERALLMAG{}, library tactic invocations
-\LIBCALLCOUNTOVERALLMAG{}, and wrapper tactics \TACTICCOUNTOVERALLMAG{} (after a
-tactic-layer fix we upstreamed), with negligible change in definitions, and
-coinductive and up-to proofs now share one framework.
-
-Our results suggest that \rc{} is not only a theoretical simplification but a
-practical improvement over \paco{} for large coinductive developments such as
-\itrees{}. 
-
-
 % % but native
 % % support for proofs by coinduction is greatly hindered by the limitations of
 % % Rocq's awkward \cofix{} tactic. Parameterized coinduction, or \paco{}, improves

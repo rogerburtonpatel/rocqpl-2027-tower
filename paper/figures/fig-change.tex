@@ -1,5 +1,4 @@
 % !TEX root = ../rocqpl.tex
-%% AI: this file was written by the assistant, comments included.
 %% paco against the fixed rocq-coinduction, in two panels on shared rows:
 %% characters removed (left) and the signed percent change in each count
 %% (right),
@@ -14,8 +13,8 @@
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-    group style={group size=2 by 1, horizontal sep=43pt, yticklabels at=edge left},
-    scale only axis, width=0.16\linewidth, height=2.1cm,
+    group style={group size=2 by 1, horizontal sep=54pt, yticklabels at=edge left},
+    scale only axis, width=0.11\linewidth, height=2.1cm,
     xbar, /pgf/bar width=6pt, /pgf/bar shift=0pt,
     ytick={0,...,3}, ymin=-0.6, ymax=3.6,
     yticklabels={library tactic calls, wrapper tactics, definitions,
@@ -30,13 +29,13 @@
     clip=false,
     %% The coinductive-proof row (idx 3) is bold, set through the font key:
     %% \boldmath in the label text itself breaks the TikZ path.
-    nodes near coords style={font={\tiny\ifnum\row=3 \bfseries\boldmath\fi}},
+    nodes near coords style={font={\scriptsize\ifnum\row=3 \bfseries\boldmath\fi}},
     good/.style={draw=axisink, line width=0.4pt, fill=cpNew},
     bad/.style={draw=axisink, line width=0.4pt, fill=cpBad},
   ]
   %% Left: characters removed, in thousands.
   \nextgroupplot[title={characters removed}, xmin=0, xmax=62.4,
-    xtick={0,20,40,60}, xticklabel={$\pgfmathprintnumber{\tick}$k},
+    xtick={0,30,60}, xticklabel={$\pgfmathprintnumber{\tick}$k},
     nodes near coords={\color{cpNew!80!black}%
       \pgfmathprintnumber[fixed, precision=1]{\pgfplotspointmeta}k
       \color{axisink}(\pgfmathprintnumber[fixed, fixed zerofill,
@@ -86,9 +85,9 @@
       0 : nan}] {data/split.csv};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Changes in \itrees{} across port from \paco{} to \rc{}. Characters
-(left) and percent of each count (right) are nearly uniformly improved
-(longer is better).}
+\caption{Changes in \itrees{} across the port from \paco{} to \rc{}. Characters
+(left) and percent of each count (right) are nearly uniformly improved (longer
+is better).}
 \label{fig:change}
 \end{tcolorbox}
 \end{figure}
