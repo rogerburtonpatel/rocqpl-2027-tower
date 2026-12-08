@@ -18,9 +18,9 @@ The paper is an experience report on porting Interaction Trees from `paco` to
 | path | what it is |
 |---|---|
 | `coinduction/companion-and-tower` | the rewritten library, `\newrc{}`. Branch `new-version`. 13 tracked files |
-| `coinduction/cpp` | the paper, the measurement, the tests. 53 tracked files |
-| `coinduction/InteractionTrees` | four benchmark branches, `bench/{old,new}lib-{verbose,optimized}` |
-| `coinduction/itrees-old/InteractionTrees` | the paco baseline, revision `bd356ec` |
+| `coinduction/papers/rocqpl-2027-tower` | the paper, the measurement, the tests. 53 tracked files |
+| `coinduction/itrees-all/InteractionTrees` | four benchmark branches, `bench/{old,new}lib-{verbose,optimized}` |
+| `coinduction/itrees-all/itrees-old/InteractionTrees` | the paco baseline, revision `bd356ec` |
 | `coinduction/pous-coinduction` | the released library at `ac51c83`, with the OCaml plugin |
 
 `companion-and-tower` still carries **123 MB of build residue on disk** in
@@ -61,7 +61,7 @@ carry `-s ours` merges recording changes that were verified already present.
 
 ## The measurement
 
-`cpp/paper-data/collect-data.py` is the only data script. It reads each
+`paper-data/collect-data.py` is the only data script. It reads each
 revision with `git archive` into a temp dir, so working trees are never touched.
 A full run takes about three seconds. `--buildtime` and `--library` compile and
 are slow.
@@ -160,7 +160,7 @@ in `ITraceFacts.v` and `ITraceBind.v` needed `Eqit.` qualification.
 
 ### Output
 
-`--emit` rewrites the **246 macros it owns** in `cpp/paper/data/numbers.tex`.
+`--emit` rewrites the **246 macros it owns** in `paper/data/numbers.tex`.
 **Six stay hand-entered** and `--emit` prints them: `MONAUTOTOTAL`,
 `NEWRCADDEDBUSINESSFORSTEPANDCOIND`, `PATTERNSITES`, `TESTGROWTH`,
 `TESTSAFTER`, `TESTSBEFORE`.
@@ -176,14 +176,14 @@ library, text removed and counts removed per subject; library tactics are
 measured by their calls on both sides).
 
 After any remeasurement: `collect-data.py --emit`, then
-`cpp/paper/check-placeholders.py`, which also fails if any chart CSV has
+`paper/check-placeholders.py`, which also fails if any chart CSV has
 drifted from the macros.
 
 ---
 
 ## The tests
 
-`cpp/tests/` has two files and no framework, so someone checking the numbers
+`tests/` has two files and no framework, so someone checking the numbers
 installs nothing.
 
 `fixture.v` is **real Rocq that compiles**. Ten regions marked
@@ -238,7 +238,7 @@ read 118s against 81s from contention.
 ## Constraints in force
 
 **The line-number freeze.** Steve's review comments are keyed to line numbers in
-`cpp/paper/main-line-numbers.pdf`, not to the `.tex` files.
+`paper/main-line-numbers.pdf`, not to the `.tex` files.
 `sections/01-intro.tex:15` holds a commented-out replacement paragraph with a
 note saying the old one is kept to preserve those numbers. **Do not add or
 remove body lines anywhere before that swap happens.** Bibliography entries are

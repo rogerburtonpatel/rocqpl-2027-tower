@@ -9,8 +9,8 @@ carries the OCaml reification plugin in `src/`.
 
 ```
 rocq compile \
-  -Q ../../../pous-coinduction/theories Coinduction \
-  -I ../../../pous-coinduction/src \
+  -Q ../../../../pous-coinduction/theories Coinduction \
+  -I ../../../../pous-coinduction/src \
   gfp_in_premise.v
 ```
 

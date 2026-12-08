@@ -12,7 +12,7 @@ appears in the paper, it came from here.
 THE PIPELINE, END TO END
 
   SOURCE                    THIS SCRIPT              WORKING DATA
-  five git revisions                                 cpp/paper-data/
+  five git revisions                                 paper-data/
 
   itrees-old/...@bd356ec -+
       = paco              |                          corners.csv    one row
@@ -28,7 +28,7 @@ THE PIPELINE, END TO END
                                      |  --emit
                                      v
                                THE HANDOFF              THE PAPER
-                               cpp/paper/data/          cpp/paper/
+                               paper/data/              paper/   
 
                                numbers.tex ----------> preamble.tex does
                                  most macros written     \input{data/numbers},
@@ -158,9 +158,10 @@ diagram means, not because they test anything.
 import collections, csv, os, re, shutil, subprocess, sys, tempfile, time
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
-ROOT   = os.path.dirname(os.path.dirname(HERE))
-ITREES = os.path.join(ROOT, "InteractionTrees")
-PACO   = os.path.join(ROOT, "itrees-old/InteractionTrees")
+TOP    = os.path.dirname(HERE)
+ROOT   = os.path.dirname(os.path.dirname(TOP))    # coinduction/, above papers/
+ITREES = os.path.join(ROOT, "itrees-all/InteractionTrees")
+PACO   = os.path.join(ROOT, "itrees-all/itrees-old/InteractionTrees")
 COIND  = os.path.join(ROOT, "companion-and-tower")
 POUS   = os.path.join(ROOT, "pous-coinduction")
 PACOLIB = os.path.expanduser("~/.opam/default/lib/coq/user-contrib/Paco")
@@ -1218,7 +1219,7 @@ def run_library(work):
 # does not own are left byte-identical.
 # ===========================================================================
 
-PAPER    = os.path.join(ROOT, "cpp/paper/data")
+PAPER    = os.path.join(TOP, "paper", "data")
 NUMBERS  = os.path.join(PAPER, "numbers.tex")
 # paco against the fixed rocq-coinduction only, split into text (characters)
 # and counts, one row per subject. Library tactics are measured by their
