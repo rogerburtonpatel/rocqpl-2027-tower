@@ -1,9 +1,12 @@
 # Handoff: the CPP 2027 experience-report paper
 
-**On branch `rocqpl` (2026-10-30):** the paper is the RocqPL 2027 extended
-abstract, `paper/rocqpl.tex`, built by `make` in `paper/`. The CPP entry points
-and sections were removed here and live on `main`. The data pipeline, tests,
-macros and figures below are unchanged. The line-number freeze does not apply.
+**This repo, `rocqpl-2027-tower` (2026-12-08):** split out of the `rocqpl`
+branch of `cpp`. The paper is the RocqPL 2027 extended abstract,
+`paper/rocqpl.tex`, built by `make` in `paper/`. The CPP entry points and
+sections live on `main` of `cpp`. The data pipeline, tests, macros and figures
+below are unchanged. Every input revision is now pinned to a commit, so the
+numbers no longer drift with the branches. The line-number freeze does not
+apply.
 
 AI: this file was written by the assistant. It records what is expensive to
 re-derive, not what the code already says. Written 2026-09-09.
@@ -17,9 +20,9 @@ The paper is an experience report on porting Interaction Trees from `paco` to
 
 | path | what it is |
 |---|---|
-| `coinduction/companion-and-tower` | the rewritten library, `\newrc{}`. Branch `new-version`. 13 tracked files |
-| `coinduction/papers/rocqpl-2027-tower` | the paper, the measurement, the tests. 53 tracked files |
-| `coinduction/itrees-all/InteractionTrees` | four benchmark branches, `bench/{old,new}lib-{verbose,optimized}` |
+| `coinduction/companion-and-tower` | the rewritten library, `\newrc{}`. Measured at `0e71c6e` on `new-version`. 13 tracked files |
+| `coinduction/papers/rocqpl-2027-tower` | the paper, the measurement, the tests. 43 tracked files |
+| `coinduction/itrees-all/InteractionTrees` | four benchmark branches, `bench/{old,new}lib-{verbose,optimized}`, measured at the commits below |
 | `coinduction/itrees-all/itrees-old/InteractionTrees` | the paco baseline, revision `bd356ec` |
 | `~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction` | the released library at `ac51c83`, with the OCaml plugin |
 
@@ -46,14 +49,15 @@ the whole paper and every macro name derives from it.
                                         NEWO
 ```
 
-- **PACO** `itrees-old@bd356ec`, **OLDV** `bench/oldlib-verbose`,
-  **NEWV** `bench/newlib-verbose`, **OLDO** `bench/oldlib-optimized`,
-  **NEWO** `bench/newlib-optimized`.
+- **PACO** `itrees-old@bd356ec`, **OLDV** `bench/oldlib-verbose@7594fff`,
+  **NEWV** `bench/newlib-verbose@ba74103`, **OLDO** `bench/oldlib-optimized@9ef16fd`,
+  **NEWO** `bench/newlib-optimized@b6e309b`. The script reads the commits, not
+  the branch names.
 - *Refactor* and *Refactor'* are one move, as are *Optimize* and *Optimize'*.
   The script measures all four and validates that the square commutes.
 - Scopes are `main` = `theories/`, and `main+extra` = `theories/` + `extra/`.
 
-Every corner must descend from `bench/oldlib-verbose`. The script hard-fails
+Every corner must descend from OLDV. The script hard-fails
 otherwise. That ancestry was repaired once by rebasing, and two of the branches
 carry `-s ours` merges recording changes that were verified already present.
 
@@ -194,7 +198,7 @@ comment leaves only trailing spaces. A character total is checkable by adding
 the column.
 
 `test_counting.py` is a table of hand counts per region plus whole-file
-invariants. **97 checks.** It sets `sys.dont_write_bytecode`, because a stale
+invariants. **99 checks.** It sets `sys.dont_write_bytecode`, because a stale
 `__pycache__` beside `collect-data.py` silently hid three mutations once.
 
 **Fourteen deliberate breakages of the script were run against the suite and all
@@ -237,7 +241,7 @@ read 118s against 81s from contention.
 
 ## Constraints in force
 
-**The line-number freeze.** Steve's review comments are keyed to line numbers in
+**The line-number freeze (CPP paper only; does not apply here).** Steve's review comments are keyed to line numbers in
 `paper/main-line-numbers.pdf`, not to the `.tex` files.
 `sections/01-intro.tex:15` holds a commented-out replacement paragraph with a
 note saying the old one is kept to preserve those numbers. **Do not add or
@@ -270,17 +274,14 @@ The test is that every sentence carries a number or a fact.
    worst case; a global one was tried and reverted.
 2. **Library cruft audit**, across `\newrc{}` and all four ITrees branches, for
    anything embarrassing in a shared artifact. **Flag, do not fix.** Not started.
-3. **Source TODOs**, all Roger's: `03-experiment.tex:31`, the
-   `%NOTE: 'single' HARDCODED` at `04-results.tex:43` where `\UPTOBINDNEWDECLS`
-   exists, and the archival DOI at `09-artifact.tex:8`.
-4. **Undecided.** `paper-data/probes.v`, `run-probes.sh`, `rocqwc-mwe/` and
-   `rocqwc-unsound.md` are the evidence that `rocq wc` miscounts. Nothing cites
-   them, though they support the choice §3 does make at `03-experiment.tex:82` of
-   characters over LOC. Six files.
-5. `cpp` has **no LICENSE and no top-level README** any more. Fine if it folds
-   into `companion-and-tower`, a problem if it ships alone.
-6. PDFs are no longer gitignored, by request, so any stray PDF in the tree now
-   shows up as untracked. `paper/main-line-numbers.pdf` is one.
+3. **Source TODO**, Roger's: whether to mention the upstreaming in progress,
+   at `sections/04-results.tex:74`.
+4. **Undecided.** `paper-data/probes.v`, `run-probes.sh` and `rocqwc-mwe/`
+   (including `rocqwc-unsound.md`) are the evidence that `rocq wc` miscounts.
+   Nothing cites them, though they support the choice §3 makes at
+   `sections/03-port.tex:22` of characters over LOC. Six files.
+5. PDFs are not gitignored, by request, so any stray PDF in the tree shows up
+   as untracked.
 
 ---
 
@@ -298,9 +299,9 @@ The test is that every sentence carries a number or a fact.
 - **A too-wide `tabular` or `tikzpicture` in a float overflows silently.**
   Measure with `\savebox` and `\the\wd`. Available width inside a grey
   `floatbox` is 228.3pt in one column and 493.1pt in a `figure*`.
-- **TeX's paren nesting in `main.log` is unreliable** for locating an overfull
+- **TeX's paren nesting in the `.log` is unreliable** for locating an overfull
   box. Match on the offending text the log prints.
-- **Deleting `main.aux` makes bibtex fail** with "I found no \citation commands".
+- **Deleting the `.aux` makes bibtex fail** with "I found no \citation commands".
   Just run latexmk again.
 - **A `.gitignore` inside a subdirectory has paths relative to itself.**
   `paper/*.gitignore` containing `paper/*.pdf` meant `paper/paper/*.pdf` and

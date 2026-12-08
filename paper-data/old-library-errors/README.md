@@ -4,14 +4,19 @@ Each file states a goal the released `rocq-coinduction` rejects and the
 rewritten library accepts. They exist to be compiled and screenshotted, not to
 pass.
 
-The released library is the `pous-coinduction` checkout at `ac51c83`, which
-carries the OCaml reification plugin in `src/`.
+The released library is `pous-coinduction` at `ac51c83`, which carries the
+OCaml reification plugin in `src/`. The checkout's working tree is on a later,
+fixed commit, so build `ac51c83` from an archive. Its own `tests.v` fails to
+build, which `make` reports last; the library and plugin are built by then.
 
 ```
 POUS=~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction
+OLD=$(mktemp -d)
+git -C $POUS archive ac51c83 | tar xf - -C $OLD
+make -C $OLD
 rocq compile \
-  -Q $POUS/theories Coinduction \
-  -I $POUS/src \
+  -Q $OLD/theories Coinduction \
+  -I $OLD/src \
   gfp_in_premise.v
 ```
 

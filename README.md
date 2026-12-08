@@ -1,1 +1,1 @@
-Paper source and testing scripts for paper submission to CPP 2027. 
+Paper source and testing scripts for the RocqPL 2027 extended abstract. 

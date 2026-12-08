@@ -163,15 +163,20 @@ ROOT   = os.path.dirname(os.path.dirname(TOP))    # coinduction/, above papers/
 ITREES = os.path.join(ROOT, "itrees-all/InteractionTrees")
 PACO   = os.path.join(ROOT, "itrees-all/itrees-old/InteractionTrees")
 COIND  = os.path.join(ROOT, "companion-and-tower")
+# The revision of the rewritten library the paper measures, on new-version.
+# Pinned so the numbers do not drift as the library moves on.
+COIND_REV = "0e71c6e"
 POUS   = os.path.expanduser("~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction")
 PACOLIB = os.path.expanduser("~/.opam/default/lib/coq/user-contrib/Paco")
 PORT_ROOT = "d34881b"
 
+# Pinned to the commits the paper measures. The ITrees corners are the tips of
+# bench/{old,new}lib-{verbose,optimized} at measurement time.
 NODES = [("PACO", "paco",          PACO,   "bd356ec"),
-         ("OLDV", "old-verbose",   ITREES, "bench/oldlib-verbose"),
-         ("NEWV", "new-verbose",   ITREES, "bench/newlib-verbose"),
-         ("OLDO", "old-optimized", ITREES, "bench/oldlib-optimized"),
-         ("NEWO", "new-optimized", ITREES, "bench/newlib-optimized")]
+         ("OLDV", "old-verbose",   ITREES, "7594fff"),   # bench/oldlib-verbose
+         ("NEWV", "new-verbose",   ITREES, "ba74103"),   # bench/newlib-verbose
+         ("OLDO", "old-optimized", ITREES, "9ef16fd"),   # bench/oldlib-optimized
+         ("NEWO", "new-optimized", ITREES, "b6e309b")]   # bench/newlib-optimized
 ARROWS = [("Port",      "PACO", "OLDV"), ("Refactor",  "OLDV", "NEWV"),
           ("Optimize",  "OLDV", "OLDO"), ("Refactor'", "OLDO", "NEWO"),
           ("Optimize'", "NEWV", "NEWO")]
@@ -750,8 +755,16 @@ def library_tactics_for(slot):
     against the rewritten library."""
     key = "PACO" if slot == "PACO" else "ITREES"
     if key not in LIBTACTICS:
-        LIBTACTICS[key] = library_tactics(
-            PACOLIB if key == "PACO" else os.path.join(COIND, "theories"))
+        if key == "PACO":
+            LIBTACTICS[key] = library_tactics(PACOLIB)
+        else:
+            tmp = tempfile.mkdtemp()
+            try:
+                LIBTACTICS[key] = library_tactics(os.path.join(
+                    materialise(tmp, "coind", COIND, COIND_REV, ["theories"]),
+                    "theories"))
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
     return LIBTACTICS[key]
 
 
@@ -1063,7 +1076,7 @@ def point_at(dest, lib):
 def run_buildtime(slots, rounds, work):
     lib = None
     if {"NEWV", "NEWO"} & set(slots):
-        lib = os.path.join(materialise(work, "lib", COIND, "HEAD", ["."]), "theories")
+        lib = os.path.join(materialise(work, "lib", COIND, COIND_REV, ["."]), "theories")
         if subprocess.run(["make", "-j8"], cwd=os.path.dirname(lib),
                           capture_output=True).returncode:
             sys.exit("the rewritten library does not build")
@@ -1129,7 +1142,7 @@ def time_libraries(work, rounds):
                     print("  paco library: could not generate a Makefile", flush=True)
                     continue
             else:
-                tar = subprocess.run(["git", "-C", src, "archive", "HEAD"],
+                tar = subprocess.run(["git", "-C", src, "archive", COIND_REV],
                                      check=True, stdout=subprocess.PIPE)
                 subprocess.run(["tar", "xf", "-", "-C", d], input=tar.stdout, check=True)
             t = time.time()
@@ -1150,7 +1163,7 @@ def time_libraries(work, rounds):
 
 LIBRARIES = [("paco 4.2.3", PACOLIB, None, "."),
              ("rocq-coinduction", POUS, "ac51c83", "theories"),
-             ("companion-and-tower", COIND, "HEAD", "theories")]
+             ("companion-and-tower", COIND, COIND_REV, "theories")]
 
 
 def run_library(work):

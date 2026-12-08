@@ -89,8 +89,8 @@ The three files in `rocqwc-mwe/` are the evidence. Each is small enough to read
 whole, and the control file differs from the affected one by a single binder,
 which isolates the cause.
 
-`measure.py` in this directory carries `split_sizes`, the corrected classifier
-used for every figure we report. It follows the same intent as `rocqwc.mll`,
+`opens_proof` in `../collect-data.py` is the corrected classifier used for
+every figure we report. It follows the same intent as `rocqwc.mll`,
 with the command keywords required at the head of a command and the `:=`
 required at top level rather than at any bracket depth.
 
