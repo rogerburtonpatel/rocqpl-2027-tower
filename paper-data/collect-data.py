@@ -163,7 +163,7 @@ ROOT   = os.path.dirname(os.path.dirname(TOP))    # coinduction/, above papers/
 ITREES = os.path.join(ROOT, "itrees-all/InteractionTrees")
 PACO   = os.path.join(ROOT, "itrees-all/itrees-old/InteractionTrees")
 COIND  = os.path.join(ROOT, "companion-and-tower")
-POUS   = os.path.join(ROOT, "pous-coinduction")
+POUS   = os.path.expanduser("~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction")
 PACOLIB = os.path.expanduser("~/.opam/default/lib/coq/user-contrib/Paco")
 PORT_ROOT = "d34881b"
 

@@ -8,9 +8,10 @@ The released library is the `pous-coinduction` checkout at `ac51c83`, which
 carries the OCaml reification plugin in `src/`.
 
 ```
+POUS=~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction
 rocq compile \
-  -Q ../../../../pous-coinduction/theories Coinduction \
-  -I ../../../../pous-coinduction/src \
+  -Q $POUS/theories Coinduction \
+  -I $POUS/src \
   gfp_in_premise.v
 ```
 

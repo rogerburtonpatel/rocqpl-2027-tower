@@ -16,4 +16,4 @@ binder and `rocq wc` classifies it correctly, which is what isolates the bug.
 imported module from `MyDefinition` to `MyThing`, and changing nothing else,
 gives the correct spec 4, proof 0.
 
-See ../rocqwc-unsound.md for the diagnosis.
+See rocqwc-unsound.md for the diagnosis.

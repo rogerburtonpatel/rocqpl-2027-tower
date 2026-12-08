@@ -21,7 +21,7 @@ The paper is an experience report on porting Interaction Trees from `paco` to
 | `coinduction/papers/rocqpl-2027-tower` | the paper, the measurement, the tests. 53 tracked files |
 | `coinduction/itrees-all/InteractionTrees` | four benchmark branches, `bench/{old,new}lib-{verbose,optimized}` |
 | `coinduction/itrees-all/itrees-old/InteractionTrees` | the paco baseline, revision `bd356ec` |
-| `coinduction/pous-coinduction` | the released library at `ac51c83`, with the OCaml plugin |
+| `~/home/learning-sandbox/learning/rocq/coinduction/pous-coinduction` | the released library at `ac51c83`, with the OCaml plugin |
 
 `companion-and-tower` still carries **123 MB of build residue on disk** in
 `slides/` (122 MB of it a `.venv`) and 96 KB of stray aux in `paper/`. Both are
